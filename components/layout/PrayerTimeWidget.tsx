@@ -1,11 +1,15 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion } from "framer-motion";
-import { Clock, Compass, Sun, Sunrise, Sunset, Moon } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Clock, Sun, Sunrise, Sunset, Moon } from "lucide-react";
 import type { PrayerData } from "@/lib/prayer-times";
 import { getNextPrayer } from "@/lib/prayer-times";
-import { PrayerScheduleModal } from "./PrayerScheduleModal";
+
+const PrayerScheduleModal = dynamic(
+  () => import("./PrayerScheduleModal").then((m) => m.PrayerScheduleModal),
+  { ssr: false }
+);
 
 const PRAYER_ICONS: Record<string, typeof Sun> = {
   Imsak: Moon,
@@ -17,6 +21,15 @@ const PRAYER_ICONS: Record<string, typeof Sun> = {
   Isya: Moon,
 };
 
+function getCacheKey(lat?: number, lng?: number): string {
+  const today = new Date().toISOString().slice(0, 10);
+  const coordPart =
+    lat !== undefined && lng !== undefined
+      ? `${lat.toFixed(2)},${lng.toFixed(2)}`
+      : "default";
+  return `ukmi_prayer_v1_${today}_${coordPart}`;
+}
+
 export function PrayerTimeWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [prayerData, setPrayerData] = useState<PrayerData | null>(null);
@@ -24,16 +37,36 @@ export function PrayerTimeWidget() {
   const [isDetectingLocation, setIsDetectingLocation] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
 
-  // Keep live time updated every minute for widget display
+  // Keep live time updated every 30s for widget display
   useEffect(() => {
-    setNow(new Date());
+    const initId = requestAnimationFrame(() => setNow(new Date()));
     const interval = setInterval(() => {
       setNow(new Date());
     }, 30000);
-    return () => clearInterval(interval);
+    return () => {
+      cancelAnimationFrame(initId);
+      clearInterval(interval);
+    };
   }, []);
 
-  const fetchTimings = useCallback(async (lat?: number, lng?: number, city?: string) => {
+  const fetchTimings = useCallback(async (lat?: number, lng?: number, city?: string, skipCache = false) => {
+    const cacheKey = getCacheKey(lat, lng);
+    if (!skipCache) {
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached) as PrayerData;
+          if (parsed && parsed.timings) {
+            setPrayerData(parsed);
+            setIsLoading(false);
+            return;
+          }
+        }
+      } catch {
+        // Ignore sessionStorage errors
+      }
+    }
+
     setIsLoading(true);
     try {
       let url = "/api/jadwal-sholat";
@@ -54,6 +87,11 @@ export function PrayerTimeWidget() {
         const data = await res.json();
         if (data.ok) {
           setPrayerData(data);
+          try {
+            sessionStorage.setItem(cacheKey, JSON.stringify(data));
+          } catch {
+            // Ignore quota errors
+          }
         }
       }
     } catch (err) {
@@ -63,20 +101,30 @@ export function PrayerTimeWidget() {
     }
   }, []);
 
-  // Initial fetch (default to Surakarta)
+  // Initial fetch (cached in sessionStorage per day + coords)
   useEffect(() => {
-    // Check if user previously had saved coords in sessionStorage
-    const savedCoords = sessionStorage.getItem("user_coords");
-    if (savedCoords) {
-      try {
+    let lat: number | undefined;
+    let lng: number | undefined;
+    let city: string | undefined;
+
+    try {
+      const savedCoords = sessionStorage.getItem("user_coords");
+      if (savedCoords) {
         const parsed = JSON.parse(savedCoords);
         if (parsed.lat && parsed.lng) {
-          fetchTimings(parsed.lat, parsed.lng, parsed.city);
-          return;
+          lat = parsed.lat;
+          lng = parsed.lng;
+          city = parsed.city;
         }
-      } catch {}
+      }
+    } catch {
+      // Ignore storage errors
     }
-    fetchTimings();
+
+    const timer = setTimeout(() => {
+      void fetchTimings(lat, lng, city);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchTimings]);
 
   // Handle GPS location detection
@@ -91,18 +139,19 @@ export function PrayerTimeWidget() {
       async (pos) => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
-        sessionStorage.setItem(
-          "user_coords",
-          JSON.stringify({ lat, lng, city: "Lokasi Anda" })
-        );
-        await fetchTimings(lat, lng, "Lokasi Anda");
+        try {
+          sessionStorage.setItem(
+            "user_coords",
+            JSON.stringify({ lat, lng, city: "Lokasi Anda" })
+          );
+        } catch {}
+        await fetchTimings(lat, lng, "Lokasi Anda", true);
         setIsDetectingLocation(false);
       },
       (err) => {
         console.warn("Geolocation permission denied or failed:", err);
         setIsDetectingLocation(false);
-        // Fallback fetch default
-        fetchTimings();
+        void fetchTimings(undefined, undefined, undefined, true);
       },
       { timeout: 8000, maximumAge: 300000 }
     );
@@ -114,14 +163,12 @@ export function PrayerTimeWidget() {
 
   return (
     <>
-      <motion.button
+      <button
         type="button"
-        whileHover={{ y: -1.5, scale: 1.02 }}
-        whileTap={{ scale: 0.96 }}
         onClick={() => setIsOpen(true)}
         aria-label="Lihat jadwal sholat lengkap"
         title="Klik untuk melihat Jadwal Sholat Lengkap"
-        className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-transparent hover:bg-forest-50/80 dark:hover:bg-forest-950/60 text-forest-900 dark:text-gray-100 border border-gray-300/80 dark:border-lime/40 hover:border-forest-600 dark:hover:border-lime transition-all duration-200 cursor-pointer group"
+        className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-transparent hover:bg-forest-50/80 dark:hover:bg-forest-950/60 text-forest-900 dark:text-gray-100 border border-gray-300/80 dark:border-lime/40 hover:border-forest-600 dark:hover:border-lime transition-all duration-200 motion-safe:hover:-translate-y-0.5 active:scale-95 cursor-pointer group"
       >
         <div className="flex items-center justify-center w-6 h-6 rounded-md bg-forest-600/10 dark:bg-lime/10 border border-forest-600/20 dark:border-lime/30 text-forest-600 dark:text-lime shrink-0 group-hover:border-lime/60 transition-colors">
           <NextIcon className="w-3.5 h-3.5" />
@@ -148,16 +195,18 @@ export function PrayerTimeWidget() {
             </>
           )}
         </div>
-      </motion.button>
+      </button>
 
-      <PrayerScheduleModal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        prayerData={prayerData}
-        isLoading={isLoading}
-        onRefreshLocation={handleDetectLocation}
-        isDetectingLocation={isDetectingLocation}
-      />
+      {isOpen && (
+        <PrayerScheduleModal
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          prayerData={prayerData}
+          isLoading={isLoading}
+          onRefreshLocation={handleDetectLocation}
+          isDetectingLocation={isDetectingLocation}
+        />
+      )}
     </>
   );
 }

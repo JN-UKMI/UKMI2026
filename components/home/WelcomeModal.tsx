@@ -64,12 +64,14 @@ export function WelcomeModal() {
   const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  // Load messages on mount (maksimal 10 pesan terbaru)
+  // Load messages lazily ONLY when the modal actually opens (avoids wasted API call on every homepage load)
   useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
     async function loadMessages() {
       try {
         const res = await fetch("/api/titipan-semangat?limit=10");
-        if (res.ok) {
+        if (res.ok && !cancelled) {
           const data = await res.json();
           if (data.ok && Array.isArray(data.messages)) {
             setMessages(data.messages.slice(0, 10));
@@ -80,7 +82,10 @@ export function WelcomeModal() {
       }
     }
     loadMessages();
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate check on mount

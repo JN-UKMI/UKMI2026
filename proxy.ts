@@ -8,12 +8,14 @@ import { auth } from "@/lib/auth";
  * `script-src` directive. `'strict-dynamic'` cascades trust to scripts
  * loaded by trusted (nonced) scripts, which is the modern recommendation.
  */
-function buildCsp(nonce: string): string {
+function buildCsp(nonce?: string): string {
   const isProd = process.env.NODE_ENV === "production";
+  // Admin routes use per-request nonce + strict-dynamic (dynamic SSR).
+  // Public routes are statically prerendered / ISR-cached, so Next.js inline
+  // hydration chunks cannot carry per-request nonces and use 'self' 'unsafe-inline'.
   const scriptSrc = [
     "'self'",
-    `'nonce-${nonce}'`,
-    "'strict-dynamic'",
+    nonce ? `'nonce-${nonce}' 'strict-dynamic'` : "'unsafe-inline'",
     isProd ? "" : "'unsafe-eval'",
   ]
     .filter(Boolean)
@@ -45,37 +47,37 @@ function generateNonce(): string {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const isAdminPath = pathname.startsWith("/admin");
 
-  // 1. Generate per-request nonce and inject it into request headers so
-  //    server components / layouts can read it via `next/headers`.
-  const nonce = generateNonce();
+  // 1. Use per-request nonce CSP on /admin (dynamic), static-compatible CSP on public SSG/ISR routes.
+  const nonce = isAdminPath ? generateNonce() : undefined;
   const csp = buildCsp(nonce);
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
+  if (nonce) {
+    requestHeaders.set("x-nonce", nonce);
+  }
 
-  // 2. Compute the base response and attach the dynamic CSP header.
+  // 2. Compute the base response and attach the CSP header.
   let response = NextResponse.next({
     request: { headers: requestHeaders },
   });
   response.headers.set("Content-Security-Policy", csp);
 
-  // 3. Admin route protection (only on /admin paths; matcher below
-  //    already filters to admin).
-  if (pathname.startsWith("/admin")) {
+  // 3. Admin route protection (only on /admin paths).
+  if (isAdminPath) {
     const session = await auth();
 
     if (!session || !session.user) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
       response = NextResponse.redirect(loginUrl);
-      // Preserve the nonce + CSP on the redirect too
       response.headers.set("Content-Security-Policy", csp);
-      response.headers.set("x-nonce", nonce);
+      if (nonce) response.headers.set("x-nonce", nonce);
     } else if (!session.user.isAdmin) {
       response = NextResponse.redirect(new URL("/403", request.url));
       response.headers.set("Content-Security-Policy", csp);
-      response.headers.set("x-nonce", nonce);
+      if (nonce) response.headers.set("x-nonce", nonce);
     }
   }
 

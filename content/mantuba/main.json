@@ -1,0 +1,1670 @@
+{
+  "title": "MANTUBA",
+  "subtitle": "Manhaj Tugas Baca",
+  "tagline": "Peta Perjalanan Belajar dan Referensi Bacaan JN UKMI",
+  "description": "Pilih dan pelajari rujukan secara bertahap untuk memperkuat fondasi keislaman, ruhiyah, wawasan kebangsaan, dan kapasitas dakwah kampus.",
+  "stages": [
+    {
+      "id": "fondasi-pribadi",
+      "number": "01",
+      "name": "Fondasi Pribadi",
+      "books": [
+        {
+          "id": "fondasi-pribadi-1",
+          "title": "Apa Arti Saya Menganut Islam",
+          "author": "Fathi Yakan",
+          "tema": "Pembentukan Pribadi Muslim",
+          "ulasan": "Buku ini membahas makna dan konsekuensi menjadi seorang Muslim. Keislaman tidak hanya dipahami sebagai identitas atau pengakuan, tetapi juga sebagai komitmen yang harus tercermin dalam keyakinan, ibadah, akhlak, kehidupan pribadi, dan hubungan dengan masyarakat. Pembahasannya diarahkan untuk membangun kesadaran mengenai tanggung jawab seorang Muslim dalam menjalankan ajaran Islam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan sebagai pintu masuk Mantuba karena membantu kader memahami makna menjadi seorang Muslim sebelum mempelajari berbagai aspek keislaman secara lebih terperinci. Pemahaman tersebut penting agar aktivitas dakwah tidak hanya berorientasi pada kegiatan organisasi, tetapi juga pada pembentukan kualitas diri."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun kesadaran tentang konsekuensi keislaman dalam kehidupan. Substansinya mencakup komitmen terhadap ajaran Islam, pembentukan sikap seorang Muslim, serta tanggung jawab terhadap diri sendiri dan lingkungan sosial."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus, terutama kader yang baru memasuki proses pembinaan atau sedang membangun fondasi pemahaman keislaman. Pembahasannya dapat menjadi pengantar sebelum kader mempelajari buku akidah, fikih, dan akhlak yang lebih spesifik."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Buku ini diharapkan mendorong kader melakukan evaluasi terhadap kehidupan beragamanya. Kader dapat mengidentifikasi aspek yang perlu diperbaiki, seperti konsistensi ibadah, perilaku, kedisiplinan, dan tanggung jawab sosial."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pembahasannya bersifat umum dalam membangun komitmen keislaman sehingga belum cukup untuk membekali kader dengan pemahaman teknis mengenai akidah, fikih, atau tazkiyah. Sebagian substansinya juga berpotensi beririsan dengan Komitmen Muslim Sejati."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-2",
+          "title": "Pengantar Studi Aqidah Islam",
+          "author": "Ibrahim Muhammad bin Abdullah Al-Buraikan",
+          "tema": "Dasar-Dasar Akidah Islam",
+          "ulasan": "Buku ini menjadi pengantar untuk mempelajari akidah Islam secara lebih sistematis. Pembahasan akidah diperlukan agar seorang Muslim memiliki landasan pemahaman yang jelas mengenai keyakinannya dan mampu memahami persoalan keislaman berdasarkan prinsip-prinsip akidah. Buku ini dapat menjadi tahap awal sebelum mempelajari kitab akidah yang lebih mendalam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Akidah merupakan fondasi utama dalam kehidupan seorang Muslim. Bagi kader LDK, pemahaman akidah diperlukan agar aktivitas ibadah dan dakwah memiliki landasan keyakinan yang jelas, bukan sekadar mengikuti kebiasaan atau lingkungan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini berfungsi membangun pemahaman dasar mengenai akidah Islam. Kompetensi yang diharapkan adalah kemampuan memahami prinsip-prinsip akidah secara terstruktur dan menjadikannya landasan dalam menjalani kehidupan beragama."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus, terutama sebagai bacaan awal dalam aspek akidah. Buku ini sebaiknya ditempatkan sebelum Aqidah Wasithiyah agar kader memiliki pengantar sebelum memasuki pembahasan yang lebih terstruktur dan mendalam."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan memiliki pemahaman akidah yang lebih sistematis dan mampu menghubungkan keyakinan dengan sikap serta perilaku sehari-hari. Pemahaman ini juga menjadi bekal awal ketika kader menghadapi pertanyaan atau persoalan keagamaan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Buku pengantar belum tentu mencukupi untuk membahas seluruh persoalan akidah secara mendalam. Pembelajaran perlu disesuaikan dengan tingkat pemahaman kader dan, jika diperlukan, dilengkapi dengan penjelasan dari pembina atau pengajar yang kompeten."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-3",
+          "title": "Aqidah Wasithiyah",
+          "author": "Ibnu Taimiyah",
+          "tema": "Pendalaman Akidah Islam",
+          "ulasan": "Aqidah Wasithiyah merupakan salah satu karya penting dalam pembahasan akidah Islam. Kitab ini menyajikan penjelasan mengenai prinsip-prinsip akidah, termasuk pembahasan tentang Allah, nama dan sifat-Nya, serta sejumlah prinsip keimanan lainnya. Kitab ini dapat digunakan sebagai rujukan lanjutan setelah kader memiliki pemahaman dasar mengenai akidah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk memperkuat fondasi akidah kader agar tidak berhenti pada pemahaman yang bersifat umum. Pemahaman yang lebih terstruktur diperlukan untuk membangun keyakinan yang kokoh dan menjadi landasan dalam menjalankan aktivitas keislaman."
+            },
+            {
+              "label": "Substansi",
+              "value": "Substansi utamanya adalah pendalaman prinsip-prinsip akidah. Kompetensi yang dibangun meliputi kemampuan memahami pokok-pokok keyakinan Islam secara lebih terperinci dan mengenali kerangka pemikiran akidah yang digunakan dalam kitab tersebut."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai untuk kader yang telah mempelajari dasar-dasar akidah. Untuk pengurus yang masih awam, kitab ini sebaiknya dipelajari secara bertahap dengan bimbingan agar pembahasannya tidak dipahami secara sepotong-sepotong."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan memiliki pemahaman akidah yang lebih kuat, terstruktur, dan bertanggung jawab. Buku ini juga dapat menjadi bahan kajian terarah untuk memperdalam aspek akidah dalam pembinaan pengurus."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Kitab ini relatif padat dan membutuhkan penjelasan agar dapat dipahami secara tepat. Terdapat hubungan berjenjang dengan Pengantar Studi Aqidah Islam, sehingga keduanya tidak harus diberikan secara bersamaan sebagai bacaan wajib bagi seluruh kader."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-4",
+          "title": "Ma'rifatullah",
+          "author": "Said Hawwa",
+          "tema": "Pengenalan kepada Allah dan pembinaan ruhiyah",
+          "ulasan": "Buku ini berorientasi pada pengenalan kepada Allah sebagai bagian penting dari pembentukan kehidupan spiritual seorang Muslim. Pembahasan tentang ma'rifatullah diharapkan membantu pembaca menghubungkan pengetahuan keislaman dengan kesadaran beribadah, penghambaan, dan pembentukan hubungan dengan Allah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk membangun dimensi ruhiyah kader. Aktivis dakwah tidak cukup hanya memiliki pengetahuan dan kemampuan berorganisasi, tetapi juga membutuhkan kesadaran beribadah dan hubungan dengan Allah sebagai landasan aktivitasnya."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini diarahkan untuk memperkuat pemahaman dan penghayatan tentang pengenalan kepada Allah. Kompetensi yang diharapkan bukan hanya pengetahuan konseptual, tetapi juga tumbuhnya kesadaran tentang penghambaan dan pentingnya hubungan dengan Allah dalam kehidupan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk pengurus yang ingin memperkuat fondasi ruhiyah. Penempatannya dapat disesuaikan dengan edisi yang digunakan dan kemampuan baca kader. Jika pembahasannya cukup padat, buku ini dapat diberikan setelah pengurus memiliki pengantar keislaman."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih mampu menghubungkan aktivitas organisasi dengan orientasi ibadah, memperbaiki niat, dan menjaga kesadaran spiritual di tengah kesibukan kuliah serta kegiatan dakwah."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Buku ini tidak dimaksudkan untuk menggantikan pembelajaran akidah secara sistematis. Substansi ruhiyahnya juga berpotensi beririsan dengan buku-buku tazkiyah, sehingga fungsi masing-masing buku perlu dibedakan dalam kurikulum Mantuba."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-5",
+          "title": "Safinatun Najah",
+          "author": "Syekh Salim bin Sumair Al-Hadhrami",
+          "tema": "Fikih dasar, terutama ibadah",
+          "ulasan": "Safinatun Najah merupakan kitab fikih dasar yang banyak digunakan dalam pembelajaran fikih, khususnya dalam tradisi Syafi'iyah. Kitab ini membahas sejumlah persoalan dasar dalam beragama, terutama bersuci dan ibadah. Pembelajarannya membantu kader memahami ketentuan fikih yang berkaitan langsung dengan pelaksanaan ibadah sehari-hari.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Pemahaman fikih dasar sangat diperlukan oleh seluruh pengurus karena berkaitan langsung dengan keabsahan dan pelaksanaan ibadah. Buku ini relevan sebagai bekal praktis agar kader tidak hanya aktif dalam kegiatan dakwah, tetapi juga memiliki pemahaman yang baik mengenai ibadahnya sendiri."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pengetahuan dasar fikih, terutama mengenai bersuci, salat, dan sejumlah ketentuan ibadah lainnya sesuai cakupan kitab. Kompetensi yang dibangun adalah kemampuan memahami ketentuan fikih dasar dan menerapkannya dalam kehidupan sehari-hari."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus, khususnya kader yang membutuhkan penguatan fikih dasar. Karena berupa kitab ringkas, pembelajaran sebaiknya disertai penjelasan atau syarah agar kader memahami alasan, ketentuan, dan penerapan hukum secara tepat."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih tertib dan memahami pelaksanaan ibadah sehari-hari, khususnya bersuci dan salat. Buku ini juga dapat menjadi dasar untuk mengidentifikasi persoalan fikih yang perlu dipelajari lebih lanjut."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Cakupannya terbatas pada materi yang dibahas dalam kitab sehingga tidak mencukupi seluruh kebutuhan fikih seorang Muslim. Selain itu, kitab ini tidak secara khusus membahas pembentukan akhlak atau tazkiyah."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-6",
+          "title": "Hadits Arba'in",
+          "author": "Imam An-Nawawi",
+          "tema": "Hadis-hadis pokok dan landasan amal",
+          "ulasan": "Hadits Arba'in menghimpun hadis-hadis yang memiliki kedudukan penting dalam memahami ajaran Islam. Hadis-hadis tersebut mencakup berbagai prinsip dasar agama yang berkaitan dengan niat, keimanan, ibadah, akhlak, dan kehidupan seorang Muslim. Buku ini dapat menjadi sarana untuk memperkenalkan kader kepada hadis-hadis pokok beserta pelajaran yang dapat diterapkan dalam kehidupan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Hadis merupakan salah satu sumber utama ajaran Islam. Kader LDK perlu memiliki pemahaman dasar terhadap hadis agar memiliki bekal dalam memahami ajaran agama dan tidak hanya mengandalkan pengetahuan yang diperoleh dari potongan informasi."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman terhadap hadis-hadis pokok yang mencakup prinsip keimanan, amal, niat, akhlak, dan sejumlah aspek kehidupan Muslim. Kompetensi yang dibangun adalah kemampuan memahami kandungan hadis dan mengambil pelajaran darinya."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus sebagai bacaan fundamental. Pembelajaran dapat dilakukan secara bertahap, misalnya beberapa hadis dalam setiap pertemuan, disertai penjelasan makna, konteks, dan penerapannya."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu mengambil pelajaran dari hadis dan menghubungkannya dengan perilaku sehari-hari. Buku ini juga dapat menjadi bahan pembinaan rutin untuk menguatkan pemahaman agama dan refleksi amal."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Membaca terjemahan hadis saja belum tentu cukup untuk memahami seluruh makna dan konteksnya. Diperlukan penjelasan yang memadai agar hadis tidak ditafsirkan secara terpisah dari penjelasan ulama dan prinsip-prinsip agama lainnya."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-7",
+          "title": "Bagaimana Berinteraksi dengan Al-Qur'an",
+          "author": "Yusuf Al-Qaradawi",
+          "tema": "Adab, pemahaman, dan interaksi dengan Al-Qur'an",
+          "ulasan": "Buku ini membahas bagaimana seorang Muslim seharusnya berinteraksi dengan Al-Qur'an. Hubungan dengan Al-Qur'an tidak hanya berkaitan dengan membaca dan menghafal, tetapi juga mencakup pemahaman, penghayatan, serta upaya menjadikan petunjuk Al-Qur'an sebagai pedoman kehidupan. Buku ini relevan untuk memperkuat orientasi kader terhadap Al-Qur'an dalam kehidupan pribadi maupun aktivitas dakwah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Al-Qur'an merupakan sumber petunjuk utama bagi seorang Muslim. Pengurus LDK perlu membangun hubungan yang baik dengan Al-Qur'an agar aktivitas dakwahnya tidak terlepas dari upaya memahami dan mengamalkan petunjuk Allah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini menekankan kualitas interaksi seorang Muslim dengan Al-Qur'an, mulai dari sikap terhadapnya hingga upaya memahami dan menerapkan petunjuknya. Kompetensi yang dibangun adalah pemahaman mengenai hubungan antara membaca, memahami, menghayati, dan mengamalkan Al-Qur'an."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus. Buku ini dapat menjadi pendamping program tilawah, tahsin, tahfiz, atau kajian Al-Qur'an yang diselenggarakan LDK. Namun, penempatan level akhir perlu disesuaikan dengan edisi dan kedalaman pembahasannya."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan tidak berhenti pada rutinitas membaca Al-Qur'an, tetapi juga berusaha memahami kandungan dan menghubungkannya dengan kehidupan sehari-hari. Buku ini dapat mendorong terbentuknya kebiasaan tilawah yang disertai tadabur."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Buku ini tidak menggantikan pembelajaran teknis seperti tahsin, tajwid, atau metode tafsir. Kader tetap membutuhkan sarana pembelajaran lain apabila kemampuan membaca dan memahami Al-Qur'annya masih perlu diperbaiki."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-8",
+          "title": "Pribadi dan Budi Pekerti Rasulullah SAW",
+          "author": "At-Tirmidzi",
+          "tema": "Keteladanan pribadi dan akhlak Rasulullah SAW",
+          "ulasan": "Buku yang dimaksud perlu dipastikan edisinya, tetapi apabila merujuk pada karya atau terjemahan yang menghimpun deskripsi pribadi dan budi pekerti Rasulullah ﷺ, buku ini berfungsi memperkenalkan keteladanan Nabi dari sisi karakter, penampilan, kebiasaan, dan akhlak. Pembahasan tersebut membantu pembaca mengenal Rasulullah bukan hanya sebagai tokoh dalam sejarah dakwah, tetapi juga sebagai teladan dalam menjalani kehidupan sehari-hari.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Rasulullah ﷺ merupakan teladan utama bagi seorang Muslim. Bagi kader LDK, mengenal kepribadian dan akhlak beliau penting agar proses pembinaan tidak hanya berorientasi pada pengetahuan, tetapi juga pada upaya meneladani perilaku Nabi."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membantu membangun pengetahuan tentang pribadi dan budi pekerti Rasulullah ﷺ berdasarkan riwayat yang dihimpun dalam karya yang dimaksud. Kompetensi yang diharapkan adalah kemampuan mengenali bentuk keteladanan Nabi dan mengambil pelajaran akhlak darinya."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus, terutama sebagai bacaan pendamping pembinaan akhlak. Buku ini relatif mudah dipadukan dengan kajian hadis atau pembinaan karakter, dengan catatan edisi dan cakupan isinya telah dipastikan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu mengidentifikasi sifat dan perilaku Rasulullah yang dapat diteladani, kemudian menerapkannya dalam interaksi dengan sesama pengurus, keluarga, teman kuliah, dan masyarakat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Jika edisi yang digunakan berfokus pada deskripsi pribadi Nabi, pembahasannya tidak otomatis mencakup seluruh aspek perjalanan dakwah, strategi kepemimpinan, atau konteks sejarah kehidupan Rasulullah. Karena itu, buku ini tidak menggantikan kajian sirah secara menyeluruh."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-9",
+          "title": "Al-Islam: Sistem Akhlaq",
+          "author": "Said Hawwa",
+          "tema": "Pembentukan akhlak dalam Islam",
+          "ulasan": "Buku ini diarahkan pada pembahasan akhlak sebagai bagian penting dari kehidupan seorang Muslim. Akhlak tidak hanya berkaitan dengan kesopanan dalam interaksi, tetapi juga dengan pembentukan karakter dan cara seseorang menjalankan nilai-nilai Islam. Bagi kader dakwah, pembinaan akhlak merupakan bagian penting karena perilaku pribadi dapat memengaruhi kualitas hubungan sosial dan kepercayaan masyarakat terhadap dakwah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk memperkuat pembentukan karakter kader. Aktivis dakwah perlu menjaga kesesuaian antara pesan yang disampaikan dengan perilaku sehari-hari agar aktivitas dakwah tidak berhenti pada penyampaian gagasan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini berfokus pada sistem akhlak dalam Islam. Kompetensi yang diharapkan meliputi pemahaman mengenai kedudukan akhlak, pembentukan perilaku yang baik, dan penerapan nilai-nilai Islam dalam kehidupan pribadi maupun sosial."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk pengurus yang telah memiliki pemahaman dasar keislaman dan ingin memperdalam pembinaan akhlak. Penempatannya dapat disesuaikan dengan tingkat kesulitan edisi yang tersedia dan materi yang telah diberikan melalui pembinaan lain."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu mengevaluasi perilaku dan memperbaiki interaksi dengan orang lain. Dalam organisasi, hasilnya dapat terlihat melalui sikap saling menghormati, menjaga amanah, menghindari perilaku yang merugikan orang lain, dan membangun hubungan kerja yang sehat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Sebagian pembahasannya berpotensi beririsan dengan buku tazkiyah dan pembentukan pribadi Muslim. Oleh karena itu, perlu ditentukan aspek akhlak apa yang menjadi fokus buku ini agar tidak mengulang materi dari bacaan lain."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-10",
+          "title": "Komitmen Muslim Sejati",
+          "author": "Fathi Yakan",
+          "tema": "Komitmen dan konsistensi dalam menjalankan Islam",
+          "ulasan": "Buku ini membahas komitmen seorang Muslim terhadap ajaran Islam dan konsekuensinya dalam kehidupan. Pembahasannya relevan untuk membangun kesadaran bahwa keislaman membutuhkan konsistensi, tanggung jawab, dan kesungguhan dalam menjalankan nilai-nilai agama. Dalam konteks kaderisasi, buku ini dapat membantu pengurus merefleksikan hubungan antara keyakinan, perilaku, dan tanggung jawab sehari-hari.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk menguatkan konsistensi kader dalam menjalankan ajaran Islam. Kualitas kader tidak cukup dinilai dari keaktifan dalam organisasi, tetapi juga dari komitmen dan perilakunya dalam kehidupan pribadi."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini menekankan komitmen terhadap Islam dan konsekuensi yang menyertainya. Kompetensi yang diharapkan adalah kemampuan mengevaluasi konsistensi perilaku dan memahami tanggung jawab seorang Muslim dalam menjalankan ajaran agama."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus, terutama setelah memperoleh pengantar mengenai makna menjadi seorang Muslim. Buku ini dapat menjadi bacaan lanjutan dari Apa Arti Saya Menganut Islam, dengan syarat pembagian fokus keduanya jelas."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu mengidentifikasi kesenjangan antara nilai yang diyakini dan perilaku yang dijalankan, kemudian menyusun langkah perbaikan yang realistis dalam ibadah, akhlak, kedisiplinan, dan tanggung jawab."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Substansinya berpotensi beririsan dengan Apa Arti Saya Menganut Islam dan Saksikan Bahwa Aku Seorang Muslim. Ketiga buku tersebut sebaiknya dibandingkan terlebih dahulu sebelum semuanya ditetapkan sebagai bacaan wajib."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-11",
+          "title": "Saksikan Bahwa Aku Seorang Muslim",
+          "author": "Salim A. Fillah",
+          "tema": "Identitas, refleksi, dan komitmen keislaman",
+          "ulasan": "Buku ini dapat dijadikan bacaan reflektif bagi kader muda untuk memahami identitas dan tanggung jawab sebagai seorang Muslim. Dengan pendekatan yang dekat dengan pembaca muda, buku ini berpotensi menjadi penghubung antara pemahaman dasar keislaman dan upaya menerapkan nilai-nilai tersebut dalam kehidupan sehari-hari.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi pengurus yang sedang membangun identitas dan kesadaran keislaman. Dalam lingkungan mahasiswa, kader perlu memahami bagaimana nilai-nilai Islam tercermin dalam pilihan, sikap, dan interaksi sosialnya."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini dapat digunakan untuk mendorong refleksi mengenai identitas dan komitmen sebagai Muslim. Kompetensi yang diharapkan adalah kemampuan menghubungkan nilai keislaman dengan sikap serta keputusan dalam kehidupan sehari-hari."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok sebagai bacaan pengembangan bagi kader muda yang membutuhkan pendekatan reflektif. Sebelum ditetapkan sebagai bacaan wajib, isi dan fokus edisi yang digunakan perlu dibandingkan dengan buku lain dalam kategori pembentukan pribadi Muslim."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih sadar terhadap identitas dan tanggung jawabnya sebagai Muslim serta mampu mengevaluasi bagaimana nilai Islam tercermin dalam perilaku, pergaulan, dan aktivitasnya."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Potensi tumpang tindih dengan buku lain yang membahas identitas dan komitmen keislaman cukup besar. Tanpa pemetaan substansi yang jelas, buku ini berisiko mengulang pesan yang sudah diperoleh dari bacaan fundamental."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-12",
+          "title": "Purification of the Heart",
+          "author": "Hamza Yusuf",
+          "tema": "Penyucian hati dan penyakit-penyakit hati",
+          "ulasan": "Purification of the Heart membahas persoalan penyakit hati dan pentingnya penyucian jiwa dalam kehidupan seorang Muslim. Buku ini mengajak pembaca mengenali sifat-sifat batin yang dapat merusak kualitas hubungan dengan Allah maupun hubungan dengan sesama manusia. Pembahasannya relevan untuk membantu kader memahami bahwa pembinaan diri tidak hanya menyangkut perilaku yang tampak, tetapi juga kondisi batin yang melatarbelakanginya.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi kader yang ingin memperdalam pembinaan ruhiyah dan memperbaiki kualitas pribadi. Aktivitas organisasi dapat menghadirkan berbagai ujian batin, seperti keinginan mendapat pengakuan, persaingan, kekecewaan, dan kesulitan menerima kritik."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membahas penyakit hati dan upaya penyuciannya. Kompetensi yang dibangun adalah kemampuan mengenali kecenderungan negatif dalam diri, melakukan introspeksi, dan memahami pentingnya perbaikan batin dalam kehidupan beragama."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok sebagai bacaan pengembangan bagi pengurus yang telah memiliki fondasi dasar keislaman. Buku ini dapat diberikan melalui kelompok baca atau kajian terarah agar pembahasannya tidak berhenti pada pengetahuan, tetapi menjadi bahan refleksi pribadi."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih mampu mengevaluasi niat, mengenali penyakit hati, menerima nasihat, dan memperbaiki hubungan dengan orang lain. Dalam konteks organisasi, pembinaan ini dapat mendukung sikap rendah hati dan kedewasaan dalam menghadapi perbedaan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Buku ini berfokus pada pembinaan hati sehingga tidak menggantikan pembelajaran akidah atau fikih. Penerapannya juga membutuhkan evaluasi diri yang jujur dan berkelanjutan, bukan sekadar membaca serta memahami istilah penyakit hati."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-pribadi-13",
+          "title": "Madarijus Salikin",
+          "author": "Ibnu Qayyim Al-Jauziyah",
+          "tema": "Tazkiyatun nafs dan perjalanan spiritual",
+          "ulasan": "Madarijus Salikin merupakan karya yang membahas perjalanan spiritual seorang hamba dalam menempuh jalan penghambaan kepada Allah. Buku ini menguraikan berbagai kedudukan dan keadaan spiritual yang berkaitan dengan pembinaan hati, keimanan, serta penyempurnaan penghambaan. Karena keluasan pembahasannya, buku ini lebih tepat dijadikan bacaan pendalaman bagi kader yang telah memiliki fondasi keislaman dan kesiapan untuk mempelajari materi yang lebih berat.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk memperdalam kualitas ruhiyah kader, terutama bagi mereka yang ingin memahami proses penyucian jiwa dan pembinaan hubungan dengan Allah secara lebih mendalam. Namun, urgensinya tidak sama bagi seluruh pengurus karena sebagian materi membutuhkan bekal keilmuan yang memadai."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membahas perjalanan spiritual dan berbagai kedudukan dalam penghambaan kepada Allah. Kompetensi yang diharapkan adalah pemahaman yang lebih mendalam mengenai pembinaan hati, muhasabah, dan proses memperbaiki kualitas penghambaan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai untuk kader yang memiliki minat dan kesiapan dalam kajian tazkiyah. Buku ini sebaiknya tidak dijadikan bacaan wajib awal bagi seluruh pengurus karena pembahasannya luas dan relatif berat, terlebih apabila dibaca tanpa bimbingan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu menjadikan pembahasan buku sebagai bahan muhasabah dan memperbaiki kualitas ibadah serta perilaku. Implementasinya dapat dilakukan melalui catatan refleksi, target perbaikan diri, dan evaluasi kebiasaan secara berkala."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Kedalaman dan keluasan pembahasannya dapat menyulitkan pembaca pemula. Buku ini juga berpotensi beririsan dengan literatur tazkiyah lainnya, termasuk Purification of the Heart. Karena itu, buku ini lebih tepat dijadikan rujukan pendalaman daripada bacaan wajib bagi seluruh pengurus."
+            }
+          ],
+          "info_url": ""
+        }
+      ]
+    },
+    {
+      "id": "fondasi-fikrah",
+      "number": "02",
+      "name": "Fondasi Fikrah",
+      "books": [
+        {
+          "id": "fondasi-fikrah-1",
+          "title": "Karakteristik Islam",
+          "author": "Yusuf Al-Qaradawi",
+          "tema": "Karakteristik dan keistimewaan Islam",
+          "ulasan": "Buku ini membahas karakteristik Islam sebagai agama dan pedoman kehidupan. Islam tidak hanya dipahami sebagai seperangkat ritual keagamaan, tetapi juga sebagai ajaran yang memiliki prinsip dan nilai yang mengatur hubungan manusia dengan Allah, sesama manusia, serta kehidupan secara lebih luas. Pembahasan ini dapat membantu kader membangun pemahaman yang lebih menyeluruh tentang Islam sebelum mempelajari pemikiran gerakan dakwah secara lebih khusus.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan sebagai fondasi fikrah karena kader LDK perlu memahami Islam secara menyeluruh sebelum mempelajari strategi dan aktivitas dakwah. Pemahaman ini penting agar dakwah tidak dipersempit menjadi kegiatan seremonial atau ibadah individual, tetapi dipahami sebagai bagian dari upaya menghadirkan nilai-nilai Islam dalam kehidupan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman mengenai karakteristik Islam dan prinsip-prinsip yang membedakannya sebagai pedoman kehidupan. Kompetensi yang diharapkan adalah kemampuan memahami Islam secara lebih utuh dan menghubungkan nilai-nilainya dengan berbagai aspek kehidupan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus, terutama sebagai pengantar sebelum mempelajari buku pemikiran Islam atau fikrah gerakan yang lebih spesifik. Penempatannya sebagai bacaan fundamental perlu disesuaikan dengan tingkat kesulitan edisi yang digunakan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu menjelaskan karakteristik Islam secara lebih terstruktur dan menggunakannya sebagai landasan ketika memahami persoalan kehidupan maupun menentukan arah aktivitas dakwah. Buku ini juga dapat menjadi bahan diskusi mengenai hubungan antara nilai Islam dan realitas masyarakat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pemahaman tentang karakteristik Islam belum otomatis membekali kader dengan kemampuan menerapkan prinsip tersebut dalam strategi dakwah atau kerja organisasi. Buku ini perlu dilengkapi dengan bacaan tentang tarbiyah, amal jama'i, dan kompetensi dakwah."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-2",
+          "title": "Prinsip-prinsip Islam",
+          "author": "Abul A'la Al-Maududi",
+          "tema": "Prinsip dasar Islam dan pandangan hidup Muslim",
+          "ulasan": "Buku ini diarahkan untuk memperkenalkan prinsip-prinsip dasar Islam sebagai landasan dalam memahami kehidupan. Pembahasan prinsip Islam dapat membantu kader membangun kerangka berpikir yang lebih terstruktur mengenai hubungan antara keyakinan, ketaatan, tanggung jawab manusia, dan kehidupan sosial. Buku ini dapat menjadi pengantar bagi kader sebelum mempelajari pemikiran Islam yang lebih mendalam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk membentuk kerangka berpikir kader agar memahami Islam tidak hanya sebagai identitas, tetapi juga sebagai landasan dalam memandang kehidupan dan menentukan sikap. Bagi pengurus LDK, pemahaman prinsip dasar Islam diperlukan agar keputusan dan aktivitas organisasi memiliki pijakan nilai yang jelas."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini berfungsi memperkenalkan prinsip-prinsip Islam dan konsekuensinya dalam kehidupan. Kompetensi yang dibangun adalah kemampuan mengenali prinsip dasar yang menjadi landasan pandangan hidup seorang Muslim."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk pengurus yang telah memiliki pemahaman dasar keislaman dan ingin memperluas perspektifnya. Buku ini dapat ditempatkan pada tahap fundamental atau pengembangan, bergantung pada edisi dan kedalaman pembahasannya."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu menghubungkan prinsip-prinsip Islam dengan sikap, keputusan, dan aktivitasnya. Dalam konteks organisasi, pemahaman tersebut dapat menjadi bahan pertimbangan ketika merancang kegiatan, menyusun kebijakan, dan menyikapi persoalan yang berkaitan dengan nilai-nilai Islam."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pembahasan prinsip dasar belum tentu menjelaskan secara terperinci bagaimana prinsip tersebut diterapkan dalam konteks organisasi dakwah kampus. Buku ini perlu didampingi bacaan yang lebih praktis mengenai amal jama'i dan pelaksanaan dakwah."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-3",
+          "title": "Pandangan Hidup Muslim",
+          "author": "Hamka",
+          "tema": "Perspektif dan sikap seorang Muslim dalam kehidupan",
+          "ulasan": "Buku ini dapat menjadi sarana untuk memperluas cara pandang kader terhadap kehidupan berdasarkan nilai-nilai Islam. Pembahasannya membantu pembaca merefleksikan hubungan antara keimanan, pemikiran, sikap, dan tanggung jawab dalam menjalani kehidupan. Dalam konteks kaderisasi, buku ini dapat menjadi penghubung antara pemahaman prinsip Islam dan penerapannya dalam menghadapi berbagai persoalan kehidupan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi kader mahasiswa yang sedang membangun kematangan berpikir dan menentukan sikap terhadap berbagai persoalan kehidupan. Kader LDK perlu memiliki pandangan hidup yang jelas agar tidak mudah mengikuti arus pemikiran atau mengambil keputusan tanpa pertimbangan nilai."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini diarahkan untuk membangun perspektif seorang Muslim dalam memandang kehidupan. Kompetensi yang diharapkan adalah kemampuan merefleksikan nilai-nilai Islam dan menghubungkannya dengan pilihan, tanggung jawab, serta sikap terhadap realitas."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk seluruh pengurus sebagai bacaan pengembangan. Buku ini dapat diberikan setelah kader memiliki pemahaman dasar tentang Islam, tetapi sebelum mempelajari pemikiran yang lebih abstrak atau kompleks."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih mampu mempertimbangkan persoalan kehidupan berdasarkan nilai-nilai Islam, membangun sikap yang matang, serta menghubungkan pengetahuan agama dengan pengalaman pribadi dan sosial."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Buku ini tidak secara khusus membahas pembentukan gerakan dakwah atau teknis kerja organisasi. Karena itu, buku ini lebih tepat untuk memperkuat pandangan hidup daripada menjadi satu-satunya rujukan dalam membangun fikrah gerakan."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-4",
+          "title": "Risalah Ta'lim",
+          "author": "Hasan Al-Banna",
+          "tema": "Prinsip pembinaan kader dan gerakan dakwah",
+          "ulasan": "Risalah Ta'lim merupakan salah satu teks penting dalam pemikiran Hasan Al-Banna mengenai pembentukan kader dan prinsip-prinsip gerakan dakwah. Risalah ini membahas sejumlah prinsip yang berkaitan dengan pemahaman Islam, pembinaan individu, komitmen, dan kehidupan dalam gerakan. Dalam konteks LDK Al-Fatih, buku ini relevan untuk membantu pengurus memahami hubungan antara pembentukan pribadi, pemahaman fikrah, dan tanggung jawab dalam organisasi dakwah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini sangat relevan untuk kader LDK karena membantu menjelaskan landasan pemikiran dan prinsip pembinaan yang mendasari suatu gerakan dakwah. Pengurus perlu memahami alasan di balik aktivitas kaderisasi dan kerja organisasi, bukan hanya menjalankan program yang telah direncanakan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman tentang prinsip pembinaan kader, komitmen, dan kerangka gerakan dakwah menurut Hasan Al-Banna. Kompetensi yang diharapkan adalah kemampuan memahami prinsip-prinsip tersebut dan menghubungkannya dengan proses pembinaan serta kehidupan organisasi."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok sebagai bacaan fundamental bagi pengurus yang telah memiliki pengantar keislaman. Namun, karena mengandung istilah dan kerangka pemikiran gerakan tertentu, pembacaannya perlu disertai penjelasan serta ruang diskusi kritis."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan memahami tujuan pembinaan, prinsip kerja organisasi, dan tanggung jawabnya sebagai bagian dari gerakan dakwah. Dalam kepengurusan, buku ini dapat menjadi bahan refleksi mengenai hubungan antara komitmen pribadi dan kontribusi kolektif."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Buku ini merepresentasikan kerangka pemikiran gerakan tertentu sehingga tidak dapat dianggap mewakili seluruh perspektif pemikiran Islam atau gerakan dakwah. Pembaca perlu memahami konteksnya dan membedakan prinsip yang bersifat umum dari pendekatan organisasi yang spesifik."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-5",
+          "title": "Komitmen Muslim terhadap Harokah Islamiyah",
+          "author": "Fathi Yakan",
+          "tema": "Komitmen seorang Muslim terhadap gerakan Islam",
+          "ulasan": "Buku ini membahas komitmen seorang Muslim terhadap gerakan Islam dan tanggung jawab yang berkaitan dengannya. Pembahasannya relevan bagi kader yang terlibat dalam organisasi dakwah karena membantu merefleksikan hubungan antara keyakinan pribadi, tanggung jawab kolektif, dan konsistensi dalam menjalankan aktivitas dakwah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi pengurus LDK yang perlu memahami tanggung jawabnya dalam organisasi dakwah. Keanggotaan dalam organisasi tidak cukup diwujudkan melalui kehadiran atau penyelesaian tugas, tetapi juga membutuhkan pemahaman tentang komitmen, kontribusi, dan tanggung jawab kolektif."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman mengenai komitmen terhadap gerakan Islam. Kompetensi yang diharapkan adalah kemampuan memahami tanggung jawab seorang kader, menjaga konsistensi kontribusi, serta merefleksikan hubungannya dengan aktivitas dakwah."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai bagi pengurus yang telah memahami prinsip dasar Islam dan mulai terlibat dalam aktivitas organisasi. Buku ini dapat diberikan setelah pengantar fikrah dan sebelum atau bersamaan dengan pembahasan amal jama'i."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih sadar terhadap tanggung jawabnya, menjaga konsistensi dalam menjalankan amanah, dan memahami bahwa aktivitas dakwah membutuhkan kontribusi yang berkelanjutan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pembahasannya berpotensi beririsan dengan Risalah Ta'lim dan Amal Jama'i Gerakan Bersama. Oleh karena itu, perlu ditentukan fokus pembacaan yang spesifik agar buku ini tidak hanya mengulang pembahasan tentang komitmen dan tanggung jawab kader."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-6",
+          "title": "Amal Jama'i Gerakan Bersama",
+          "author": "Mustafa Masyhur",
+          "tema": "Kerja kolektif dan tanggung jawab dalam dakwah",
+          "ulasan": "Buku ini membahas pentingnya amal jama'i dalam aktivitas dakwah. Kerja kolektif membutuhkan kesadaran bahwa tujuan bersama tidak dapat dicapai hanya melalui kemampuan individu, tetapi juga melalui koordinasi, pembagian tanggung jawab, komunikasi, dan kesediaan bekerja bersama. Bagi pengurus LDK Al-Fatih, pemahaman ini relevan untuk membangun cara pandang yang sehat terhadap organisasi dan kepengurusan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini sangat relevan bagi pengurus LDK karena organisasi dakwah dijalankan melalui kerja bersama. Banyak persoalan kepengurusan tidak hanya disebabkan oleh kurangnya kemampuan individu, tetapi juga oleh lemahnya koordinasi, komunikasi, dan pemahaman terhadap tanggung jawab kolektif."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini berfokus pada prinsip amal jama'i dan pentingnya kerja kolektif dalam gerakan dakwah. Kompetensi yang dibangun adalah pemahaman tentang tanggung jawab bersama, koordinasi, dan hubungan antara kontribusi individu dengan tujuan organisasi."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok bagi seluruh pengurus, terutama mereka yang sudah mulai menjalankan amanah organisasi. Pembacaannya dapat dilakukan pada awal kepengurusan agar prinsip kerja bersama dipahami sebelum berbagai program dijalankan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih mampu bekerja sama, menghargai pembagian peran, menjaga komunikasi, dan memahami tanggung jawabnya terhadap tim. Dalam praktik organisasi, materi buku dapat dihubungkan dengan evaluasi koordinasi antaranggota dan antardepartemen."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pemahaman tentang amal jama'i tidak otomatis memberikan keterampilan teknis manajemen organisasi, seperti penyusunan SOP, pengelolaan konflik, atau evaluasi program. Buku ini perlu dilengkapi dengan pengalaman organisasi dan pembelajaran manajemen yang sesuai kebutuhan."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-7",
+          "title": "Manhaj Haraki 1 & 2",
+          "author": "Munir Muhammad Al-Ghadban",
+          "tema": "Tahapan dan pola gerakan dakwah dalam sirah Nabi",
+          "ulasan": "Manhaj Haraki membahas perjalanan dakwah Nabi Muhammad ﷺ dengan perhatian terhadap tahapan dan pola gerakan dakwah. Melalui pembacaan terhadap sirah, buku ini dapat membantu kader melihat bahwa dakwah berlangsung dalam konteks sosial dan historis tertentu, serta membutuhkan pertimbangan dalam menentukan langkah dan pendekatan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi kader yang ingin memahami perjalanan dakwah secara lebih analitis. Pengurus LDK perlu belajar dari sejarah dakwah Nabi agar tidak memandang aktivitas dakwah hanya sebagai kumpulan kegiatan, tetapi juga sebagai proses yang memiliki tahapan, tantangan, dan pertimbangan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman mengenai pola dan tahapan gerakan dakwah melalui pembacaan terhadap perjalanan Nabi. Kompetensi yang diharapkan adalah kemampuan mengidentifikasi pelajaran dari sejarah dakwah dan memahami konteks yang melatarbelakangi suatu langkah."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai bagi kader yang telah memiliki fondasi keislaman dan pengantar tentang gerakan dakwah. Karena terdiri atas beberapa bagian dan memiliki pembahasan yang lebih luas, buku ini dapat dipelajari secara bertahap, bukan langsung diwajibkan secara keseluruhan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu membaca sejarah dakwah secara lebih terstruktur, mengenali tantangan dalam perjalanan dakwah, dan mengambil pelajaran yang relevan untuk memahami aktivitas dakwah masa kini. Penerapannya tetap perlu mempertimbangkan perbedaan konteks sejarah dan kondisi dakwah kampus."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pembahasan sejarah dan pola gerakan membutuhkan kemampuan membaca konteks. Ada risiko pembaca mengambil suatu strategi dari peristiwa sejarah tanpa mempertimbangkan latar belakang dan kondisi yang berbeda. Buku ini juga berpotensi beririsan dengan literatur sirah."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "fondasi-fikrah-8",
+          "title": "Islam dan Sekularisme",
+          "author": "Syed Muhammad Naquib Al-Attas",
+          "tema": "Pandangan hidup Islam dan kritik terhadap sekularisme",
+          "ulasan": "Buku ini membahas hubungan antara pandangan hidup Islam dan sekularisme serta persoalan pemikiran yang berkaitan dengan keduanya. Pemikirannya dapat membantu kader memahami bahwa persoalan keilmuan dan kehidupan tidak hanya berkaitan dengan informasi atau fakta, tetapi juga dengan kerangka pandang yang digunakan untuk memahami manusia, ilmu, agama, dan masyarakat.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan untuk memperluas wawasan intelektual kader, terutama ketika berhadapan dengan perdebatan mengenai agama, ilmu pengetahuan, dan pandangan hidup modern. Namun, urgensinya tidak sama bagi seluruh pengurus karena pembahasannya lebih konseptual daripada praktis."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman tentang pandangan hidup Islam dan kritik terhadap sekularisme menurut kerangka pemikiran Al-Attas. Kompetensi yang diharapkan adalah kemampuan mengenali persoalan konseptual yang berkaitan dengan ilmu, agama, dan pandangan hidup."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai untuk kader yang telah memiliki fondasi keislaman dan terbiasa membaca buku konseptual. Buku ini sebaiknya ditempatkan pada level pendalaman dan dipelajari secara bertahap, idealnya disertai diskusi atau panduan bacaan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih kritis dalam memahami hubungan antara ilmu, agama, dan pandangan hidup. Buku ini dapat menjadi bahan diskusi untuk memperdalam cara pandang terhadap persoalan kontemporer dan asumsi-asumsi yang mendasarinya."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pembahasannya relatif berat dan membutuhkan kesiapan intelektual. Buku ini tidak secara langsung memberikan panduan teknis tentang dakwah atau pengelolaan organisasi, sehingga kurang tepat dijadikan bacaan awal bagi semua pengurus."
+            }
+          ],
+          "info_url": ""
+        }
+      ]
+    },
+    {
+      "id": "kompetensi-dakwah",
+      "number": "03",
+      "name": "Kompetensi Dakwah",
+      "books": [
+        {
+          "id": "kompetensi-dakwah-1",
+          "title": "Fiqh Dakwah",
+          "author": "Mustafa Masyhur",
+          "tema": "Prinsip, pertimbangan, dan pemahaman dalam menjalankan dakwah",
+          "ulasan": "Buku ini membahas dakwah dari perspektif fikih, yaitu pemahaman terhadap prinsip dan pertimbangan yang diperlukan dalam menjalankan aktivitas dakwah. Pembahasannya dapat membantu kader memahami bahwa dakwah tidak cukup didasarkan pada semangat dan niat baik, tetapi juga membutuhkan ilmu, pertimbangan, serta pemahaman terhadap kondisi yang dihadapi.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi kader LDK karena aktivitas dakwah membutuhkan pemahaman yang tepat, bukan sekadar semangat untuk menyampaikan ajaran Islam. Pengurus perlu memiliki pertimbangan yang matang dalam menentukan langkah, menyikapi persoalan, dan menjalankan program dakwah agar aktivitasnya sesuai dengan tujuan pembinaan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini diarahkan untuk membangun pemahaman mengenai prinsip dan pertimbangan dalam menjalankan dakwah. Kompetensi yang diharapkan adalah kemampuan memahami dakwah sebagai aktivitas yang membutuhkan landasan ilmu, ketepatan sikap, serta pertimbangan terhadap situasi yang dihadapi."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok bagi pengurus yang telah memiliki fondasi keislaman dan pemahaman dasar tentang fikrah dakwah. Buku ini dapat ditempatkan sebagai bacaan awal dalam kategori Kompetensi Dakwah karena menjadi penghubung antara pemahaman konseptual dan pelaksanaan dakwah."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan lebih cermat dalam menentukan pendekatan dakwah, mempertimbangkan kondisi sasaran, dan mengevaluasi ketepatan aktivitas yang dilakukan. Dalam organisasi, buku ini dapat dijadikan bahan diskusi sebelum menyusun program pembinaan atau merespons persoalan yang berkembang di masyarakat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pemahaman prinsip dakwah belum tentu secara langsung menghasilkan keterampilan komunikasi, pengelolaan forum, atau interaksi dengan masyarakat. Karena itu, buku ini perlu dilengkapi dengan bacaan yang lebih praktis mengenai komunikasi dakwah dan pemahaman terhadap mad'u."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "kompetensi-dakwah-2",
+          "title": "Fiqhud Da'wah",
+          "author": "Mohammad Natsir",
+          "tema": "Prinsip dan pelaksanaan dakwah Islam",
+          "ulasan": "Fiqhud Da'wah merupakan salah satu rujukan penting dalam pemikiran dakwah Mohammad Natsir. Buku ini relevan untuk membantu kader memahami dakwah sebagai aktivitas yang membutuhkan landasan pemikiran, pendekatan yang tepat, dan kemampuan menyampaikan ajaran Islam kepada masyarakat.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan karena kader LDK tidak hanya dituntut memahami Islam, tetapi juga mampu menyampaikan dan menghadirkan nilai-nilainya di lingkungan sekitar. Pemahaman terhadap prinsip dakwah dibutuhkan agar aktivitas organisasi tidak berhenti pada kegiatan internal, melainkan memiliki orientasi pembinaan dan kontribusi sosial yang jelas."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini diarahkan pada pemahaman prinsip dan pelaksanaan dakwah. Kompetensi yang diharapkan adalah kemampuan memahami landasan dakwah, mempertimbangkan cara penyampaian, dan melihat dakwah sebagai aktivitas yang membutuhkan kesesuaian antara pesan, pendekatan, dan sasaran."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok bagi seluruh pengurus yang telah memiliki pemahaman dasar keislaman. Buku ini dapat ditempatkan pada level fundamental hingga pengembangan, bergantung pada edisi dan kedalaman materi yang dipilih."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu menjadikan prinsip dakwah sebagai pertimbangan dalam merancang kegiatan, menyampaikan pesan keislaman, dan membangun hubungan dengan mahasiswa di luar lingkungan organisasi."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pemahaman terhadap prinsip dakwah perlu dilengkapi dengan latihan praktis agar kader memiliki keterampilan komunikasi dan mampu menyesuaikan pendekatan dengan karakteristik sasaran. Selain itu, perlu ditelaah bagian-bagian yang beririsan dengan buku Fiqh Dakwah karya Mustafa Masyhur agar tidak terjadi pengulangan materi."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "kompetensi-dakwah-3",
+          "title": "Perangkat-Perangkat Tarbiyah Ikhwanul Muslimin",
+          "author": "Ali Abdul Halim Mahmud",
+          "tema": "Sarana dan metode pembinaan kader",
+          "ulasan": "Buku ini membahas perangkat-perangkat tarbiyah dalam kerangka pembinaan Ikhwanul Muslimin. Pembahasannya relevan untuk membantu kader memahami bahwa proses pembinaan tidak cukup dilakukan melalui penyampaian materi, tetapi juga membutuhkan sarana, metode, dan proses yang terarah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan bagi pengurus yang bertanggung jawab terhadap pembinaan anggota. Program dakwah dan kaderisasi membutuhkan metode yang tepat agar proses pembinaan tidak hanya berorientasi pada pelaksanaan kegiatan, tetapi juga pada perkembangan pengetahuan, sikap, dan kapasitas kader."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini berfokus pada perangkat dan sarana tarbiyah dalam kerangka pembinaan gerakan. Kompetensi yang diharapkan adalah kemampuan mengenali fungsi berbagai sarana pembinaan dan memahami pentingnya proses tarbiyah yang terarah serta berkelanjutan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai untuk pengurus yang terlibat langsung dalam pembinaan kader, terutama pengurus departemen kaderisasi, kajian, atau bidang lain yang berhubungan dengan pengembangan anggota. Buku ini dapat ditempatkan pada level pengembangan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu mengevaluasi sarana pembinaan yang digunakan organisasi dan mempertimbangkan kesesuaiannya dengan kebutuhan anggota. Bagi pengurus yang bertanggung jawab atas program, buku ini dapat menjadi salah satu bahan pertimbangan dalam menyusun metode pembinaan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Pembahasan yang berangkat dari kerangka gerakan tertentu perlu disesuaikan dengan karakteristik dan kebutuhan LDK Al-Fatih. Selain itu, pemahaman tentang sarana tarbiyah belum otomatis membekali pengurus dengan keterampilan fasilitasi, evaluasi pembelajaran, atau pengelolaan program."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "kompetensi-dakwah-4",
+          "title": "Manhaj Ishlah",
+          "author": "Abdurrahman Al-Mursiy Ramadhan",
+          "tema": "Kerangka perbaikan dan perubahan",
+          "ulasan": "Buku ini dipertimbangkan sebagai bacaan yang membahas kerangka perbaikan dan perubahan. Dalam konteks Kompetensi Dakwah, pembahasan mengenai ishlah dapat membantu kader memahami bahwa dakwah berkaitan dengan upaya memperbaiki keadaan, baik pada tingkat individu maupun lingkungan sosial. Buku ini berpotensi menjadi penghubung antara pemahaman tentang tujuan dakwah dan upaya menerjemahkannya menjadi langkah perbaikan yang terarah. Namun, penempatan tersebut perlu dipastikan melalui pemeriksaan isi buku yang digunakan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini berpotensi relevan bagi kader yang ingin memahami dakwah sebagai upaya perbaikan, bukan sekadar penyampaian materi atau pelaksanaan kegiatan. Dalam konteks organisasi mahasiswa, pemahaman tentang perubahan diperlukan agar program dakwah memiliki tujuan dan arah yang jelas."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berdasarkan tema dan identifikasi awal, buku ini berpotensi membangun pemahaman mengenai kerangka perbaikan dan perubahan. Kompetensi yang diharapkan adalah kemampuan menghubungkan tujuan dakwah dengan upaya perbaikan yang terarah. Cakupan substansinya perlu dikonfirmasi melalui penelaahan buku secara langsung."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Lebih sesuai untuk pengurus yang telah memahami prinsip dasar dakwah dan ingin memperdalam pendekatan terhadap proses perbaikan. Buku ini dapat ditempatkan pada level pengembangan hingga pendalaman setelah isi dan tingkat kesulitannya diperiksa."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Apabila substansinya sesuai dengan pemetaan awal, buku ini dapat digunakan untuk membantu kader merumuskan persoalan yang ingin diperbaiki, menentukan arah perubahan, dan mengevaluasi relevansi program dakwah terhadap kebutuhan sasaran."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Informasi yang tersedia belum cukup untuk memastikan cakupan pembahasan dan metode yang ditawarkan buku ini. Oleh karena itu, penilaian terhadap substansi dan manfaat praktisnya masih bersifat sementara sampai edisi, daftar isi, dan isi buku diperiksa."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "kompetensi-dakwah-5",
+          "title": "Revolusi Dakwah Kampus",
+          "author": "",
+          "tema": "Dakwah dan gerakan mahasiswa di lingkungan kampus",
+          "ulasan": "Buku ini dipertimbangkan karena konteks dakwah kampus memiliki karakteristik yang berbeda dari dakwah di lingkungan masyarakat secara umum. Mahasiswa memiliki latar belakang pemikiran, tingkat pemahaman keagamaan, minat, dan persoalan yang beragam. Karena itu, kader LDK perlu memahami dinamika kampus serta tantangan yang muncul dalam menjalankan aktivitas dakwah di lingkungan mahasiswa.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini berpotensi memiliki relevansi tinggi karena membahas konteks dakwah kampus, yaitu lingkungan utama aktivitas LDK Al-Fatih. Kader perlu memahami karakteristik mahasiswa dan dinamika kehidupan kampus agar aktivitas dakwah tidak terlepas dari kebutuhan sasaran."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berdasarkan judulnya, buku ini diarahkan pada dakwah kampus. Kompetensi yang diharapkan adalah pemahaman mengenai tantangan dan pendekatan dakwah dalam lingkungan mahasiswa. Namun, cakupan materi, kerangka pemikiran, dan strategi yang benar-benar dibahas perlu diverifikasi dari buku aslinya."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Berpotensi cocok untuk seluruh pengurus, terutama pengurus yang merancang dan melaksanakan program dakwah kampus. Penetapan levelnya perlu mempertimbangkan kedalaman pembahasan dan kesiapan pembaca."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Jika isi buku mendukung kebutuhan tersebut, kader dapat menggunakannya untuk merefleksikan program dakwah, memahami tantangan mahasiswa, dan merancang aktivitas yang lebih sesuai dengan kondisi kampus."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Identitas bibliografis dan isi buku belum terverifikasi dalam pemetaan ini. Selain itu, buku bertema dakwah kampus belum tentu mencakup keterampilan komunikasi, pemetaan kebutuhan mahasiswa, dan evaluasi program secara praktis."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "kompetensi-dakwah-6",
+          "title": "Bersamamu di Jalan Dakwah Berliku",
+          "author": "",
+          "tema": "Dinamika, tantangan, dan keteguhan dalam perjalanan dakwah",
+          "ulasan": "Buku ini dipertimbangkan sebagai bacaan yang dapat membantu kader merefleksikan dinamika perjalanan dakwah. Aktivitas dakwah tidak selalu berjalan sesuai harapan; kader dapat menghadapi perbedaan pendapat, keterbatasan sumber daya, kelelahan, dan berbagai tantangan dalam menjalankan amanah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini berpotensi relevan bagi pengurus yang sedang menjalankan amanah dakwah dan menghadapi dinamika organisasi. Pemahaman tentang tantangan dakwah dapat membantu kader membangun kesiapan dalam menghadapi kesulitan tanpa kehilangan orientasi terhadap tujuan pembinaan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berdasarkan judulnya, buku ini mengarah pada refleksi perjalanan dakwah dan berbagai tantangan yang menyertainya. Kompetensi yang diharapkan adalah kemampuan merefleksikan pengalaman dakwah, menjaga konsistensi, dan memahami bahwa proses dakwah membutuhkan ketahanan serta kedewasaan sikap. Isi aktualnya perlu diperiksa untuk memastikan kesesuaian dengan pemetaan ini."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Berpotensi sesuai untuk pengurus baru maupun kader yang telah memiliki pengalaman berorganisasi. Namun, penentuan level perlu disesuaikan dengan bentuk tulisan, tingkat kedalaman, dan tujuan utama buku."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Apabila substansinya sesuai, buku ini dapat menjadi bahan refleksi dalam forum pengurus mengenai tantangan menjalankan amanah, menjaga konsistensi, dan menyikapi dinamika kerja tim."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Informasi yang tersedia belum cukup untuk memastikan apakah buku ini lebih menekankan refleksi motivasional, pengalaman perjalanan dakwah, atau pembahasan konseptual. Jika isinya dominan motivasional, buku ini perlu dilengkapi bacaan yang membahas metode dan keterampilan dakwah secara lebih sistematis."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "kompetensi-dakwah-7",
+          "title": "Sejarah Dakwah Nabi",
+          "author": "",
+          "tema": "Perjalanan dakwah Rasulullah ﷺ dan pelajaran dari sirah",
+          "ulasan": "Sejarah dakwah Nabi dapat menjadi sumber pembelajaran mengenai perjalanan dakwah Rasulullah ﷺ, termasuk interaksi dengan masyarakat, penyampaian risalah, menghadapi tantangan, dan membangun komunitas Muslim. Dalam konteks Kompetensi Dakwah, sejarah dakwah tidak hanya dipelajari untuk mengetahui urutan peristiwa, tetapi juga untuk mengambil pelajaran tentang pendekatan, keteladanan, dan pertimbangan dalam berdakwah. Namun, perlu dibedakan antara buku yang terutama menyajikan kronologi sirah dan buku yang secara khusus menganalisis metode dakwah Nabi.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini relevan karena Rasulullah ﷺ merupakan teladan utama dalam berdakwah. Kader perlu memahami perjalanan dakwah beliau agar memiliki rujukan historis dan keteladanan dalam memahami interaksi dengan masyarakat serta menghadapi berbagai tantangan dakwah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini dapat membangun pemahaman mengenai sejarah dakwah Rasulullah ﷺ dan pelajaran yang dapat diambil darinya. Apabila pembahasannya bersifat analitis, buku ini juga dapat membantu kader memahami metode, pendekatan, dan konteks dakwah."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk pengurus yang ingin memperkuat pemahaman tentang sirah. Buku dengan bahasa dan pembahasan dasar dapat ditempatkan pada level fundamental, sedangkan buku yang menganalisis strategi dakwah dapat diberikan pada level pengembangan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader diharapkan mampu mengambil pelajaran dari perjalanan dakwah Nabi dan menghubungkannya dengan tantangan dakwah masa kini secara proporsional. Pembelajaran dapat dilakukan melalui diskusi kasus, refleksi peristiwa sirah, dan identifikasi nilai yang relevan bagi aktivitas dakwah kampus."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Jika buku hanya berisi kronologi sejarah, kontribusinya terhadap keterampilan dakwah praktis mungkin terbatas. Selain itu, pelajaran dari sirah harus diterapkan dengan mempertimbangkan konteks peristiwa, bukan dengan menyalin strategi sejarah secara langsung ke kondisi masa kini."
+            }
+          ],
+          "info_url": ""
+        }
+      ]
+    },
+    {
+      "id": "wawasan-dan-intelektual",
+      "number": "04",
+      "name": "Wawasan dan Intelektual",
+      "books": [
+        {
+          "id": "wawasan-dan-intelektual-1",
+          "title": "Fiqh Sirah",
+          "author": "Muhammad Al-Ghazali",
+          "tema": "Analisis sirah dan pelajaran dari kehidupan Nabi",
+          "ulasan": "Buku ini mengkaji perjalanan hidup Nabi Muhammad SAW dengan menekankan pelajaran dan pemahaman di balik peristiwa-peristiwa sirah. Pembahasannya tidak berhenti pada urutan kejadian, tetapi juga menelaah kondisi masyarakat Arab, perkembangan dakwah, sikap Nabi dalam menghadapi berbagai tantangan, serta hikmah yang dapat diambil dari peristiwa tersebut.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan sebagai penghubung antara pengetahuan sirah dan kemampuan memahami persoalan. Kader tidak cukup hanya mengetahui kronologi kehidupan Nabi, tetapi juga perlu belajar membaca konteks dan pelajaran dari peristiwa dakwah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Menempatkan sirah sebagai bahan pemahaman dan pengambilan pelajaran, bukan sekadar biografi kronologis. Nilai utamanya terletak pada upaya memahami makna peristiwa dalam perjalanan dakwah Nabi."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Fundamental. Cocok bagi kader yang telah memiliki pengetahuan dasar tentang sirah dan ingin mulai mempelajarinya secara reflektif."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat berlatih menghubungkan pelajaran sirah dengan persoalan dakwah, seperti kesabaran, pengambilan keputusan, dan interaksi dengan masyarakat, tanpa menyamakan begitu saja konteks masa Nabi dengan kondisi sekarang."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-2",
+          "title": "Buku Pintar Sejarah Islam",
+          "author": "Qasim A. Ibrahim dan Muhammad A. Saleh",
+          "tema": "Gambaran umum sejarah Islam",
+          "ulasan": "Buku ini menyajikan sejarah Islam secara kronologis, mulai dari kehidupan Nabi Muhammad SAW, perkembangan dakwah dan perluasan wilayah Islam setelah beliau wafat, hingga kemunculan berbagai dinasti dan perkembangan peradaban Islam. Pembahasannya mencakup peristiwa-peristiwa penting dalam sejarah politik, sosial, dan kebudayaan umat Islam, sehingga pembaca dapat memahami bagaimana Islam berkembang dari komunitas awal di Jazirah Arab menjadi peradaban yang meluas ke berbagai wilayah. Buku ini berfungsi sebagai pengantar untuk mengenali alur besar sejarah Islam sebelum mempelajari periode atau peristiwa tertentu secara lebih mendalam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Membantu pembaca membangun pemahaman dasar tentang perjalanan sejarah umat Islam, tokoh-tokoh penting, dan perubahan yang membentuk peradaban Islam. Pengetahuan ini menjadi bekal untuk memahami persoalan umat masa kini dengan mempertimbangkan latar belakang sejarahnya."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berfungsi sebagai pengantar sejarah dengan cakupan luas. Nilai utamanya terletak pada pembentukan kerangka kronologis dan pengenalan terhadap perkembangan sejarah Islam."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Fundamental. Cocok bagi kader yang belum memiliki peta sejarah Islam secara menyeluruh."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Menjadi pijakan untuk menentukan periode yang ingin dikaji lebih jauh, misalnya perkembangan peradaban, kemunduran kerajaan Islam, atau hubungan umat Islam dengan bangsa lain."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-3",
+          "title": "Sumbangan Peradaban Islam pada Dunia",
+          "author": "Raghib As-Sirjani",
+          "tema": "Kontribusi peradaban Islam terhadap ilmu dan kehidupan manusia",
+          "ulasan": "Buku ini membahas kontribusi peradaban Islam terhadap perkembangan ilmu pengetahuan dan kehidupan manusia. Pembahasannya meliputi perkembangan tradisi keilmuan, penerjemahan karya-karya terdahulu, lembaga pendidikan dan penelitian, serta kontribusi ilmuwan Muslim dalam berbagai bidang. Penulis juga menguraikan hubungan antara perkembangan peradaban Islam dan kemajuan ilmu pengetahuan dunia.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan untuk memperluas wawasan kader tentang hubungan Islam, ilmu pengetahuan, dan peradaban. Hal ini membantu menghindari pemahaman sejarah Islam yang hanya berpusat pada konflik dan kekuasaan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Mengangkat kontribusi umat Islam dalam perkembangan ilmu dan tradisi keilmuan, dengan pembahasan antara lain tentang perpustakaan, penerjemahan, dan ilmuwan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok setelah kader memiliki gambaran dasar sejarah Islam. Tebalnya buku membuat pembacaan bertahap lebih realistis."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat mengambil pelajaran tentang pentingnya budaya ilmu, dukungan terhadap penelitian, dan pembangunan institusi keilmuan dalam kehidupan umat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-4",
+          "title": "Bangkit dan Runtuhnya Andalusia",
+          "author": "Raghib As-Sirjani",
+          "tema": "Perkembangan dan kemunduran peradaban Islam di Andalusia",
+          "ulasan": "Buku ini mengisahkan perjalanan kekuasaan Islam di Andalusia, mulai dari masuknya Islam ke Semenanjung Iberia, perkembangan pemerintahan dan peradabannya, hingga kemunduran dan berakhirnya kekuasaan Islam di wilayah tersebut. Pembahasannya mencakup pergantian kekuasaan, konflik internal, hubungan antarkelompok, serta kondisi yang memengaruhi naik dan turunnya peradaban Islam di Andalusia.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan untuk membantu kader mempelajari kemunduran umat melalui kasus sejarah konkret, bukan hanya melalui slogan tentang kejayaan masa lalu."
+            },
+            {
+              "label": "Substansi",
+              "value": "Menyajikan perjalanan historis Andalusia dan perkembangan peradaban Islam di wilayah tersebut, termasuk kontribusinya terhadap ilmu pengetahuan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Lebih sesuai bagi kader yang sudah mengenal garis besar sejarah Islam dan siap mempelajari satu wilayah secara lebih terperinci."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat mengidentifikasi faktor politik, sosial, dan intelektual yang perlu ditelaah ketika mempelajari kejayaan serta kemunduran suatu peradaban."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-5",
+          "title": "Api Sejarah 1 dan 2",
+          "author": "Ahmad Mansur Suryanegara",
+          "tema": "Sejarah Indonesia dan peran umat Islam",
+          "ulasan": "Kedua buku ini membahas sejarah Indonesia dengan memberikan perhatian besar pada peran Islam dan umat Islam dalam perjalanan bangsa. Penulis menelaah proses masuk dan berkembangnya Islam, peran tokoh dan organisasi Islam, serta keterlibatan umat Islam dalam menghadapi kolonialisme dan memperjuangkan kemerdekaan. Penulis juga mengajukan pembacaan ulang terhadap sejumlah narasi sejarah Indonesia yang menurutnya belum cukup menonjolkan peran umat Islam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Penting bagi kader di Indonesia agar memahami sejarah umat Islam dalam konteks masyarakat dan bangsa tempat mereka berdakwah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Menyoroti peran umat Islam dalam berbagai fase sejarah Indonesia, sehingga pembaca diajak melihat hubungan antara perkembangan Islam dan perjalanan bangsa."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok setelah kader memiliki dasar sejarah umum dan siap menelaah narasi sejarah Indonesia dari perspektif tertentu."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Mendorong kader menelusuri peran tokoh, organisasi, dan gerakan Islam dalam perubahan sosial serta sejarah kebangsaan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-6",
+          "title": "Sejarah Indonesia Modern 1200–2004",
+          "author": "M. C. Ricklefs",
+          "tema": "Sejarah Indonesia dari masa awal Islam hingga era reformasi",
+          "ulasan": "Buku ini menyajikan sejarah Indonesia dalam rentang waktu panjang, mulai dari kedatangan Islam hingga perkembangan Indonesia setelah Soeharto. Susunan pembahasannya mencakup masa prakolonial, kolonialisme, kebangkitan nasional, revolusi, dan Indonesia merdeka. Salah satu catatan pentingnya adalah porsi sejarah Jawa yang relatif besar.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Penting untuk membekali kader dengan pemahaman sejarah Indonesia yang lebih luas agar tidak hanya mengandalkan satu narasi atau perspektif kelompok."
+            },
+            {
+              "label": "Substansi",
+              "value": "Memberikan gambaran lintas periode mengenai perkembangan politik, masyarakat, dan perubahan sejarah Indonesia dari masa ke masa."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pendalaman. Cakupan dan rentang waktunya luas, sehingga lebih sesuai bagi kader yang siap membaca buku sejarah panjang dan membandingkan berbagai interpretasi."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Dapat digunakan sebagai pembanding ketika membaca sejarah gerakan Islam Indonesia, kolonialisme, kebangkitan nasional, dan perkembangan negara modern."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-7",
+          "title": "Jaringan Ulama Timur Tengah dan Kepulauan Nusantara",
+          "author": "Azyumardi Azra",
+          "tema": "Sejarah jaringan keilmuan Islam Nusantara",
+          "ulasan": "Buku ini mengkaji hubungan intelektual dan keagamaan antara ulama di Timur Tengah, khususnya Makkah dan Madinah, dengan ulama di Nusantara pada abad ke-17 dan ke-18. Penulis menelusuri jaringan guru dan murid, perjalanan para ulama, transmisi ilmu keislaman, serta penyebaran gagasan pembaruan keagamaan. Pembahasannya juga menyoroti peran ulama Nusantara dalam menghubungkan tradisi keilmuan di Haramain dengan perkembangan Islam di wilayah Melayu-Indonesia.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan untuk memahami bahwa perkembangan Islam di Nusantara tidak berlangsung secara terisolasi, tetapi terhubung dengan jaringan keilmuan dan dinamika intelektual dunia Islam."
+            },
+            {
+              "label": "Substansi",
+              "value": "Menelaah hubungan ulama, transmisi ilmu, dan jaringan intelektual yang menghubungkan Timur Tengah dengan Nusantara, khususnya pada abad ke-17 dan ke-18."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pendalaman. Cocok bagi kader yang sudah memiliki dasar sejarah Islam Indonesia dan ingin mengkaji sejarah intelektual secara lebih akademis."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Membantu kader memahami pentingnya jaringan keilmuan, tradisi belajar, dan hubungan antarpusat ilmu dalam perkembangan pemikiran Islam."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-8",
+          "title": "Gerakan Modern Islam di Indonesia",
+          "author": "Deliar Noer",
+          "tema": "Sejarah gerakan pembaruan Islam Indonesia",
+          "ulasan": "Buku ini mengkaji perkembangan gerakan Islam modern di Indonesia pada periode 1900–1942. Pembahasannya meliputi perkembangan pendidikan Islam, munculnya organisasi dan gerakan pembaruan seperti Muhammadiyah, Persatuan Islam, dan Sarekat Islam, serta hubungan gerakan tersebut dengan pemerintah kolonial, kelompok tradisional, dan kalangan nasionalis. Penulis juga membahas pengaruh pemikiran pembaruan dari Timur Tengah dan perkembangannya dalam konteks masyarakat Indonesia.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Sangat relevan bagi kader dakwah kampus karena membantu memahami akar sejarah organisasi dan gerakan Islam modern di Indonesia."
+            },
+            {
+              "label": "Substansi",
+              "value": "Membahas perkembangan pemikiran dan gerakan Islam, termasuk organisasi seperti Muhammadiyah dan Persatuan Islam, serta dinamika hubungan gerakan Islam dengan masyarakat dan politik."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang ingin memahami sejarah gerakan Islam secara lebih serius setelah memperoleh dasar sejarah Indonesia."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Membantu kader membaca kesinambungan dan perubahan dalam gerakan Islam, serta memahami bahwa organisasi dakwah tumbuh dalam konteks sejarah tertentu."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-9",
+          "title": "Inteligensia Muslim dan Kuasa",
+          "author": "Yudi Latif",
+          "tema": "Intelektual Muslim dan relasinya dengan kekuasaan",
+          "ulasan": "Buku ini menelusuri perkembangan kaum inteligensia Muslim Indonesia dan hubungannya dengan pembentukan gagasan kebangsaan serta kekuasaan. Pembahasannya berpusat pada kemunculan kelompok terpelajar Muslim, perubahan cara berpikir mereka, dan peran intelektual dalam perkembangan masyarakat Indonesia. Buku ini juga menelaah hubungan antara agama, pendidikan, identitas, dan politik dalam perjalanan sejarah kaum inteligensia Muslim.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Penting untuk kader yang perlu memahami hubungan antara gagasan, kelompok intelektual, dan kekuasaan dalam kehidupan publik."
+            },
+            {
+              "label": "Substansi",
+              "value": "Mengkaji perkembangan inteligensia Muslim Indonesia dan relasinya dengan kekuasaan, bukan sekadar menyajikan biografi tokoh secara terpisah."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pendalaman. Lebih cocok bagi kader yang sudah memiliki bekal sejarah dan tertarik pada analisis sosial-politik."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Membantu kader menganalisis bagaimana gagasan keagamaan dan intelektual berinteraksi dengan struktur kekuasaan serta perubahan masyarakat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-10",
+          "title": "Budaya Ilmu: Satu Penjelasan",
+          "author": "Wan Mohd Nor Wan Daud",
+          "tema": "Budaya keilmuan dalam kehidupan Muslim",
+          "ulasan": "Buku ini membahas konsep budaya ilmu dalam perspektif Islam, termasuk kedudukan ilmu dalam kehidupan individu dan masyarakat. Penulis menguraikan hubungan antara pencarian ilmu, pandangan hidup, pendidikan, dan pembentukan peradaban. Pembahasannya juga menyoroti pentingnya tradisi keilmuan, penghargaan terhadap ilmu dan orang berilmu, serta kondisi yang mendukung atau menghambat berkembangnya budaya ilmu dalam masyarakat Muslim.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan untuk kader dakwah yang tidak cukup hanya memiliki semangat belajar, tetapi juga perlu membangun budaya keilmuan yang serius, terarah, dan berkelanjutan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Membahas budaya ilmu sebagai bagian penting dari kehidupan dan perkembangan masyarakat Muslim, sehingga ilmu tidak berhenti sebagai pengetahuan individual."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang telah memiliki dasar keislaman dan ingin memperdalam pandangan tentang kedudukan ilmu dalam kehidupan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Mendorong kader membangun kebiasaan membaca, berdiskusi, mengembangkan pemikiran, serta menjadikan ilmu sebagai dasar dalam mengambil sikap dan berkontribusi."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-11",
+          "title": "Manusia dan Kebudayaan Indonesia",
+          "author": "Koentjaraningrat",
+          "tema": "Masyarakat dan keragaman budaya Indonesia",
+          "ulasan": "Buku ini memperkenalkan keragaman masyarakat dan kebudayaan Indonesia melalui pendekatan antropologi. Pembahasannya mencakup unsur-unsur kebudayaan, pola kehidupan masyarakat, sistem kekerabatan, kepercayaan, adat istiadat, serta perbedaan kebudayaan antarkelompok masyarakat di Indonesia. Melalui berbagai uraian tentang masyarakat Indonesia, buku ini memperlihatkan bagaimana kebudayaan terbentuk dan diwariskan dalam kehidupan sosial.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan bagi kader dakwah yang berinteraksi dengan masyarakat beragam. Memahami budaya membantu kader membaca konteks sosial sebelum menentukan pendekatan dakwah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Membahas manusia dan kebudayaan Indonesia dalam perspektif antropologi. Rincian tema perlu disesuaikan dengan edisi yang digunakan karena susunan dan cakupan buku dapat berbeda."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang ingin memperluas wawasan sosial dan memahami masyarakat di luar lingkungan pergaulannya sendiri."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Membantu kader lebih peka terhadap keragaman kebiasaan dan konteks masyarakat, serta menghindari generalisasi ketika memahami perilaku suatu kelompok."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-12",
+          "title": "Teori Sosial",
+          "author": "Robert M. Z. Lawang",
+          "tema": "Konsep dan kerangka analisis sosial",
+          "ulasan": "Buku ini membahas konsep dan teori yang digunakan untuk memahami kehidupan masyarakat serta hubungan antarmanusia. Pembahasannya berkaitan dengan konsep dasar sosiologi, struktur sosial, tindakan dan interaksi sosial, kelompok, lembaga, serta berbagai gejala yang muncul dalam kehidupan bermasyarakat. Teori sosial digunakan sebagai kerangka untuk menjelaskan bagaimana masyarakat terbentuk, berfungsi, dan mengalami perubahan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan untuk kader yang ingin memahami persoalan masyarakat secara lebih terstruktur, bukan hanya berdasarkan pengalaman pribadi atau asumsi."
+            },
+            {
+              "label": "Substansi",
+              "value": "Diharapkan berfungsi sebagai pengantar konsep dan teori untuk membaca hubungan serta gejala sosial. Rincian konsep spesifik perlu disesuaikan dengan daftar isi edisi yang dipakai."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pendalaman. Lebih sesuai bagi kader yang siap mempelajari istilah dan kerangka teoretis ilmu sosial."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Dapat menjadi dasar untuk menganalisis persoalan sosial secara lebih sistematis dan menguji penjelasan yang digunakan dalam diskusi dakwah."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-13",
+          "title": "Pengantar Filsafat Ilmu",
+          "author": "Jujun S. Suriasumantri",
+          "tema": "Dasar berpikir ilmiah dan hakikat ilmu pengetahuan",
+          "ulasan": "Buku ini memperkenalkan filsafat ilmu melalui pembahasan mengenai hakikat pengetahuan dan ilmu pengetahuan. Penulis menguraikan persoalan tentang apa yang dapat diketahui, bagaimana pengetahuan diperoleh, serta bagaimana kebenaran ilmiah dipertanggungjawabkan. Pembahasannya mencakup dimensi ontologi, epistemologi, dan aksiologi, termasuk hubungan ilmu dengan metode berpikir, perkembangan pengetahuan, dan tanggung jawab manusia dalam menggunakan ilmu.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Penting bagi kader yang terlibat dalam kajian dan diskusi agar tidak mudah menyamakan opini, pengalaman pribadi, dan kesimpulan ilmiah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berfungsi sebagai pengantar persoalan dasar filsafat ilmu dan cara berpikir ilmiah. Detail pembahasan perlu dicocokkan dengan edisi yang digunakan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Fundamental. Dapat menjadi pengantar bagi kader yang ingin membangun kebiasaan berpikir lebih sistematis, meskipun sebagian konsepnya memerlukan pendampingan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Membantu kader memeriksa dasar argumen, kejelasan istilah, serta hubungan antara bukti dan kesimpulan ketika menyusun materi kajian atau mengambil sikap terhadap isu."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-14",
+          "title": "Filsafat Ilmu: Perspektif Barat dan Islam",
+          "author": "Adian Husaini dkk.",
+          "tema": "Landasan ilmu pengetahuan dalam perspektif Barat dan Islam",
+          "ulasan": "Buku ini membahas konsep ilmu dan landasan filsafat yang mendasari kegiatan keilmuan melalui perbandingan perspektif Barat dan Islam. Topik yang dibahas antara lain sekularisasi ilmu, tradisi keilmuan Islam, epistemologi, konsep dan sumber ilmu, metodologi ilmiah, serta hubungan ilmu dengan adab. Buku ini juga menguraikan gagasan Islamisasi ilmu pengetahuan dan menyampaikan kritik terhadap sejumlah asumsi dalam tradisi keilmuan modern dari sudut pandang Islam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan untuk kader yang ingin memahami bahwa pembahasan ilmu tidak hanya menyangkut fakta, tetapi juga asumsi tentang sumber pengetahuan dan cara menilai kebenaran."
+            },
+            {
+              "label": "Substansi",
+              "value": "Mengkaji filsafat ilmu dengan perhatian pada perbedaan perspektif Barat dan Islam, khususnya terkait kedudukan wahyu, akal, dan pengalaman empiris."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pendalaman. Lebih sesuai bagi kader yang telah mengenal dasar filsafat ilmu sehingga dapat memahami perbandingan perspektif dengan lebih kritis."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Dapat digunakan sebagai bahan diskusi tentang hubungan ilmu dan pandangan hidup Islam, sekaligus melatih kader mengidentifikasi asumsi filosofis dalam suatu argumen."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "wawasan-dan-intelektual-15",
+          "title": "Ekonomi Islam",
+          "author": "P3EI",
+          "tema": "Dasar pemikiran dan sistem ekonomi Islam",
+          "ulasan": "Buku ini membahas dasar-dasar pemikiran ekonomi Islam, mulai dari pandangan Islam tentang kehidupan ekonomi hingga prinsip-prinsip yang mengatur kegiatan produksi, konsumsi, dan distribusi. Pembahasannya mencakup perilaku ekonomi manusia, kepemilikan dan pengelolaan sumber daya, kesejahteraan, serta peran nilai dan ketentuan syariah dalam aktivitas ekonomi. Buku ini juga menjelaskan kerangka sistem ekonomi Islam sebagai pendekatan dalam memahami dan mengatur kegiatan ekonomi.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Penting untuk memperluas wawasan kader agar memahami persoalan umat tidak hanya dari sisi sejarah dan politik, tetapi juga sistem ekonomi dan kegiatan ekonomi masyarakat."
+            },
+            {
+              "label": "Substansi",
+              "value": "Menyajikan kerangka ekonomi Islam sebagai bidang kajian, dengan perhatian pada mekanisme ekonomi dan nilai-nilai yang mendasari aktivitas ekonomi."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang ingin memperoleh dasar ekonomi Islam. Karena merupakan buku teks yang cukup luas, pembacaan bisa dibagi berdasarkan topik."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Membantu kader mengenali konsep ekonomi Islam dan menggunakannya sebagai bekal awal ketika mendiskusikan persoalan ekonomi umat."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        }
+      ]
+    },
+    {
+      "id": "pengembangan-diri",
+      "number": "05",
+      "name": "Pengembangan Diri",
+      "books": [
+        {
+          "id": "pengembangan-diri-1",
+          "title": "How to Master Your Habits",
+          "author": "Felix Siauw",
+          "tema": "Pembentukan kebiasaan dan disiplin diri",
+          "ulasan": "Buku ini membahas bagaimana seseorang dapat menguasai suatu keahlian melalui pembentukan kebiasaan (habits), bukan sekadar mengandalkan bakat atau motivasi. Felix Siauw menjelaskan bahwa kebiasaan terbentuk melalui latihan dan pengulangan hingga suatu aktivitas dapat dilakukan secara otomatis. Pembahasannya mencakup pengertian dan sifat kebiasaan, proses pembentukannya, serta pentingnya latihan yang konsisten dalam mengembangkan kemampuan. Buku ini juga mengarahkan pembaca untuk membangun kebiasaan yang mendukung pencapaian tujuan, dengan konteks khusus pengembangan kemampuan yang dibutuhkan dalam perjuangan dakwah Islam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan bagi kader yang perlu menjaga konsistensi belajar, ibadah, dan tanggung jawab organisasi. Tantangan kader bukan hanya mengetahui hal yang baik, tetapi membangun kebiasaan untuk melakukannya secara berkelanjutan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Fokus utamanya adalah pembentukan dan pengelolaan kebiasaan. Buku ini ditempatkan untuk membantu kader menghubungkan niat dengan perilaku yang dilakukan secara konsisten."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Fundamental. Cocok bagi kader yang sedang membangun rutinitas dan kedisiplinan pribadi."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat menyusun satu kebiasaan yang ingin dibangun, menetapkan waktu pelaksanaan, dan mengevaluasi konsistensinya secara berkala."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "pengembangan-diri-2",
+          "title": "Filosofi Teras",
+          "author": "Henry Manampiring",
+          "tema": "Pengelolaan emosi dan respons terhadap keadaan",
+          "ulasan": "Buku ini memperkenalkan filsafat Stoisisme sebagai cara memahami kehidupan dan menghadapi persoalan sehari-hari. Penulis menjelaskan konsep-konsep utama Stoisisme, terutama pembedaan antara hal yang berada dalam kendali manusia dan hal yang berada di luar kendalinya. Pembahasannya juga mencakup cara menyikapi emosi negatif, menghadapi penilaian orang lain, mengelola kekhawatiran, dan membangun respons yang lebih rasional terhadap berbagai keadaan.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan bagi kader yang menghadapi tekanan akademik, perbedaan pendapat, kritik, dan dinamika organisasi. Kemampuan mengelola respons membantu kader agar tidak langsung bertindak berdasarkan emosi."
+            },
+            {
+              "label": "Substansi",
+              "value": "Memperkenalkan prinsip Stoisisme, terutama cara menilai keadaan dan mengelola respons terhadap hal-hal yang terjadi dalam kehidupan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Fundamental. Bahasanya relatif populer sehingga dapat menjadi pintu masuk untuk refleksi diri dan pengelolaan emosi."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat berlatih membedakan fakta, penilaian pribadi, dan respons yang dipilih ketika menghadapi masalah."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Landasan Stoisisme tidak sepenuhnya sama dengan pandangan hidup Islam. Karena itu, buku ini sebaiknya menjadi bahan pembanding dan refleksi, bukan rujukan utama dalam membangun konsep keislaman."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "pengembangan-diri-3",
+          "title": "How to Win Friends and Influence People",
+          "author": "Dale Carnegie",
+          "tema": "Komunikasi interpersonal dan hubungan antarmanusia",
+          "ulasan": "Buku ini membahas prinsip-prinsip membangun hubungan interpersonal dan memengaruhi orang lain melalui komunikasi. Penulis menguraikan cara memperlakukan orang lain dengan baik, menunjukkan ketertarikan yang tulus, mendengarkan, menyampaikan kritik tanpa mempermalukan, serta menyampaikan pendapat agar lebih mudah diterima. Buku ini juga membahas cara memperoleh kerja sama dan mengubah perbedaan pendapat menjadi komunikasi yang lebih konstruktif.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Sangat relevan bagi kader yang bekerja dalam tim, mengoordinasikan kegiatan, mengajak orang berpartisipasi, dan berinteraksi dengan masyarakat."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berisi prinsip komunikasi dan hubungan interpersonal, termasuk cara memperhatikan sudut pandang orang lain dan membangun interaksi yang lebih efektif."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Fundamental. Cocok bagi kader pada berbagai tahap, terutama yang ingin meningkatkan kemampuan berkomunikasi dan bekerja sama."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat melatih cara memberikan masukan, mendengarkan anggota, menyampaikan instruksi, dan menyelesaikan perbedaan tanpa merusak hubungan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "pengembangan-diri-4",
+          "title": "Cara Cerdas Mengambil Keputusan",
+          "author": "Akram Ridha",
+          "tema": "Pengambilan keputusan dan pertimbangan sebelum bertindak",
+          "ulasan": "Buku ini dipilih untuk mendukung kemampuan kader dalam menentukan pilihan secara lebih terarah. Dalam kehidupan organisasi, keputusan sering kali melibatkan keterbatasan waktu, beberapa alternatif, serta konsekuensi bagi anggota dan program.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan bagi kader yang memegang tanggung jawab, terutama ketika harus memilih prioritas, menentukan langkah, atau merespons persoalan organisasi."
+            },
+            {
+              "label": "Substansi",
+              "value": "Diarahkan pada proses pengambilan keputusan. Nilai utamanya bagi Mantuba adalah membantu kader mempertimbangkan pilihan dan konsekuensi, bukan sekadar mengambil keputusan dengan cepat."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang mulai menerima tanggung jawab dan menghadapi persoalan yang memerlukan pertimbangan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Dapat diterapkan melalui latihan menganalisis masalah, membandingkan alternatif, mempertimbangkan risiko, dan mengevaluasi hasil keputusan."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "pengembangan-diri-5",
+          "title": "Menjadi Pemimpin yang Efektif dan Berpengaruh",
+          "author": "Jamal Madhi",
+          "tema": "Kepemimpinan dan kemampuan mengarahkan orang lain",
+          "ulasan": "Buku ini dipilih untuk mendukung pengembangan kemampuan memimpin. Dalam konteks Mantuba, kepemimpinan tidak hanya berarti memegang jabatan, tetapi juga mengarahkan pekerjaan, membangun kepercayaan, dan membantu orang lain menjalankan tanggung jawabnya.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan bagi pengurus dan kader yang mulai memegang amanah koordinasi. Mereka perlu belajar mengarahkan pekerjaan tanpa hanya mengandalkan instruksi atau kedudukan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Berfokus pada pengembangan efektivitas kepemimpinan dan kemampuan memengaruhi orang lain."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Lebih sesuai bagi kader yang sudah terlibat dalam kerja tim dan mulai menjalankan peran koordinasi."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Kader dapat mengevaluasi cara memberikan arahan, membagi tanggung jawab, memberikan umpan balik, dan mendampingi anggota."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "pengembangan-diri-6",
+          "title": "Team and Team Works",
+          "author": "Schermerhorn",
+          "tema": "Kerja tim dan kolaborasi organisasi",
+          "ulasan": "Buku ini dipilih untuk melengkapi pembahasan kepemimpinan dengan pemahaman tentang kerja kolektif. Dalam organisasi, keberhasilan tidak hanya ditentukan oleh kemampuan individu, tetapi juga pembagian peran, komunikasi, koordinasi, dan cara anggota menyelesaikan masalah bersama.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Sangat relevan bagi kader yang menjalankan program secara kolektif. Hambatan organisasi sering kali bukan karena anggota tidak mampu, tetapi karena koordinasi dan pembagian tanggung jawab kurang berjalan."
+            },
+            {
+              "label": "Substansi",
+              "value": "Ditempatkan sebagai bacaan tentang dinamika kerja tim dan kolaborasi. Detail konsep yang dibahas perlu mengikuti edisi buku yang benar-benar digunakan."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang sudah terlibat dalam kepanitiaan, departemen, atau tim pelaksana program."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Dapat digunakan untuk mengevaluasi pembagian peran, komunikasi, penyelesaian konflik, dan pertanggungjawaban anggota setelah sebuah program selesai."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "pengembangan-diri-7",
+          "title": "Leaders Eat Last",
+          "author": "Simon Sinek",
+          "tema": "Kepemimpinan yang membangun kepercayaan dan keamanan tim",
+          "ulasan": "Buku ini membahas kepemimpinan melalui gagasan bahwa pemimpin perlu menciptakan lingkungan yang membuat anggota kelompok merasa aman, dihargai, dan terlindungi. Sinek menggunakan konsep Circle of Safety untuk menjelaskan bagaimana kepercayaan dan rasa aman dalam kelompok memengaruhi kerja sama. Pembahasannya juga mengaitkan perilaku pemimpin, kondisi lingkungan kerja, hubungan antaranggotanya, serta faktor biologis dan sosial yang memengaruhi perilaku manusia dalam organisasi.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Relevan bagi pengurus yang ingin membangun lingkungan organisasi yang sehat, terutama ketika anggota menghadapi beban kerja, kesalahan, perbedaan pendapat, atau tekanan program."
+            },
+            {
+              "label": "Substansi",
+              "value": "Menekankan hubungan antara kepemimpinan, rasa aman, kepercayaan, dan kerja sama. Buku ini mengajak pembaca melihat kepemimpinan bukan semata-mata sebagai pengendalian, tetapi juga tanggung jawab terhadap orang yang dipimpin."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Pengembangan. Cocok bagi kader yang sudah memiliki pengalaman bekerja dalam tim atau menjalankan amanah kepemimpinan."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Pemimpin dapat mengevaluasi apakah anggota merasa aman menyampaikan kendala, apakah kesalahan ditangani secara konstruktif, dan apakah pembagian beban kerja dilakukan secara adil."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        }
+      ]
+    },
+    {
+      "id": "tambahan",
+      "number": "06",
+      "name": "Tambahan",
+      "books": [
+        {
+          "id": "tambahan-1",
+          "title": "Jundullah: Mengenal Intelektualitas dan Akhlak Tentara Allah SWT",
+          "author": "Said Hawwa",
+          "tema": "",
+          "ulasan": "Buku ini membahas bekal yang perlu dimiliki seorang kader atau aktivis dakwah, terutama dalam aspek ilmu, akhlak, pemahaman Islam, dan tanggung jawab terhadap dakwah. Buku ini mengajak pembaca memahami bahwa aktivitas dakwah tidak cukup hanya dengan semangat, tetapi membutuhkan ilmu yang benar, pembentukan akhlak, kedewasaan berpikir, serta pemahaman terhadap kondisi umat. Buku ini lebih sesuai untuk kader yang sudah memiliki dasar keislaman dan ingin meningkatkan kapasitas intelektual serta kualitas dirinya sebagai aktivis dakwah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Sangat relevan dengan kebutuhan kader dakwah karena membahas bekal dasar yang perlu dimiliki seorang kader yang ingin berkhidmat di jalan Allah. Pembahasannya tidak hanya mengenai akhlak, tetapi juga ilmu pengetahuan, pemahaman Islam, pemahaman dakwah, serta kondisi umat."
+            },
+            {
+              "label": "Substansi",
+              "value": "Kompetensi yang dibangun meliputi pemahaman keislaman, wawasan keilmuan, akhlak, pola pikir, pemahaman terhadap umat dan realitas kekinian, serta pemahaman dakwah. Daftar isi yang tersedia menunjukkan pembahasan ilmu Al-Qur'an, Sunnah, ushul fikih, aqidah, akhlak, fikih, sejarah umat Islam dan kondisi kekiniannya, kajian Islam kontemporer, serta pemahaman dan praktik dakwah."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok terutama untuk kader/pengurus yang sudah memiliki dasar keislaman, khususnya kader yang mulai diarahkan menjadi aktivis atau penggerak dakwah. Level termasuk Pengembangan menuju pendalaman. Buku ini bukan sekadar pengenalan Islam dasar. Ia mengarahkan pembaca untuk memahami ilmu, akhlak, dakwah, dan kondisi umat secara lebih luas."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Setelah membaca, perubahan yang diharapkan bukan hanya bertambahnya pengetahuan, tetapi terbentuknya pola pikir, akhlak, kesadaran terhadap tanggung jawab dakwah, dan kemampuan melihat persoalan umat dengan perspektif Islam. Kader diharapkan tidak berhenti pada ilmu, tetapi menerjemahkannya dalam sikap dan aktivitas dakwah."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "Untuk kader yang benar-benar baru, buku ini dapat terasa cukup berat sehingga lebih baik didahului buku pengantar."
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "tambahan-2",
+          "title": "MINHAJ Berislam, dari Ritual hingga Intelektual",
+          "author": "Hamid Fahmy Zarkasyi",
+          "tema": "Pemahaman tentang makna dan cara berislam dari Ritual (syariah) hingga Intelektual",
+          "ulasan": "Buku ini mencoba menggambarkan pemahaman tentang makna dan cara (minhaj) berislam dari yang tingkat ritual (syariah), diikuti tingkat mental emosional (akidah) yang dijaga dengan ketakwaan dan dibuktikan dalam perbuatan sosial (ihsan), bahkan hingga sampai kepada tingkat berislam secara intelektual yaitu berfikir secara Islam berbasis pandangan hidup (worldview). Pembahasannya difokuskan kepada gambaran sederhana bagaimana seharusnya seseorang berislam.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini sangat relevan untuk dibaca setiap kader dakwah, agar keislaman tidak hanya berbuah pada ritual semata melainkan berbuah pada perbuatan sosial (ihsan). Dimana realita saat ini banyak muslim yang mengaku islam tetapi perilaku dan pemahamannya melenceng dari pemahaman & ajaran islam. Maka buku ini menjaga para kader dari penyakit tersebut."
+            },
+            {
+              "label": "Substansi",
+              "value": "-"
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Walaupun penulis memaksudkan buku ini untuk mereka yang masih awam tentang Islam, tapi kandungan buku ini sangat cocok untuk dibaca oleh para kader dakwah untuk membangun pemahaman & kesadaran dalam berislam sampai kepada taraf berihsan. Akan tetapi gaya bahasa & diksi yang digunakan relatif menengah, tidak terlalu mudah dan tidak terlalu sulit."
+            },
+            {
+              "label": "Implementasi",
+              "value": "-"
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "tambahan-3",
+          "title": "Kembali Dalam Dekapan Tarbiyah",
+          "author": "Dr. Yusuf Al-Qardhawi",
+          "tema": "",
+          "ulasan": "Buku ini membahas pentingnya menghidupkan hati sebagai dasar utama dalam proses tarbiyah. Di dalamnya dijelaskan bahwa iman bukan sekadar pengetahuan, ucapan, atau ritual ibadah, tetapi harus tertanam dalam hati dan tercermin dalam amal serta perilaku. Pembahasannya menekankan pentingnya menjaga hati agar tetap dekat dengan Allah, lembut, khusyuk, dan tidak terjebak dalam kekerasan hati. Buku ini juga mengarahkan pembaca untuk memahami bahwa pembentukan kader tidak hanya berkaitan dengan ilmu dan aktivitas dakwah, tetapi juga dengan pembinaan iman, keikhlasan, dan hubungan yang kuat dengan Allah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Sangat Dibutuhkan, karena kader dakwah tidak cukup hanya memiliki pengetahuan dan kemampuan berdakwah, tetapi juga membutuhkan pembinaan iman dan hati. Bagian ini mengingatkan bahwa aktivitas dakwah harus berangkat dari hati yang hidup, dekat dengan Allah, ikhlas, dan memiliki kesadaran terhadap pertanggungjawaban amal. Hal ini penting agar kader tidak hanya aktif secara organisasi, tetapi juga memiliki landasan ruhiyah yang kuat."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun kesadaran ruhiyah dan keimanan kader. Ditekankan bahwa iman bukan sekadar pengetahuan atau ucapan, tetapi harus tertanam dalam hati dan diwujudkan melalui amal. Buku ini juga mengajarkan pentingnya menjaga hati agar tetap hidup, lembut, khusyuk, dan senantiasa terhubung dengan Allah. Dengan demikian, yang dibangun bukan hanya kapasitas berpikir kader, tetapi juga karakter, keikhlasan, keteguhan, dan orientasi kepada Allah."
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Cocok untuk kader dakwah yang sudah memiliki dasar keislaman dan sedang memasuki tahap pembinaan yang lebih serius, terutama kader pemula hingga menengah. Materinya cukup mendalam dalam aspek ruhiyah, tetapi masih dapat dipahami jika disertai arahan atau diskusi dari pembina. Untuk kader yang benar-benar baru, sebaiknya diberikan setelah mendapatkan pemahaman dasar tentang iman, ibadah, dan konsep tarbiyah agar pembahasannya lebih mudah diterima."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Dampaknya adalah kader diarahkan untuk memperbaiki hubungan dengan Allah sebelum dan ketika menjalankan aktivitas dakwah. Kader diharapkan lebih menjaga hati, memperbanyak dzikir, memperbaiki niat, meningkatkan keikhlasan, serta menyadari bahwa dakwah merupakan bentuk pengabdian kepada Allah. Fungsinya mungkin bersinggungan dengan buku-buku tentang tazkiyatun nafs, akhlak, atau pembinaan ruhiyah, tetapi kekuatannya terletak pada pengaitan antara kehidupan hati dengan proses tarbiyah dan pembentukan kader dakwah."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        },
+        {
+          "id": "tambahan-4",
+          "title": "Bismillah Aku Siap Lelah",
+          "author": "Dr. Mustafa Masyhur, dkk",
+          "tema": "",
+          "ulasan": "Buku ini membahas perjalanan tarbiyah dan dakwah yang membutuhkan kesabaran, keteguhan, serta komitmen yang panjang. Di dalamnya dijelaskan pentingnya memiliki visi dakwah yang jelas, memahami prinsip-prinsip tetap dalam dakwah, membangun karakter aktivis yang ideal, serta menjaga komitmen dalam menjalani perjuangan. Buku ini menekankan bahwa jalan dakwah bukanlah perjalanan yang instan dan mudah, sehingga seorang kader perlu memiliki kesiapan untuk menghadapi lelah, tantangan, dan berbagai proses di dalamnya tanpa kehilangan arah dan tujuan. Pembahasannya diarahkan untuk menguatkan ruhiyah sekaligus membangun kesiapan kader agar tetap konsisten dalam menjalani jalan dakwah.",
+          "pertimbangan": [
+            {
+              "label": "Relevansi & Urgensi",
+              "value": "Buku ini cukup dibutuhkan oleh kader dakwah karena mengingatkan bahwa jalan dakwah merupakan proses yang panjang dan membutuhkan kesabaran, keteguhan, serta komitmen. Kader tidak hanya perlu memahami ilmu dan tugas dakwah, tetapi juga perlu memiliki kesiapan mental dan ruhiyah untuk menghadapi berbagai tantangan, rasa lelah, dan proses yang tidak selalu mudah."
+            },
+            {
+              "label": "Substansi",
+              "value": "Buku ini membangun pemahaman tentang visi dan prinsip dasar dalam dakwah, karakter yang perlu dimiliki seorang aktivis, serta pentingnya komitmen dalam menjalani jalan dakwah. Pembahasannya menekankan bahwa seorang kader perlu memiliki arah yang jelas dan berpegang pada prinsip dakwah agar tidak mudah kehilangan tujuan ketika menghadapi berbagai tantangan"
+            },
+            {
+              "label": "Target, Level & Kedalaman (Kesesuaian)",
+              "value": "Buku ini cocok diberikan kepada kader yang sudah mulai terlibat dalam aktivitas dakwah dan organisasi, terutama kader yang sedang memasuki tahap penguatan komitmen. Materinya dapat menjadi pengantar maupun penguat bagi kader untuk memahami konsekuensi dan tanggung jawab dalam menjalani jalan dakwah. Untuk kader pemula, buku ini juga dapat diberikan setelah memperoleh pemahaman dasar mengenai dakwah dan tarbiyah."
+            },
+            {
+              "label": "Implementasi",
+              "value": "Buku ini dapat membantu kader memiliki kesiapan untuk menjalani proses dakwah dengan lebih sabar, konsisten, dan berkomitmen. Kader diarahkan untuk memahami bahwa rasa lelah dan tantangan merupakan bagian dari proses, sehingga tidak mudah berhenti ketika menghadapi kesulitan. Pembahasannya memiliki keterkaitan dengan buku-buku tentang ruhiyah, komitmen, dan perjalanan dakwah, tetapi buku ini memiliki penekanan pada kesiapan kader untuk bertahan dan tetap memiliki arah dalam menjalani jalan dakwah."
+            },
+            {
+              "label": "Kekurangan",
+              "value": "-"
+            }
+          ],
+          "info_url": ""
+        }
+      ]
+    }
+  ]
+}

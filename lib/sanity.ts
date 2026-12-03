@@ -1,4 +1,5 @@
 // Sanity client & GROQ query utilities
+import { cache } from "react"
 import { createClient, defineQuery } from "next-sanity"
 import { createImageUrlBuilder } from "@sanity/image-url"
 import type { SanityImageSource } from "@sanity/image-url"
@@ -114,27 +115,29 @@ export type ArticlesListResult = ArticleListItem[]
 
 export type ArticleBySlugResult = Article | null
 
-// ── Helper Wrappers ──────────────────────────────────────────────
+// ── Helper Wrappers (React.cache deduplicates per-request + Next ISR cache) ──
 
-export async function getArticles(): Promise<ArticlesListResult> {
-  return client.fetch(ARTICLES_LIST_QUERY)
-}
+const SANITY_FETCH_OPTIONS = { next: { revalidate: 300 } };
 
-export async function getArticleBySlug(
-  slug: string
-): Promise<ArticleBySlugResult> {
-  return client.fetch(ARTICLE_BY_SLUG_QUERY, { slug })
-}
+export const getArticles = cache(async (): Promise<ArticlesListResult> => {
+  return client.fetch(ARTICLES_LIST_QUERY, {}, SANITY_FETCH_OPTIONS)
+})
 
-export async function getFeaturedArticles(): Promise<ArticlesListResult> {
-  return client.fetch(FEATURED_ARTICLES_QUERY)
-}
+export const getArticleBySlug = cache(
+  async (slug: string): Promise<ArticleBySlugResult> => {
+    return client.fetch(ARTICLE_BY_SLUG_QUERY, { slug }, SANITY_FETCH_OPTIONS)
+  }
+)
 
-export async function getArticlesByCategory(
-  category: Article["category"]
-): Promise<ArticlesListResult> {
-  return client.fetch(ARTICLES_BY_CATEGORY_QUERY, { category })
-}
+export const getFeaturedArticles = cache(async (): Promise<ArticlesListResult> => {
+  return client.fetch(FEATURED_ARTICLES_QUERY, {}, SANITY_FETCH_OPTIONS)
+})
+
+export const getArticlesByCategory = cache(
+  async (category: Article["category"]): Promise<ArticlesListResult> => {
+    return client.fetch(ARTICLES_BY_CATEGORY_QUERY, { category }, SANITY_FETCH_OPTIONS)
+  }
+)
 
 // ── Kegiatan Seru (Event Terdekat) Queries ──────────────────────
 
@@ -151,13 +154,13 @@ export const KEGIATAN_LIST_QUERY = defineQuery(/* groq */ `*[_type == "kegiatan"
   createdAt
 }`)
 
-export async function getKegiatanSeruFromSanity(): Promise<import("./types").KegiatanSeruItem[]> {
+export const getKegiatanSeruFromSanity = cache(async (): Promise<import("./types").KegiatanSeruItem[]> => {
   try {
-    return await client.fetch(KEGIATAN_LIST_QUERY);
+    return await client.fetch(KEGIATAN_LIST_QUERY, {}, SANITY_FETCH_OPTIONS);
   } catch {
     return [];
   }
-}
+})
 
 // ── Media Space (Bento Grid Beranda) Queries ────────────────────────
 
@@ -170,10 +173,10 @@ export const MEDIA_SPACE_LIST_QUERY = defineQuery(/* groq */ `*[_type == "mediaP
   createdAt
 }`)
 
-export async function getMediaSpaceFromSanity(): Promise<import("./types").MediaSpaceItem[]> {
+export const getMediaSpaceFromSanity = cache(async (): Promise<import("./types").MediaSpaceItem[]> => {
   try {
-    return await client.fetch(MEDIA_SPACE_LIST_QUERY);
+    return await client.fetch(MEDIA_SPACE_LIST_QUERY, {}, SANITY_FETCH_OPTIONS);
   } catch {
     return [];
   }
-}
+})

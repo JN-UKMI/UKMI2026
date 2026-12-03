@@ -2,20 +2,47 @@ import { useCallback, useSyncExternalStore } from "react";
 
 const getServerMediaQuerySnapshot = () => false;
 
-function useMediaQuery(query: string) {
-  // Keep the server snapshot deterministic. The browser value is read only
-  // after hydration, preventing a touch/desktop mismatch in SSR markup.
-  const subscribe = useCallback((onStoreChange: () => void) => {
-    if (typeof window === "undefined") return () => undefined;
-    const media = window.matchMedia(query);
-    media.addEventListener("change", onStoreChange);
-    return () => media.removeEventListener("change", onStoreChange);
-  }, [query]);
+// Module-level shared MediaQueryList cache so 100+ components calling
+// useIsMobile()/useIsTouchDevice() share a single browser listener per query.
+interface SharedMediaQuery {
+  mql: MediaQueryList;
+  listeners: Set<() => void>;
+}
 
-  const getSnapshot = useCallback(
-    () => typeof window !== "undefined" && window.matchMedia(query).matches,
+const mediaQueryCache = new Map<string, SharedMediaQuery>();
+
+function getSharedMediaQuery(query: string): SharedMediaQuery | null {
+  if (typeof window === "undefined") return null;
+  let entry = mediaQueryCache.get(query);
+  if (!entry) {
+    const mql = window.matchMedia(query);
+    const listeners = new Set<() => void>();
+    mql.addEventListener("change", () => {
+      listeners.forEach((cb) => cb());
+    });
+    entry = { mql, listeners };
+    mediaQueryCache.set(query, entry);
+  }
+  return entry;
+}
+
+function useMediaQuery(query: string) {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      const entry = getSharedMediaQuery(query);
+      if (!entry) return () => undefined;
+      entry.listeners.add(onStoreChange);
+      return () => {
+        entry.listeners.delete(onStoreChange);
+      };
+    },
     [query]
   );
+
+  const getSnapshot = useCallback(() => {
+    const entry = getSharedMediaQuery(query);
+    return entry ? entry.mql.matches : false;
+  }, [query]);
 
   return useSyncExternalStore(
     subscribe,

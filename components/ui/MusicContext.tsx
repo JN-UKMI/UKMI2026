@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { usePathname } from "next/navigation";
 
 export interface Song {
@@ -72,9 +72,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
   const currentTrack = PLAYLIST[currentTrackIndex];
 
-  // Global Audio Instance initialization
+  // Global Audio Instance initialization (lazy: only instantiate on allowed pages)
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !isAllowedPage) return;
 
     if (!audioRef.current) {
       const audio = new Audio(PLAYLIST[0].src);
@@ -98,7 +98,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     return () => {
       audio.removeEventListener("ended", handleEnded);
     };
-  }, []);
+  }, [isAllowedPage]);
 
   // Keep track index at 0 (Rabithah.mp3) across all pages
   useEffect(() => {
@@ -150,7 +150,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isSingleLoop]);
 
-  const togglePlay = () => {
+  const togglePlay = useCallback(() => {
     if (!audioRef.current) return;
     if (isPlaying) {
       audioRef.current.pause();
@@ -161,22 +161,22 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         .then(() => setIsPlaying(true))
         .catch(() => setIsPlaying(false));
     }
-  };
+  }, [isPlaying]);
 
-  const toggleMute = () => {
+  const toggleMute = useCallback(() => {
     if (!audioRef.current) return;
     const nextMute = !isMuted;
     audioRef.current.muted = nextMute;
     setIsMuted(nextMute);
-  };
+  }, [isMuted]);
 
-  const toggleSingleLoop = () => {
+  const toggleSingleLoop = useCallback(() => {
     setIsSingleLoop((prev) => !prev);
-  };
+  }, []);
 
   const isSingleTrackOnly = pathname === "/bidang/syiar" || pathname === "/kabinet";
 
-  const nextTrack = () => {
+  const nextTrack = useCallback(() => {
     if (isSingleTrackOnly) {
       if (audioRef.current) {
         audioRef.current.currentTime = 0;
@@ -187,43 +187,58 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     setCurrentTrackIndex((prev) => (prev + 1) % PLAYLIST.length);
-  };
+  }, [isSingleTrackOnly, isPlaying]);
 
-  const handleFabClick = () => {
+  const handleFabClick = useCallback(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       if (isMuted) {
-        // One-click: unmute + start playing
         toggleMute();
         if (!isPlaying) {
           audioRef.current?.play().then(() => setIsPlaying(true)).catch(() => {});
         }
       } else {
-        // Mute to silence
         toggleMute();
       }
     } else {
       setIsExpanded((prev) => !prev);
     }
-  };
+  }, [isMuted, isPlaying, toggleMute]);
+
+  const contextValue = useMemo(
+    () => ({
+      isPlaying,
+      isMuted,
+      isSingleLoop,
+      currentTrackIndex,
+      currentTrack,
+      isExpanded,
+      isAllowedPage,
+      isSingleTrackOnly,
+      togglePlay,
+      toggleMute,
+      toggleSingleLoop,
+      nextTrack,
+      handleFabClick,
+    }),
+    [
+      isPlaying,
+      isMuted,
+      isSingleLoop,
+      currentTrackIndex,
+      currentTrack,
+      isExpanded,
+      isAllowedPage,
+      isSingleTrackOnly,
+      togglePlay,
+      toggleMute,
+      toggleSingleLoop,
+      nextTrack,
+      handleFabClick,
+    ]
+  );
 
   return (
-    <MusicContext.Provider
-      value={{
-        isPlaying,
-        isMuted,
-        isSingleLoop,
-        currentTrackIndex,
-        currentTrack,
-        isExpanded,
-        isAllowedPage,
-        isSingleTrackOnly,
-        togglePlay,
-        toggleMute,
-        toggleSingleLoop,
-        nextTrack,
-        handleFabClick,
-      }}
-    >
+    <MusicContext.Provider value={contextValue}>
       {children}
     </MusicContext.Provider>
   );

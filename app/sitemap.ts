@@ -28,6 +28,7 @@ const STATIC_ROUTES: { path: string; priority: number }[] = [
   { path: "/bidang/kemuslimahan", priority: 0.5 },
   { path: "/kontak", priority: 0.8 },
   { path: "/buku-ukmi", priority: 0.6 },
+  { path: "/mantuba", priority: 0.6 },
   { path: "/oki", priority: 0.6 },
   { path: "/ukmi-store", priority: 0.6 },
 ];

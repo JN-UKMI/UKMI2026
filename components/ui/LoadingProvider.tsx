@@ -1,9 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LoadingScreen } from "@/components/ui/LoadingScreen";
-import { motion, AnimatePresence } from "framer-motion";
 
 type TransitionContextType = {
   navigateWithTransition: (href: string) => void;
@@ -19,110 +17,50 @@ export function usePageTransition() {
   return context;
 }
 
+/**
+ * LoadingProvider - provides instant client-side navigation with a lightweight
+ * top progress bar (zero artificial initial splash delay, zero blocking overlay).
+ */
 export function LoadingProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const [isNavigating, setIsNavigating] = useState(false);
+  const safetyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [isLoading, setIsLoading] = useState(true);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [phase, setPhase] = useState<"idle" | "exiting" | "entering">("idle");
-
-  // Track whether we're in the middle of a programmatic navigation
-  const isNavigating = useRef(false);
-  const isFirstRender = useRef(true);
-
-  // ── Handle Initial Page Load ──────────────────────────────────
+  // Stop the progress indicator as soon as the new pathname commits
   useEffect(() => {
-    isFirstRender.current = false;
-    const timeout = setTimeout(() => {
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timeout);
-  }, []);
+    const id = requestAnimationFrame(() => setIsNavigating(false));
+    if (safetyTimerRef.current) {
+      clearTimeout(safetyTimerRef.current);
+      safetyTimerRef.current = null;
+    }
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
 
-  // ── KEY FIX: Watch pathname changes as the "page is ready" signal ──
-  // Next.js App Router only updates usePathname() AFTER the new route's
-  // React tree has been fully committed to the DOM. This means the
-  // destination page is actually rendered before we dismiss the loader.
-  useEffect(() => {
-    // Skip the very first render (initial page load)
-    if (isFirstRender.current) return;
-
-    // Only act if we initiated this navigation ourselves
-    if (!isNavigating.current) return;
-
-    // Pathname changed = new page is ready. Start dismissal with a short
-    // visual buffer (300ms) so the user sees the page "land" smoothly.
-    isNavigating.current = false;
-
-    const dismissTimeout = setTimeout(() => {
-      setPhase("entering"); // slide loading screen out to the right
-      // Wait for the slide-out animation to finish, then clean up
-      const cleanupTimeout = setTimeout(() => {
-        setIsTransitioning(false);
-        setPhase("idle");
-      }, 700); // matches the motion transition duration (0.6s + buffer)
-      return () => clearTimeout(cleanupTimeout);
-    }, 300); // small buffer so the new page paints before loader leaves
-
-    return () => clearTimeout(dismissTimeout);
-     
-  }, [pathname]); // ← pathname changing = page is ready
-
-  // ── Initiate a route transition ────────────────────────────────
-  const navigateWithTransition = (href: string) => {
-    if (pathname === href) return;
-
-    // STEP 1: Mark navigation as in-progress and slide loading screen in
-    isNavigating.current = true;
-    setPhase("exiting");
-    setIsTransitioning(true);
-
-    // STEP 2: After loading screen fully covers the viewport (~600ms animation),
-    // trigger the actual route change. The loading screen will then stay
-    // visible until usePathname() reports the new route is ready (above effect).
-    const swapTimeout = setTimeout(() => {
+  const navigateWithTransition = useCallback(
+    (href: string) => {
+      if (pathname === href) return;
+      setIsNavigating(true);
+      if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
+      safetyTimerRef.current = setTimeout(() => setIsNavigating(false), 6000);
       router.push(href);
-      // Note: we do NOT set phase="entering" here anymore.
-      // The pathname useEffect handles dismissal once the page is truly ready.
-    }, 700); // wait for exiting slide animation to complete
-
-    return () => clearTimeout(swapTimeout);
-  };
-
-  const showLoader = isLoading || (isTransitioning && phase !== "idle");
+    },
+    [pathname, router]
+  );
 
   return (
     <TransitionContext.Provider value={{ navigateWithTransition }}>
-      {/*
-        Persistent Loading Screen Transition Overlay:
-        - When phase === "exiting": overlay slides in from left (-100% -> 0%) covering the viewport.
-        - When phase === "entering": overlay slides out to right (0% -> 100%).
-      */}
-      <AnimatePresence>
-        {showLoader && (
-          <motion.div
-            key="persistent-global-loader"
-            initial={{ x: isLoading ? "0%" : "-100%" }}
-            animate={{
-              x: phase === "entering" ? "100%" : "0%",
-            }}
-            exit={{ x: "100%" }}
-            transition={{
-              duration: 0.5,
-              ease: [0.76, 0, 0.24, 1],
-            }}
-            style={{ willChange: "transform" }}
-            className="fixed inset-0 top-0 left-0 w-full h-screen z-[99999] pointer-events-auto overflow-hidden touch-none"
-          >
-            <LoadingScreen />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Lightweight non-blocking top navigation progress bar */}
+      {isNavigating && (
+        <div
+          aria-hidden="true"
+          className="fixed top-0 left-0 right-0 z-[99999] h-1 bg-forest-600/20 pointer-events-none overflow-hidden"
+        >
+          <div className="h-full w-1/2 bg-lime animate-pulse rounded-r-full" />
+        </div>
+      )}
 
-      <div className="w-full min-h-screen">
-        {children}
-      </div>
+      <div className="w-full min-h-screen">{children}</div>
     </TransitionContext.Provider>
   );
 }

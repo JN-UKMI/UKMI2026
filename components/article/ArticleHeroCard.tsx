@@ -16,11 +16,11 @@ export function ArticleHeroCard({ article }: { article: ArticleListItem }) {
       {/* Thumbnail kiri */}
       <div className="relative w-[42%] min-h-[150px] sm:min-h-[170px] bg-gray-100 dark:bg-gray-800 overflow-hidden shrink-0">
         <Image
-          src={resolveArticleCoverUrl(article.coverImage)}
+          src={resolveArticleCoverUrl(article.coverImage, 600)}
           alt={article.title}
           fill
+          sizes="(max-width: 640px) 42vw, 240px"
           className="object-cover transition-transform duration-500 motion-safe:group-hover/herocard:scale-110 motion-reduce:transform-none motion-reduce:transition-none"
-          unoptimized
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent opacity-0 motion-safe:group-hover/herocard:opacity-100 transition-opacity motion-reduce:transition-none" />
       </div>

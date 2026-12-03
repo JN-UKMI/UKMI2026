@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState, useEffect, useDeferredValue } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Search, Copy, Check, BookOpen, Eye, EyeOff, Star } from "lucide-react";
-import { SlideIn } from "@/components/ui/SlideIn";
 import type { DoaItem } from "@/lib/types";
 
 interface DoaDoaListProps {
@@ -12,6 +11,7 @@ interface DoaDoaListProps {
 
 export function DoaDoaList({ initialList }: DoaDoaListProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showLatin, setShowLatin] = useState(true);
   const [showTerjemahan, setShowTerjemahan] = useState(true);
@@ -47,13 +47,15 @@ export function DoaDoaList({ initialList }: DoaDoaListProps) {
     }
   };
 
+  const q = deferredSearchQuery.toLowerCase();
   const filteredList = initialList.filter((item, idx) => {
     const itemId = item.id || `doa-${idx}`;
     const matchesSearch =
-      (item.judul || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (item.kategori || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (item.terjemahan || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (item.latin || "").toLowerCase().includes(searchQuery.toLowerCase());
+      !q ||
+      (item.judul || "").toLowerCase().includes(q) ||
+      (item.kategori || "").toLowerCase().includes(q) ||
+      (item.terjemahan || "").toLowerCase().includes(q) ||
+      (item.latin || "").toLowerCase().includes(q);
     const matchesFavorite = !showFavoritesOnly || favorites.includes(itemId);
     return matchesSearch && matchesFavorite;
   });
@@ -163,22 +165,19 @@ export function DoaDoaList({ initialList }: DoaDoaListProps) {
             <p className="text-gray-500 dark:text-gray-400 font-semibold text-sm">Doa yang Anda cari tidak ditemukan.</p>
           </div>
         ) : (
-          <AnimatePresence mode="popLayout" initial={false}>
-            {filteredList.map((item, idx) => {
+          filteredList.map((item, idx) => {
             const itemId = item.id || `doa-${idx}`;
             let copyText = `${item.judul || "Doa"}\n\n${item.arabic}`;
             if (showLatin) copyText += `\n\nLatin:\n${item.latin}`;
             if (showTerjemahan) copyText += `\n\nArtinya:\n"${item.terjemahan}"`;
-            
+
             const isCopied = copiedId === itemId;
-            const direction = idx % 2 === 0 ? "left" : "right";
 
             return (
-              <SlideIn key={itemId} direction={direction}>
-              <motion.div
-                exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="group bg-white dark:bg-gray-900 rounded-2xl p-5 md:p-6 shadow-sm border-2 border-forest-600 dark:border-lime hover:shadow-xl hover:shadow-forest-900/10 dark:hover:shadow-lime/10 hover:border-lime dark:hover:border-lime motion-safe:hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4 relative"
+              <div
+                key={itemId}
+                style={{ contentVisibility: "auto", containIntrinsicSize: "auto 260px" }}
+                className="group bg-white dark:bg-gray-900 rounded-2xl p-5 md:p-6 shadow-sm border-2 border-forest-600 dark:border-lime hover:shadow-xl hover:shadow-forest-900/10 dark:hover:shadow-lime/10 hover:border-lime dark:hover:border-lime motion-safe:hover:-translate-y-1 transition-all duration-200 flex flex-col gap-4 relative"
               >
                 {/* Card Header: Title & Copy Button */}
                 <div className="flex items-center justify-between gap-4 border-b border-gray-100 dark:border-gray-800 pb-4">
@@ -255,11 +254,9 @@ export function DoaDoaList({ initialList }: DoaDoaListProps) {
                     “{item.terjemahan}”
                   </div>
                 )}
-              </motion.div>
-              </SlideIn>
+              </div>
             );
-            })}
-          </AnimatePresence>
+            })
         )}
       </div>
     </div>

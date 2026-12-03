@@ -8,13 +8,18 @@ import { MediaSpaceSection } from "@/components/home/MediaSpaceSection";
 import { getArticles, type ArticlesListResult } from "@/lib/sanity";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { buildEventsGraphJsonLd } from "@/lib/json-ld";
-import { headers } from "next/headers";
 import { getAbsoluteUrl } from "@/lib/seo";
 
 import { SlideIn } from "@/components/ui/SlideIn";
 import { WelcomeModal } from "@/components/home/WelcomeModal";
 
+// ISR: cache homepage HTML & data for 5 minutes so TTFB stays near-instant
+export const revalidate = 300;
+
 // Dynamic imports for below-the-fold heavy components (Code Splitting)
+const KalenderSection = dynamicImport(
+  () => import("@/components/home/KalenderSection").then((m) => m.KalenderSection)
+);
 const TestimonialSection = dynamicImport(
   () => import("@/components/home/TestimonialSection").then((m) => m.TestimonialSection)
 );
@@ -41,20 +46,16 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function Home() {
-  const testimonials = await loadTestimoni();
-  const kegiatanSeruList = await loadKegiatanSeru();
-  const mediaSpaceItems = await loadMediaSpace();
-
-  let articles: ArticlesListResult = [];
-  try {
-    articles = await getArticles();
-  } catch {
-    articles = [];
-  }
+  // Parallel fetch eliminates 3× sequential Sanity round-trips on TTFB
+  const [testimonials, kegiatanSeruList, mediaSpaceItems, articles] =
+    await Promise.all([
+      loadTestimoni(),
+      loadKegiatanSeru(),
+      loadMediaSpace(),
+      getArticles().catch((): ArticlesListResult => []),
+    ]);
 
   // Event JSON-LD untuk 3 kegiatan terdekat - Google bisa tampilkan di hasil pencarian.
-  const headersList = await headers();
-  const nonce = headersList.get("x-nonce") ?? undefined;
   const upcomingEvents = kegiatanSeruList.slice(0, 3);
   const eventLd =
     upcomingEvents.length > 0
@@ -74,8 +75,6 @@ export default async function Home() {
       {eventLd && (
         <script
           type="application/ld+json"
-          nonce={nonce}
-          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: eventLd }}
         />
       )}
@@ -84,7 +83,8 @@ export default async function Home() {
       <SlideIn direction="left"><QuoteSection /></SlideIn>
       <SlideIn direction="right"><KegiatanSeruSection initialEvents={kegiatanSeruList} /></SlideIn>
       <SlideIn direction="left"><ArtikelTerbaruSection articles={articles} /></SlideIn>
-      <SlideIn direction="left"><MediaSpaceSection items={mediaSpaceItems} /></SlideIn>
+      <KalenderSection />
+      <SlideIn direction="left" once><MediaSpaceSection items={mediaSpaceItems} /></SlideIn>
       <SlideIn direction="right"><TestimonialSection testimonials={testimonials} /></SlideIn>
     </>
   );

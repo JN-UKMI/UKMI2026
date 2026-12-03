@@ -254,6 +254,7 @@ export const RESERVED_SLUGS = new Set([
   "ldf",
   "loading",
   "login",
+  "mantuba",
   "offline",
   "oki",
   "partner",

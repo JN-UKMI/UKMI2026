@@ -41,9 +41,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Next.js hashed static chunks - SWR.
+  // Next.js hashed static chunks are immutable — cache-first avoids wasteful background re-fetches.
   if (url.pathname.startsWith("/_next/static/")) {
-    event.respondWith(staleWhileRevalidate(request, STATIC_CACHE));
+    event.respondWith(cacheFirst(request, STATIC_CACHE));
     return;
   }
 
@@ -92,6 +92,16 @@ async function trimCache(cache, cacheName, maxEntries) {
   } catch {
     // abaikan - kegagalan pruning tidak fatal.
   }
+}
+
+/** Cache-first for immutable content-hashed assets (zero background network traffic). */
+async function cacheFirst(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) cache.put(request, response.clone());
+  return response;
 }
 
 /** Stale-while-revalidate: serve cache instantly, update in background. */

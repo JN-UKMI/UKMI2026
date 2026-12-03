@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { AuthProvider } from "@/components/providers/AuthProvider";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Admin",
@@ -7,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <AuthProvider>{children}</AuthProvider>;
 }

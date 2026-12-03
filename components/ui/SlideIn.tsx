@@ -48,11 +48,14 @@ export function SlideIn({
   children,
   direction = "left",
   stagger = false,
+  once = false,
   className = "",
 }: {
   children: ReactNode;
   direction?: "left" | "right";
   stagger?: boolean;
+  /** Jika true, elemen hanya masuk sekali dan tidak memiliki efek keluar saat di-scroll pergi. */
+  once?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -77,16 +80,20 @@ export function SlideIn({
       el.style.transform = `translateX(${offset}px)`;
     });
 
+    const observer = getSharedObserver();
+
     // Register into shared observer
     slideCallbacks.set(el, (_el, isVisible) => {
       if (isVisible) {
         _el.classList.add("slide-visible");
-      } else {
+        if (once) {
+          observer.unobserve(_el);
+          slideCallbacks.delete(_el);
+        }
+      } else if (!once) {
         _el.classList.remove("slide-visible");
       }
     });
-
-    const observer = getSharedObserver();
 
     // Defer observe slightly so above-fold elements still get their
     // initial offset painted before the observer fires
@@ -98,7 +105,7 @@ export function SlideIn({
       observer.unobserve(el);
       slideCallbacks.delete(el);
     };
-  }, [direction, isMobile]);
+  }, [direction, isMobile, once]);
 
   const slideClass = direction === "left" ? "slide-left" : "slide-right";
 

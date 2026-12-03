@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { headers } from "next/headers";
 import { BASE_URL, getAbsoluteUrl, siteConfig } from "@/lib/seo";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import {
@@ -210,8 +209,6 @@ export default async function ArtikelDetailPage({ params, searchParams }: PagePr
     }
   }
 
-  const headersList = await headers();
-  const nonce = headersList.get("x-nonce") ?? undefined;
   const articleJsonLd = buildArticleJsonLd({
     slug: article.slug,
     title: article.title,
@@ -241,34 +238,28 @@ export default async function ArtikelDetailPage({ params, searchParams }: PagePr
       <ArticleReadingBar />
       <script
         type="application/ld+json"
-        nonce={nonce}
-        suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: articleJsonLd }}
       />
       <script
         type="application/ld+json"
-        nonce={nonce}
-        suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
       />
       <div className="bg-white dark:bg-gray-950">
       <article>
         {/* Cover Image - -mt menarik gambar ke belakang navbar (pola PageHero)
             agar tidak ada gap seukuran navbar di atas. */}
-        <FadeIn direction="down">
         <div className="relative h-[250px] md:h-[450px] w-full overflow-hidden -mt-[88px] sm:-mt-[96px] z-0">
           <Image
             src={getCoverImageUrl()}
             alt={article.title}
             fill
+            sizes="100vw"
             className="object-cover"
             priority
-            unoptimized
           />
           {/* Overlay gradasi agar teks navbar tetap terbaca di atas gambar */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/5" />
         </div>
-        </FadeIn>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 md:pt-10 relative z-10">
           {/* Back Button - outline dulu, fill saat hover (pola CTA konsisten) */}

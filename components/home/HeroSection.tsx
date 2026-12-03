@@ -50,14 +50,22 @@ export function HeroSection() {
       {/* Diagonal green-black overlay 80% extended upwards */}
       <div className="absolute -top-16 inset-x-0 bottom-0 bg-gradient-to-br from-green-950/80 via-forest-900/80 to-black/80" />
 
-      {/* Glow ambient orbs */}
-      <div className="pointer-events-none absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-lime/10 dark:hidden blur-3xl" />
-      <div className="pointer-events-none absolute bottom-10 -right-20 w-96 h-96 rounded-full bg-emerald-500/10 dark:hidden blur-3xl" />
+      {/* Glow ambient orbs (pure radial-gradient: 0px Gaussian blur cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 -left-20 w-80 h-80 rounded-full dark:hidden"
+        style={{ background: "radial-gradient(circle, rgba(142,205,4,0.12) 0%, transparent 70%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 -right-20 w-96 h-96 rounded-full dark:hidden"
+        style={{ background: "radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%)" }}
+      />
 
-      {/* Main Hero Content */}
+      {/* Main Hero Content - visible immediately for fast LCP */}
       <motion.div 
         variants={containerVariants}
-        initial="hidden"
+        initial={false}
         animate="visible"
         className="relative flex flex-1 flex-col items-center justify-center px-4 pt-[96px] pb-12 text-center text-white z-10"
       >

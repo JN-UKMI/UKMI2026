@@ -268,3 +268,33 @@ export interface MediaSpaceItem {
   createdAt: string;
 }
 
+export interface MantubaPertimbangan {
+  label: string;
+  value: string;
+}
+
+export interface MantubaBook {
+  id: string;
+  title: string;
+  author?: string;
+  tema?: string;
+  ulasan: string;
+  pertimbangan: MantubaPertimbangan[];
+  info_url?: string;
+}
+
+export interface MantubaStage {
+  id: string;
+  number: string;
+  name: string;
+  books: MantubaBook[];
+}
+
+export interface MantubaContent {
+  title: string;
+  subtitle: string;
+  tagline: string;
+  description: string;
+  stages: MantubaStage[];
+}
+

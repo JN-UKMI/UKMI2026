@@ -17,11 +17,20 @@ export function QrGenerator() {
   const [qrLogoFile, setQrLogoFile] = useState<File | null>(null);
   const [qrLogoUrl, setQrLogoUrl] = useState<string | null>(null);
   const [qrDownloading, setQrDownloading] = useState(false);
+  const [debouncedQrUrl, setDebouncedQrUrl] = useState("");
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
 
   const qrPreviewUrl = qrText.trim()
     ? `https://api.qrserver.com/v1/create-qr-code/?size=${qrSize}x${qrSize}&data=${encodeURIComponent(qrText.trim())}&color=${qrFg.replace("#", "")}&bgcolor=${qrBg.replace("#", "")}&ecc=${qrLogoUrl ? "H" : qrEcc}&margin=1`
     : "";
+
+  // Debounce external QR image fetches by 300ms so typing/sliding never causes a request storm
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQrUrl(qrPreviewUrl);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [qrPreviewUrl]);
 
   useEffect(() => {
     if (!qrLogoFile) {
@@ -36,7 +45,7 @@ export function QrGenerator() {
 
   const drawQrToCanvas = useCallback(async () => {
     const canvas = qrCanvasRef.current;
-    if (!canvas || !qrPreviewUrl) return;
+    if (!canvas || !debouncedQrUrl) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const size = qrSize;
@@ -44,7 +53,7 @@ export function QrGenerator() {
     canvas.height = size;
     const qrImg = new window.Image();
     qrImg.crossOrigin = "anonymous";
-    qrImg.src = qrPreviewUrl;
+    qrImg.src = debouncedQrUrl;
     await new Promise<void>((resolve, reject) => {
       qrImg.onload = () => resolve();
       qrImg.onerror = () => reject(new Error("QR load failed"));

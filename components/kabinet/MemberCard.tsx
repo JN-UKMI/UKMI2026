@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import type { MemberCard as MemberCardInterface } from "@/lib/types";
 
 interface MemberCardProps {
@@ -9,7 +8,6 @@ interface MemberCardProps {
 }
 
 export function MemberCard({ member }: MemberCardProps) {
-  const shouldReduceMotion = useReducedMotion();
   // Extract role short title for top-right header
   const getShortRole = (role: string) => {
     if (role.includes("Ketua Umum")) return "KETUA";
@@ -59,14 +57,15 @@ export function MemberCard({ member }: MemberCardProps) {
   };
 
   return (
-    <motion.div
-      whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.01 }}
-      whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 350, damping: 22 }}
-      className="relative mx-auto w-full max-w-[320px] aspect-[5/8] bg-white dark:bg-gray-900 rounded-3xl border-2 border-forest-600 dark:border-lime p-4 md:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between items-center overflow-hidden transition-all duration-500 hover:border-lime dark:hover:border-lime hover:shadow-[0_20px_40px_rgba(142,205,4,0.25)] group select-none shrink-0 cursor-pointer"
+    <div
+      className="relative mx-auto w-full max-w-[320px] aspect-[5/8] bg-white dark:bg-gray-900 rounded-3xl border-2 border-forest-600 dark:border-lime p-4 md:p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col justify-between items-center overflow-hidden transition-all duration-300 motion-safe:hover:-translate-y-1.5 hover:border-lime dark:hover:border-lime hover:shadow-[0_20px_40px_rgba(142,205,4,0.2)] group select-none shrink-0 cursor-pointer"
     >
-      {/* Ambient spotlight for hover depth */}
-      <div className="pointer-events-none absolute -top-20 -right-20 w-48 h-48 rounded-full bg-lime/0 group-hover:bg-lime/10 blur-3xl transition-colors duration-700" />
+      {/* Ambient spotlight for hover depth (zero-blur radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -right-20 w-48 h-48 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: "radial-gradient(circle, rgba(142,205,4,0.14) 0%, transparent 70%)" }}
+      />
 
       {/* 1. TOP HEADER: LOGO + KARTU TANDA PENGURUS & TOP-RIGHT ROLE */}
       <div className="relative z-10 w-full flex items-center justify-between pb-2 border-b border-gray-100 dark:border-gray-800">
@@ -132,7 +131,6 @@ export function MemberCard({ member }: MemberCardProps) {
                   sizes="(max-width: 640px) 268px, 320px"
                   loading="lazy"
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-108"
-                  unoptimized
                 />
               );
             })()}
@@ -176,6 +174,6 @@ export function MemberCard({ member }: MemberCardProps) {
           KABINET ISKANDAR MUDA
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 }

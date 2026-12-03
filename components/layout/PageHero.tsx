@@ -48,25 +48,21 @@ export function PageHero({ title, subtitle, children }: PageHeroProps) {
       {/* Diagonal green-black overlay */}
       <div className="absolute -top-16 inset-x-0 bottom-0 bg-gradient-to-br from-green-950/90 via-forest-900/85 to-black/90" />
 
-      {/* Glow ambient orbs */}
-      <div className="pointer-events-none absolute top-1/4 -right-20 w-72 h-72 rounded-full bg-lime/10 dark:hidden blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-emerald-500/10 dark:hidden blur-3xl" />
+      {/* Glow ambient orbs (pure radial-gradient: 0px Gaussian blur cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 -right-20 w-72 h-72 rounded-full dark:hidden"
+        style={{ background: "radial-gradient(circle, rgba(142,205,4,0.12) 0%, transparent 70%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-20 -left-20 w-72 h-72 rounded-full dark:hidden"
+        style={{ background: "radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%)" }}
+      />
 
-
-      {/* Content */}
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-        animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-        transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-        className="relative z-10 flex flex-col items-center justify-center text-center text-white max-w-4xl mx-auto pt-[60px]"
-      >
-
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-          animate={shouldReduceMotion ? undefined : { opacity: 0.9, x: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.1, duration: 0.4 }}
-          className="mb-4"
-        >
+      {/* Content - visible immediately for instant subpage LCP */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center text-white max-w-4xl mx-auto pt-[60px]">
+        <div className="mb-4 opacity-90">
           <Image
             src="/image/logo-jnukmi.svg"
             alt="JN UKMI Logo"
@@ -75,47 +71,28 @@ export function PageHero({ title, subtitle, children }: PageHeroProps) {
             className="h-auto w-10 md:w-12 drop-shadow-md"
             priority
           />
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
-          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl md:text-5xl font-black leading-tight tracking-wider uppercase drop-shadow-sm"
-        >
-          <WordReveal text={title} delay={0.2} />
-        </motion.h1>
+        <h1 className="text-3xl md:text-5xl font-black leading-tight tracking-wider uppercase drop-shadow-sm">
+          <WordReveal text={title} delay={0.05} />
+        </h1>
 
         {subtitle && (
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
-            animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.25, duration: 0.5 }}
-            className="text-sm md:text-base text-white/80 mt-3 max-w-2xl mx-auto font-medium leading-relaxed"
-          >
+          <p className="text-sm md:text-base text-white/80 mt-3 max-w-2xl mx-auto font-medium leading-relaxed">
             {subtitle}
-          </motion.p>
+          </p>
         )}
 
-        {/* Accent Bar */}
+        {/* Accent Bar - GPU transform (scaleX) instead of layout width */}
         <motion.div
-          initial={shouldReduceMotion ? false : { width: 0 }}
-          animate={shouldReduceMotion ? undefined : { width: "4rem" }}
-          transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.35, duration: 0.5 }}
-          className="h-1 bg-lime rounded-full mt-4 shadow-sm opacity-90"
+          initial={shouldReduceMotion ? false : { scaleX: 0 }}
+          animate={shouldReduceMotion ? undefined : { scaleX: 1 }}
+          transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.15, duration: 0.4 }}
+          className="w-16 h-1 bg-lime rounded-full mt-4 shadow-sm opacity-90 origin-center"
         />
 
-        {children && (
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.4, duration: 0.5 }}
-            className="mt-5"
-          >
-            {children}
-          </motion.div>
-        )}
-      </motion.div>
+        {children && <div className="mt-5">{children}</div>}
+      </div>
     </section>
   );
 }

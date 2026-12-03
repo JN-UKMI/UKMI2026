@@ -13,7 +13,6 @@ import {
   CalendarDays,
 } from "lucide-react";
 import type { EventItem } from "@/lib/types";
-import { useIsTouchDevice, useIsMobile } from "@/lib/hooks";
 
 interface KalenderInteractiveProps {
   events: EventItem[];
@@ -27,8 +26,6 @@ const INDONESIAN_MONTHS = [
 ];
 
 const DAYS_OF_WEEK = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 export function getBidangColor(bidangOrType?: string, isPuasa?: boolean): {
   dotClass: string;
@@ -122,14 +119,11 @@ export function KalenderInteractive({
   };
 
   const [currentDate, setCurrentDate] = useState<Date>(getInitial2026Date());
-  const [[monthPage, direction], setMonthPage] = useState<[number, number]>([0, 0]);
   const [selectedDateStr, setSelectedDateStr] = useState<string | null>(null);
   const [activeCategory, setActiveCategory] = useState<"all" | "kegiatan" | "puasa">("all");
   const [calendarHeight, setCalendarHeight] = useState(0);
   const [eventList, setEventList] = useState<EventItem[]>(events);
   const calendarCardRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const isTouchDevice = useIsTouchDevice();
 
   // Fetch latest dynamic events from Supabase API (if available)
   useEffect(() => {
@@ -191,14 +185,12 @@ export function KalenderInteractive({
 
   const handlePrevMonth = () => {
     if (isMinMonth) return;
-    setMonthPage([monthPage - 1, -1]);
     setCurrentDate(new Date(year, month - 1, 1));
     setSelectedDateStr(null);
   };
 
   const handleNextMonth = () => {
     if (isMaxMonth) return;
-    setMonthPage([monthPage + 1, 1]);
     setCurrentDate(new Date(year, month + 1, 1));
     setSelectedDateStr(null);
   };
@@ -213,8 +205,6 @@ export function KalenderInteractive({
     const stateAbsoluteMonth = year * 12 + month;
     if (currentAbsoluteMonth === stateAbsoluteMonth) return;
 
-    const newDir = currentAbsoluteMonth > stateAbsoluteMonth ? 1 : -1;
-    setMonthPage([monthPage + (currentAbsoluteMonth - stateAbsoluteMonth), newDir]);
     setCurrentDate(targetDate);
     setSelectedDateStr(`${targetYear}-${String(targetMonth + 1).padStart(2, "0")}-${String(targetDate.getDate()).padStart(2, "0")}`);
   };
@@ -251,98 +241,52 @@ export function KalenderInteractive({
     : activeMonthEvents;
 
   const currentQuote = monthlyQuotes?.[yearMonthKey];
-  const isMobile = useIsMobile();
 
   return (
-    <motion.div 
-      initial={isMobile ? false : { y: 40, opacity: 0 }}
-      whileInView={isMobile ? undefined : { y: 0, opacity: 1 }}
-      viewport={isMobile ? undefined : { once: true, margin: "-100px" }}
-      transition={{ type: "spring", stiffness: 60, damping: 15 }}
-      className="flex flex-col gap-8 w-full max-w-6xl mx-auto"
-    >
+    <div className="flex flex-col gap-8 w-full max-w-6xl mx-auto">
       
       {/* 1. TOP HEADER CONTROLLER: SEGMENTED PILL FILTER & TODAY BUTTON */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         
-        {/* Left: Filter Segmented Control - TentangTabs style */}
-        <div className="bg-white dark:bg-gray-900 rounded-2xl p-1 sm:p-1.5 shadow-sm border-2 border-forest-600 dark:border-lime hover:border-lime dark:hover:border-lime flex flex-nowrap gap-1 w-full sm:w-auto relative transition-all duration-300 overflow-hidden min-w-0">
+        {/* Left: Filter Segmented Control - lightweight CSS transition */}
+        <div className="bg-white dark:bg-gray-900 rounded-2xl p-1 sm:p-1.5 shadow-sm border-2 border-forest-600 dark:border-lime hover:border-lime dark:hover:border-lime flex flex-nowrap gap-1 w-full sm:w-auto relative transition-colors duration-200 overflow-hidden min-w-0">
           <button
-            onClick={() => {
-              setMonthPage([monthPage, 0]);
-              setActiveCategory("all");
-            }}
+            onClick={() => setActiveCategory("all")}
             className={`group/tab relative flex-1 sm:flex-initial flex items-center justify-center gap-1 min-w-0 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:focus-visible:outline-lime z-10 ${
               activeCategory === "all"
-                ? "text-white"
+                ? "bg-forest-600 text-white shadow-sm"
                 : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
             }`}
           >
-            {activeCategory === "all" && (
-              <motion.div
-                layoutId={shouldReduceMotion ? undefined : "activeCategoryTab"}
-                className="absolute inset-0 bg-forest-600 rounded-xl shadow-md shadow-forest-600/20"
-                transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 30 }}
-              />
-            )}
             <span className="relative z-10 inline-flex items-center justify-center gap-1 min-w-0 max-w-full truncate">
               <CalendarDays className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Semua ({eventList.length})</span>
-              {!shouldReduceMotion && activeCategory !== "all" && (
-                <span aria-hidden className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-forest-600 dark:bg-lime transition-[width] duration-300 motion-reduce:transition-none group-hover/tab:w-full group-focus-visible/tab:w-full" />
-              )}
             </span>
           </button>
           <button
-            onClick={() => {
-              setMonthPage([monthPage, 0]);
-              setActiveCategory("kegiatan");
-            }}
+            onClick={() => setActiveCategory("kegiatan")}
             className={`group/tab relative flex-1 sm:flex-initial flex items-center justify-center gap-1 min-w-0 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:focus-visible:outline-lime z-10 ${
               activeCategory === "kegiatan"
-                ? "text-white"
+                ? "bg-forest-600 text-white shadow-sm"
                 : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
             }`}
           >
-            {activeCategory === "kegiatan" && (
-              <motion.div
-                layoutId={shouldReduceMotion ? undefined : "activeCategoryTab"}
-                className="absolute inset-0 bg-forest-600 rounded-xl shadow-md shadow-forest-600/20"
-                transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 30 }}
-              />
-            )}
             <span className="relative z-10 inline-flex items-center justify-center gap-1 min-w-0 max-w-full truncate">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Agenda UKMI</span>
-              {!shouldReduceMotion && activeCategory !== "kegiatan" && (
-                <span aria-hidden className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-forest-600 dark:bg-lime transition-[width] duration-300 motion-reduce:transition-none group-hover/tab:w-full group-focus-visible/tab:w-full" />
-              )}
             </span>
           </button>
           <button
-            onClick={() => {
-              setMonthPage([monthPage, 0]);
-              setActiveCategory("puasa");
-            }}
+            onClick={() => setActiveCategory("puasa")}
             className={`group/tab relative flex-1 sm:flex-initial flex items-center justify-center gap-1 min-w-0 px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime dark:focus-visible:outline-lime z-10 ${
               activeCategory === "puasa"
-                ? "text-white"
+                ? "bg-forest-600 text-white shadow-sm"
                 : "text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
             }`}
           >
-            {activeCategory === "puasa" && (
-              <motion.div
-                layoutId={shouldReduceMotion ? undefined : "activeCategoryTab"}
-                className="absolute inset-0 bg-forest-600 rounded-xl shadow-md shadow-forest-600/20"
-                transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 30 }}
-              />
-            )}
             <span className="relative z-10 inline-flex items-center justify-center gap-1 min-w-0 max-w-full truncate">
               <Moon className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">Puasa Sunnah</span>
-              {!shouldReduceMotion && activeCategory !== "puasa" && (
-                <span aria-hidden className="absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-forest-600 dark:bg-lime transition-[width] duration-300 motion-reduce:transition-none group-hover/tab:w-full group-focus-visible/tab:w-full" />
-              )}
             </span>
           </button>
         </div>
@@ -476,55 +420,7 @@ export function KalenderInteractive({
               </div>
 
               <div className="relative overflow-hidden w-full px-1 sm:px-2.5">
-                <AnimatePresence
-                mode={shouldReduceMotion || isTouchDevice ? "wait" : "popLayout"}
-                initial={false}
-                custom={direction}
-              >
-                  <motion.div
-                    key={`${monthPage}-${activeCategory}`}
-                    custom={direction}
-                    variants={{
-                      enter: (dir: number) => ({
-                        x:
-                          shouldReduceMotion || isTouchDevice
-                            ? 0
-                            : dir === 0
-                            ? 0
-                            : dir > 0
-                            ? "100%"
-                            : "-100%",
-                        opacity: 0,
-                      }),
-                      center: {
-                        x: 0,
-                        opacity: 1,
-                      },
-                      exit: (dir: number) => ({
-                        x:
-                          shouldReduceMotion || isTouchDevice
-                            ? 0
-                            : dir === 0
-                            ? 0
-                            : dir < 0
-                            ? "100%"
-                            : "-100%",
-                        opacity: 0,
-                      }),
-                    }}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      x:
-                        shouldReduceMotion || isTouchDevice
-                          ? undefined
-                          : { type: "spring", stiffness: 300, damping: 32 },
-                      opacity: {
-                        duration: shouldReduceMotion || isTouchDevice ? 0.1 : 0.2,
-                      },
-                    }}
-                  >
+                <div>
                     {/* Days of week header */}
                     <div className="grid grid-cols-7 gap-1 text-center font-black text-xs text-forest-900 dark:text-lime mb-3 uppercase tracking-wider">
                       {DAYS_OF_WEEK.map((d) => (
@@ -607,8 +503,7 @@ export function KalenderInteractive({
                         );
                       })}
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                </div>
               </div>
             </div>
 
@@ -666,27 +561,7 @@ export function KalenderInteractive({
                 e.stopPropagation();
               }}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={(selectedDateStr || "month") + monthPage + activeCategory}
-                  initial={{
-                    opacity: 0,
-                    x: direction === 0 ? 0 : direction > 0 ? 30 : -30,
-                    y: direction === 0 ? 10 : 0,
-                  }}
-                  animate={{ opacity: 1, x: 0, y: 0 }}
-                  exit={{
-                    opacity: 0,
-                    x: direction === 0 ? 0 : direction > 0 ? -30 : 30,
-                    y: direction === 0 ? -10 : 0,
-                  }}
-                  transition={{
-                    x: { type: "spring", stiffness: 350, damping: 30 },
-                    y: { type: "spring", stiffness: 350, damping: 30 },
-                    opacity: { duration: 0.2 },
-                  }}
-                  className="space-y-3.5"
-                >
+              <div className="space-y-3.5">
                   {displayedEvents.length === 0 ? (
                     <div className="h-full flex flex-col items-center justify-center text-center py-16">
                       <CalendarDays className="w-12 h-12 text-gray-300 dark:text-gray-600 mb-3" />
@@ -702,11 +577,9 @@ export function KalenderInteractive({
                       const bidangInfo = getBidangColor(event.bidang || event.type, isPuasa);
 
                       return (
-                        <motion.div
-                          whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                          transition={{ duration: 0.2 }}
+                        <div
                           key={event.date + event.title + index}
-                          className={`p-4 rounded-2xl border transition-all duration-300 ${
+                          className={`p-4 rounded-2xl border transition-all duration-200 motion-safe:hover:-translate-y-0.5 ${
                             isPuasa
                               ? "bg-emerald-50/40 dark:bg-emerald-950/30 border-emerald-100/80 dark:border-emerald-800/60 hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-sm"
                               : "bg-forest-50/40 dark:bg-forest-950/40 border-forest-100/85 dark:border-forest-800/60 hover:border-lime dark:hover:border-lime hover:shadow-sm"
@@ -743,18 +616,17 @@ export function KalenderInteractive({
                               <span>{event.location}</span>
                             </div>
                           </div>
-                        </motion.div>
+                        </div>
                       );
                     })
                   )}
-                </motion.div>
-              </AnimatePresence>
+              </div>
             </div>
 
           </div>
         </div>
 
       </div>
-    </motion.div>
+    </div>
   );
 }

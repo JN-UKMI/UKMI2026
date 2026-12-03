@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,11 +7,10 @@ import { MusicProvider } from "@/components/ui/MusicContext";
 import { LoadingProvider } from "@/components/ui/LoadingProvider";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 import { MotionProvider } from "@/components/ui/MotionProvider";
-import { AmbientBackground, GrainOverlay } from "@/components/ui/motion";
+import { AmbientBackground } from "@/components/ui/motion";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { BASE_URL, siteConfig } from "@/lib/seo";
 import { buildSiteJsonLd } from "@/lib/json-ld";
-import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ServiceWorkerRegister } from "@/components/ui/ServiceWorkerRegister";
 import { CommandPalette, MusicPlayer } from "@/components/ui/LazyUi";
 import { Analytics } from "@vercel/analytics/react";
@@ -159,16 +157,11 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Read the per-request nonce injected by proxy.ts so the inline
-  // JSON-LD `<script>` matches the strict CSP we set per request.
-  const headersList = await headers();
-  const nonce = headersList.get("x-nonce") ?? undefined;
-
   return (
     <html
       lang="id"
@@ -177,24 +170,15 @@ export default async function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          nonce={nonce}
-          // The nonce is generated per-request in middleware; React's
-          // client-side tree has no access to it, so the attribute differs
-          // between server HTML and hydration. JSON-LD is non-executable,
-          // so suppressing the warning is safe here.
-          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: buildSiteJsonLd() }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-300 relative max-w-full overflow-x-clip">
-        <AuthProvider>
-          <ThemeProvider>
-            <MotionProvider>
-              <LoadingProvider>
+      <body className="min-h-full flex flex-col bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 relative max-w-full overflow-x-clip">
+        <ThemeProvider>
+          <MotionProvider>
+            <LoadingProvider>
               <MusicProvider>
                 <AmbientBackground />
-                {/* Grain halus global - dekoratif, pointer-events-none, z di bawah konten utama */}
-                <GrainOverlay />
                 <SmoothScroll>
                   <Navbar />
                   <main id="main-content" tabIndex={-1} className="flex-1 outline-none relative z-10 w-full max-w-full overflow-x-clip">{children}</main>
@@ -207,10 +191,9 @@ export default async function RootLayout({
                 <Analytics />
                 <SpeedInsights />
               </MusicProvider>
-              </LoadingProvider>
-            </MotionProvider>
-          </ThemeProvider>
-        </AuthProvider>
+            </LoadingProvider>
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

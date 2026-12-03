@@ -13,6 +13,7 @@ import type {
   EventItem,
   BukuUkmiContent,
   AlKahfiSurah,
+  MantubaContent,
 } from "./types";
 
 const contentDir = path.join(process.cwd(), "content");
@@ -129,6 +130,14 @@ export async function loadBukuUkmi(): Promise<BukuUkmiContent> {
   const file = await safeReadFile(
     path.join(contentDir, "buku-ukmi", "main.json"),
     path.join(contentDir, "buku-ukmi.json")
+  );
+  return JSON.parse(file);
+}
+
+export async function loadMantuba(): Promise<MantubaContent> {
+  const file = await fs.readFile(
+    path.join(contentDir, "mantuba", "main.json"),
+    "utf-8"
   );
   return JSON.parse(file);
 }
