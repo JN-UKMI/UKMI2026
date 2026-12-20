@@ -71,6 +71,7 @@ export const siteConfig = {
     tiktok: "https://www.tiktok.com/@jnukmiuns",
     spotify: "https://open.spotify.com/show/5PSDOR33zWFxnl2AOu8Rx8",
     telegram: "https://t.me/WejanganGrafisJNUKMI",
+    whatsapp: "https://whatsapp.com/channel/0029VbCzOKE3AzNRofddqJ47",
     twitter: null,
     facebook: null,
   } as Record<string, string | null>,
