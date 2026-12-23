@@ -1,7 +1,13 @@
 import { NextRequest } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { logAdminActivity } from "@/lib/admin-log";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import {
+  canManageKalenderItem,
+  isPuasaSunnahType,
+  isSuperAdmin,
+  resolveTargetBidangForWrite,
+} from "@/lib/admin-roles";
 import {
   KalenderEventCreateSchema,
   KalenderEventUpdateSchema,
@@ -9,8 +15,9 @@ import {
 } from "@/lib/schemas";
 import {
   apiOk,
-  apiUnauthorized,
+  apiForbidden,
   apiBadRequest,
+  apiNotFound,
   apiServerError,
 } from "@/lib/api-response";
 
@@ -20,10 +27,8 @@ export const dynamic = "force-dynamic";
  * GET /api/admin/kalender - List all kalender events from Supabase
  */
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("kalender");
+  if (!authResult.ok) return authResult.response;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -52,10 +57,9 @@ export async function GET() {
  * POST /api/admin/kalender - Add new event to Kalender UKMI
  */
 export async function POST(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("kalender");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -72,6 +76,20 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!isSuperAdmin(admin.roles) && isPuasaSunnahType(parsed.data.type)) {
+      return apiForbidden(
+        "Akses ditolak: Hanya Super Admin yang dapat menambahkan agenda Puasa Sunnah."
+      );
+    }
+
+    const bidangCheck = resolveTargetBidangForWrite(
+      admin.roles,
+      parsed.data.bidang
+    );
+    if (!bidangCheck.ok) {
+      return apiForbidden(bidangCheck.message);
+    }
+
     const { data, error } = await supabase
       .from("kalender_events")
       .insert({
@@ -80,7 +98,7 @@ export async function POST(req: NextRequest) {
         time: parsed.data.time?.trim() || null,
         location: parsed.data.location?.trim() || null,
         type: parsed.data.type,
-        bidang: parsed.data.bidang?.trim() || null,
+        bidang: bidangCheck.bidang,
         description: parsed.data.description?.trim() || null,
       })
       .select()
@@ -112,10 +130,9 @@ export async function POST(req: NextRequest) {
  * PUT /api/admin/kalender - Update existing event in Kalender UKMI
  */
 export async function PUT(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("kalender");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -132,6 +149,47 @@ export async function PUT(req: NextRequest) {
       );
     }
 
+    if (!isSuperAdmin(admin.roles) && isPuasaSunnahType(parsed.data.type)) {
+      return apiForbidden(
+        "Akses ditolak: Hanya Super Admin yang dapat mengelola agenda Puasa Sunnah."
+      );
+    }
+
+    const { data: existing, error: fetchError } = await supabase
+      .from("kalender_events")
+      .select("id, bidang, type")
+      .eq("id", parsed.data.id)
+      .maybeSingle();
+
+    if (fetchError) {
+      console.error("[admin/kalender PUT fetch]", fetchError.message);
+      return apiServerError("Gagal memeriksa kepemilikan agenda.");
+    }
+
+    if (!existing) {
+      return apiNotFound("Agenda kalender tidak ditemukan.");
+    }
+
+    if (!isSuperAdmin(admin.roles) && isPuasaSunnahType(existing.type)) {
+      return apiForbidden(
+        "Akses ditolak: Hanya Super Admin yang dapat mengelola agenda Puasa Sunnah."
+      );
+    }
+
+    if (!canManageKalenderItem(admin.roles, existing.bidang, existing.type)) {
+      return apiForbidden(
+        "Akses ditolak: Anda hanya dapat mengubah agenda milik bidang Anda sendiri."
+      );
+    }
+
+    const bidangCheck = resolveTargetBidangForWrite(
+      admin.roles,
+      parsed.data.bidang
+    );
+    if (!bidangCheck.ok) {
+      return apiForbidden(bidangCheck.message);
+    }
+
     const { data, error } = await supabase
       .from("kalender_events")
       .update({
@@ -140,7 +198,7 @@ export async function PUT(req: NextRequest) {
         time: parsed.data.time?.trim() || null,
         location: parsed.data.location?.trim() || null,
         type: parsed.data.type,
-        bidang: parsed.data.bidang?.trim() || null,
+        bidang: bidangCheck.bidang,
         description: parsed.data.description?.trim() || null,
         updated_at: new Date().toISOString(),
       })
@@ -174,10 +232,9 @@ export async function PUT(req: NextRequest) {
  * DELETE /api/admin/kalender - Delete event from Kalender UKMI
  */
 export async function DELETE(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("kalender");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -190,6 +247,33 @@ export async function DELETE(req: NextRequest) {
 
     if (!parsed.success) {
       return apiBadRequest("ID agenda tidak valid.");
+    }
+
+    const { data: existing, error: fetchError } = await supabase
+      .from("kalender_events")
+      .select("id, bidang, type")
+      .eq("id", parsed.data.id)
+      .maybeSingle();
+
+    if (fetchError) {
+      console.error("[admin/kalender DELETE fetch]", fetchError.message);
+      return apiServerError("Gagal memeriksa kepemilikan agenda.");
+    }
+
+    if (!existing) {
+      return apiNotFound("Agenda kalender tidak ditemukan.");
+    }
+
+    if (!isSuperAdmin(admin.roles) && isPuasaSunnahType(existing.type)) {
+      return apiForbidden(
+        "Akses ditolak: Hanya Super Admin yang dapat menghapus agenda Puasa Sunnah."
+      );
+    }
+
+    if (!canManageKalenderItem(admin.roles, existing.bidang, existing.type)) {
+      return apiForbidden(
+        "Akses ditolak: Anda hanya dapat menghapus agenda milik bidang Anda sendiri."
+      );
     }
 
     const { error } = await supabase

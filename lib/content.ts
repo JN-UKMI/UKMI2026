@@ -198,6 +198,27 @@ export async function loadMediaSpace(): Promise<import("./types").MediaSpaceItem
 }
 
 /**
+ * Wejangan Grafis (galeri poster 9:16) - ambil dari Sanity dulu, fallback ke JSON lokal.
+ */
+export async function loadWejanganGrafis(): Promise<import("./types").WejanganGrafisItem[]> {
+  try {
+    const { getWejanganGrafisFromSanity } = await import("./sanity");
+    const sanityItems = await getWejanganGrafisFromSanity();
+    if (sanityItems && sanityItems.length > 0) {
+      return sanityItems;
+    }
+  } catch {}
+
+  try {
+    const filePath = path.join(contentDir, "wejangan-grafis", "main.json");
+    const raw = await fs.readFile(filePath, "utf-8");
+    return JSON.parse(raw);
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Load Surah Al-Kahfi from local JSON file at content/al-kahfi/al-kahfi.json.
  *
  * JSON source format (equran.id v3 web-style schema):

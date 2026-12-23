@@ -46,6 +46,11 @@ export const apiUnauthorized = (
   code = "AUTH_REQUIRED"
 ) => apiResponse(403, message, { code });
 
+export const apiForbidden = (
+  message = "Akses ditolak. Role Anda tidak memiliki izin untuk fitur ini.",
+  code = "FORBIDDEN"
+) => apiResponse(403, message, { code });
+
 export const apiNotFound = (message: string, code = "NOT_FOUND") =>
   apiResponse(404, message, { code });
 

@@ -1,10 +1,9 @@
 import { createClient } from "next-sanity";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { logAdminActivity } from "@/lib/admin-log";
 import {
   apiOk,
   apiBadRequest,
-  apiUnauthorized,
   apiNotFound,
   apiServerError,
   apiServiceUnavailable,
@@ -30,8 +29,9 @@ async function readJsonBody(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("moderasi");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const body = await readJsonBody(request);
   if (body === null) return apiBadRequest("Body bukan JSON valid.");
@@ -86,8 +86,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("moderasi");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const body = await readJsonBody(request);
   if (body === null) return apiBadRequest("Body bukan JSON valid.");

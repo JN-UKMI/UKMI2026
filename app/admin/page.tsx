@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
 import { TransitionLink } from "@/components/ui/TransitionLink";
@@ -8,6 +8,17 @@ import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleCard } from "@/components/article/ArticleCard";
 import type { ArticleListItem } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanity";
+import {
+  canAccessTab,
+  canManageBidangItem,
+  getAllowedTabs,
+  getBidangLabel,
+  getSelectableBidangOptions,
+  isSuperAdmin,
+  normalizeBidangCode,
+  type AdminRole,
+  type AdminTab,
+} from "@/lib/admin-roles";
 import {
   ArrowLeft,
   ShieldCheck,
@@ -39,12 +50,14 @@ import {
   Activity,
   QrCode,
   Download,
+  Lock,
 } from "lucide-react";
 import { KalenderAdminTab } from "@/components/admin/KalenderAdminTab";
 import { AdminsAdminTab } from "@/components/admin/AdminsAdminTab";
 import { TitipanSemangatAdminTab } from "@/components/admin/TitipanSemangatAdminTab";
 import { ShortlinkAdminTab } from "@/components/admin/ShortlinkAdminTab";
 import { ActivityLogTab } from "@/components/admin/ActivityLogTab";
+import { WejanganGrafisAdminTab } from "@/components/admin/WejanganGrafisAdminTab";
 
 interface DraftArticle {
   _id: string;
@@ -146,10 +159,24 @@ function getPageItems(total: number, current: number): (number | "ellipsis")[] {
 }
 
 export default function AdminPage() {
-  const { data: session } = useSession();
-  const [activeTab, setActiveTab] = useState<
-    "moderasi" | "terbit" | "kegiatan" | "media" | "kalender" | "admins" | "titipan" | "shortlinks" | "logs" | "qr"
-  >("moderasi");
+  const { data: session, status: sessionStatus } = useSession();
+  const userRoles = useMemo<AdminRole[]>(
+    () => session?.user?.roles ?? [],
+    [session?.user?.roles]
+  );
+  const userEmail = session?.user?.email ?? "";
+  const allowedTabs = useMemo(() => getAllowedTabs(userRoles), [userRoles]);
+  const superAdmin = isSuperAdmin(userRoles);
+  const selectableEventBidangs = useMemo(
+    () => getSelectableBidangOptions(userRoles),
+    [userRoles]
+  );
+  const defaultEventBidang =
+    !superAdmin && selectableEventBidangs.length > 0
+      ? selectableEventBidangs[0].code
+      : "";
+
+  const [activeTab, setActiveTab] = useState<AdminTab>("moderasi");
 
   const [qrText, setQrText] = useState("https://jnukmi.com");
   const [qrFg, setQrFg] = useState("#1a4d2e");
@@ -162,6 +189,8 @@ export default function AdminPage() {
   const [qrLogoPercent, setQrLogoPercent] = useState(22);
   const [qrLogoFile, setQrLogoFile] = useState<File | null>(null);
   const [qrLogoUrl, setQrLogoUrl] = useState<string | null>(null);
+  const qrLogoUrlRef = useRef<string | null>(null);
+  const qrLogoInputRef = useRef<HTMLInputElement>(null);
   const [qrDownloading, setQrDownloading] = useState(false);
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
   const qrPreviewUrl = qrText.trim()
@@ -195,6 +224,7 @@ export default function AdminPage() {
   const [eventDayBadge, setEventDayBadge] = useState("");
   const [eventMonthBadge, setEventMonthBadge] = useState("");
   const [eventLocation, setEventLocation] = useState("");
+  const [eventBidang, setEventBidang] = useState("");
   const [eventDescription, setEventDescription] = useState("");
   const [eventInstagramUrl, setEventInstagramUrl] = useState("");
   const [eventPosterFile, setEventPosterFile] = useState<File | null>(null);
@@ -219,24 +249,60 @@ export default function AdminPage() {
   const [mediaImageDragOver, setMediaImageDragOver] = useState(false);
   const [mediaSubmitting, setMediaSubmitting] = useState(false);
 
-  // Fetch drafts, published articles, kegiatan, and media space on mount
+  // Keep activeTab aligned with allowedTabs once roles are resolved
   useEffect(() => {
-    fetchDrafts();
-    fetchPublishedArticles();
-    fetchKegiatan();
-    fetchMediaSpace();
+    if (allowedTabs.length > 0 && !allowedTabs.includes(activeTab)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- snap to first permitted tab on role load
+      setActiveTab(allowedTabs[0]);
+    }
+  }, [allowedTabs, activeTab]);
+
+  // Sync default bidang for Event Terdekat form for non-Super-Admin roles
+  useEffect(() => {
+    if (!editingEventId && !superAdmin && defaultEventBidang) {
+      const allowedCodes = selectableEventBidangs.map((opt) => opt.code);
+      if (!allowedCodes.includes(eventBidang as (typeof allowedCodes)[number])) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- sync default event bidang for role
+        setEventBidang(defaultEventBidang);
+      }
+    }
+  }, [editingEventId, superAdmin, defaultEventBidang, selectableEventBidangs, eventBidang]);
+
+  // Fetch initial data ONLY for tabs permitted by the user's roles
+  useEffect(() => {
+    if (sessionStatus !== "authenticated") return;
+    if (canAccessTab(userRoles, "moderasi")) fetchDrafts();
+    if (canAccessTab(userRoles, "terbit")) fetchPublishedArticles();
+    if (canAccessTab(userRoles, "kegiatan")) fetchKegiatan();
+    if (canAccessTab(userRoles, "media")) fetchMediaSpace();
+  }, [sessionStatus, userRoles]);
+
+  const handleQrLogoFileChange = useCallback((file: File | null) => {
+    if (qrLogoUrlRef.current) {
+      URL.revokeObjectURL(qrLogoUrlRef.current);
+      qrLogoUrlRef.current = null;
+    }
+    setQrLogoFile(file);
+    if (file) {
+      const url = URL.createObjectURL(file);
+      qrLogoUrlRef.current = url;
+      setQrLogoUrl(url);
+    } else {
+      setQrLogoUrl(null);
+      if (qrLogoInputRef.current) {
+        qrLogoInputRef.current.value = "";
+      }
+    }
   }, []);
 
   useEffect(() => {
-    if (!qrLogoFile) {
-      if (qrLogoUrl) URL.revokeObjectURL(qrLogoUrl);
-      setQrLogoUrl(null);
-      return;
-    }
-    const url = URL.createObjectURL(qrLogoFile);
-    setQrLogoUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [qrLogoFile]);
+    return () => {
+      if (qrLogoUrlRef.current) {
+        URL.revokeObjectURL(qrLogoUrlRef.current);
+        qrLogoUrlRef.current = null;
+      }
+    };
+  }, []);
 
   const drawQrToCanvas = useCallback(async () => {
     const canvas = qrCanvasRef.current;
@@ -310,6 +376,7 @@ export default function AdminPage() {
   }
 
   const startEditKegiatan = (item: any) => {
+    if (!canManageBidangItem(userRoles, item.bidang)) return;
     setEditingEventId(item.id);
     setEventTitle(item.title || "");
     setEventDate(item.date || "");
@@ -317,6 +384,7 @@ export default function AdminPage() {
     setEventDayBadge(item.dayBadge || "");
     setEventMonthBadge(item.monthBadge || "");
     setEventLocation(item.location || "");
+    setEventBidang(normalizeBidangCode(item.bidang) || item.bidang || defaultEventBidang);
     setEventDescription(item.description || "");
     setEventInstagramUrl(item.instagramUrl || "");
     // Reset poster state; simpan poster lama agar bisa dikembalikan saat Hapus
@@ -336,6 +404,7 @@ export default function AdminPage() {
     setEventDayBadge("");
     setEventMonthBadge("");
     setEventLocation("");
+    setEventBidang(defaultEventBidang);
     setEventDescription("");
     setEventInstagramUrl("");
     if (eventPosterObjectUrl) URL.revokeObjectURL(eventPosterObjectUrl);
@@ -461,6 +530,7 @@ export default function AdminPage() {
       formData.append("dayBadge", eventDayBadge);
       formData.append("monthBadge", eventMonthBadge);
       formData.append("location", eventLocation);
+      formData.append("bidang", eventBidang);
       formData.append("description", eventDescription);
       formData.append("instagramUrl", eventInstagramUrl);
       if (eventPosterFile) {
@@ -978,6 +1048,18 @@ export default function AdminPage() {
                 <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">
                   {session.user.email}
                 </p>
+                {userRoles.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mt-1">
+                    {userRoles.map((role) => (
+                      <span
+                        key={role}
+                        className="px-1.5 py-0.5 bg-forest-100 text-forest-800 dark:bg-lime/20 dark:text-lime rounded text-[9px] font-bold"
+                      >
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <button
@@ -1005,6 +1087,11 @@ export default function AdminPage() {
           </div>
         </div>
 
+        {sessionStatus === "loading" ? (
+          <div className="bg-white dark:bg-gray-900 rounded-3xl p-12 shadow-sm border border-gray-100 dark:border-gray-800 text-center text-xs font-bold text-gray-400 mb-8">
+            Memuat sesi &amp; hak akses admin...
+          </div>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3 mb-8">
           {[
             {
@@ -1027,13 +1114,20 @@ export default function AdminPage() {
               icon: <GalleryVertical className="w-4 h-4" />,
               label: `Media Space (${mediaList.length})`,
             },
+            {
+              key: "wejangan" as const,
+              icon: <ImagePlus className="w-4 h-4" />,
+              label: "Wejangan Grafis",
+            },
             { key: "kalender" as const, icon: <CalendarDays className="w-4 h-4" />, label: "Kalender UKMI" },
             { key: "admins" as const, icon: <KeyRound className="w-4 h-4" />, label: "Kelola Admin" },
             { key: "titipan" as const, icon: <MessageSquareHeart className="w-4 h-4" />, label: "Titipan Semangat" },
             { key: "shortlinks" as const, icon: <Link2 className="w-4 h-4" />, label: "Shortlink" },
             { key: "qr" as const, icon: <QrCode className="w-4 h-4" />, label: "QR Generator" },
             { key: "logs" as const, icon: <Activity className="w-4 h-4" />, label: "Log Aktivitas" },
-          ].map((tab) => {
+          ]
+            .filter((tab) => allowedTabs.includes(tab.key))
+            .map((tab) => {
             const active = activeTab === tab.key;
             return (
               <button
@@ -1052,6 +1146,7 @@ export default function AdminPage() {
             );
           })}
         </div>
+        )}
 
         {/* Notification alerts */}
         {successMsg && (
@@ -1066,7 +1161,7 @@ export default function AdminPage() {
         )}
 
         {/* Tab 1: Moderasi Draf */}
-        {activeTab === "moderasi" && (
+        {activeTab === "moderasi" && canAccessTab(userRoles, "moderasi") && (
           <div className="space-y-6">
             {drafts.length === 0 ? (
               <div className="bg-white dark:bg-gray-900 rounded-3xl p-16 shadow-md border border-gray-100 dark:border-gray-800 text-center flex flex-col items-center justify-center transition-colors">
@@ -1176,7 +1271,7 @@ export default function AdminPage() {
         )}
 
         {/* Tab 2: Artikel Terbit (Manage/Edit/Delete) */}
-        {activeTab === "terbit" && (() => {
+        {activeTab === "terbit" && canAccessTab(userRoles, "terbit") && (() => {
           const ITEMS_PER_PAGE = 6;
           const totalPages = Math.ceil(publishedArticles.length / ITEMS_PER_PAGE) || 1;
           const currentPage = Math.min(publishedPage, totalPages);
@@ -1337,14 +1432,14 @@ export default function AdminPage() {
         })()}
 
         {/* Tab 3: Event Terdekat Management */}
-        {activeTab === "kegiatan" && (
+        {activeTab === "kegiatan" && canAccessTab(userRoles, "kegiatan") && (
           <div className="space-y-10">
             {/* Form Tambah Kegiatan Baru */}
             <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 md:p-8 shadow-xl border border-gray-100 dark:border-gray-800 space-y-6">
               <div>
                 <h2 className="text-xl font-bold text-gray-900 dark:text-lime flex items-center gap-2">
                   <Pencil className="w-5 h-5 text-forest-600 dark:text-lime" />
-                  Tambah Event Terdekat Baru
+                  {editingEventId ? "Edit Event Terdekat" : "Tambah Event Terdekat Baru"}
                 </h2>
                 <p className="text-xs text-gray-500 dark:text-gray-400 font-medium mt-1">
                   Isi formulir di bawah ini untuk menampilkan agenda event terdekat pada carousel beranda.
@@ -1428,6 +1523,36 @@ export default function AdminPage() {
                       onChange={(e) => setEventInstagramUrl(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 text-sm focus:border-forest-600 focus:outline-none transition-all font-medium dark:bg-gray-950 dark:text-white"
                     />
+                  </div>
+
+                  {/* Bidang Penanggung Jawab */}
+                  <div className="flex flex-col gap-1.5 md:col-span-2">
+                    <label
+                      htmlFor="event-bidang"
+                      className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wide"
+                    >
+                      Bidang Penanggung Jawab {!superAdmin && <span className="text-red-500">*</span>}
+                    </label>
+                    <select
+                      id="event-bidang"
+                      value={eventBidang}
+                      onChange={(e) => setEventBidang(e.target.value)}
+                      required={!superAdmin}
+                      disabled={!superAdmin && selectableEventBidangs.length <= 1}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-800 text-sm focus:border-forest-600 focus:outline-none transition-all font-medium dark:bg-gray-950 dark:text-white cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
+                    >
+                      {superAdmin && <option value="">-- Pilih Bidang (Opsional) --</option>}
+                      {selectableEventBidangs.map((opt) => (
+                        <option key={opt.code} value={opt.code}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    {!superAdmin && (
+                      <p className="text-[11px] text-gray-400 dark:text-gray-500">
+                        Event ini akan dimiliki bidang role Anda sehingga rekan satu bidang dapat ikut mengelola.
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -1605,25 +1730,44 @@ export default function AdminPage() {
                           <h4 className="text-sm font-bold text-gray-900 dark:text-white truncate">{item.title}</h4>
                           <p className="text-xs text-forest-600 dark:text-lime font-medium mt-0.5">{item.date}</p>
                           <p className="text-[11px] text-gray-400 dark:text-gray-500 truncate mt-0.5">{item.location}</p>
+                          <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-forest-50 dark:bg-lime/10 text-forest-700 dark:text-lime border border-forest-200/60 dark:border-lime/20">
+                            <Tag className="w-2.5 h-2.5" />
+                            {getBidangLabel(item.bidang)}
+                          </span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          onClick={() => startEditKegiatan(item)}
-                          className="p-2.5 bg-forest-50 hover:bg-forest-100 text-forest-700 dark:bg-forest-950 dark:hover:bg-forest-900 dark:text-lime rounded-xl transition-colors cursor-pointer"
-                          title="Edit Kegiatan"
-                        >
-                          <Edit className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteKegiatan(item.id)}
-                          disabled={actionLoadingId === item.id}
-                          className="p-2.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition-colors cursor-pointer"
-                          title="Hapus Kegiatan"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        {canManageBidangItem(userRoles, item.bidang) ? (
+                          <>
+                            <button
+                              onClick={() => startEditKegiatan(item)}
+                              className="p-2.5 bg-forest-50 hover:bg-forest-100 text-forest-700 dark:bg-forest-950 dark:hover:bg-forest-900 dark:text-lime rounded-xl transition-colors cursor-pointer"
+                              title="Edit Kegiatan"
+                            >
+                              <Edit className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteKegiatan(item.id)}
+                              disabled={actionLoadingId === item.id}
+                              className="p-2.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition-colors cursor-pointer"
+                              title="Hapus Kegiatan"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </>
+                        ) : (
+                          <span
+                            className="p-2.5 bg-gray-50 dark:bg-gray-800/60 text-gray-300 dark:text-gray-600 rounded-xl cursor-not-allowed"
+                            title={
+                              item.bidang
+                                ? "Hanya dapat diubah/dihapus oleh bidang terkait atau Super Admin"
+                                : "Event legacy tanpa bidang — hanya dapat diubah/dihapus oleh Super Admin"
+                            }
+                          >
+                            <Lock className="w-4 h-4" />
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -1634,7 +1778,7 @@ export default function AdminPage() {
         )}
 
         {/* Tab 4: Media Space Management */}
-        {activeTab === "media" && (
+        {activeTab === "media" && canAccessTab(userRoles, "media") && (
           <div className="space-y-10">
             {/* Form Tambah Konten Media Space */}
             <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 md:p-8 shadow-xl border border-gray-100 dark:border-gray-800 space-y-6">
@@ -2040,29 +2184,46 @@ export default function AdminPage() {
           </div>
         )}
 
+        {/* Tab: Wejangan Grafis (Sanity + Local) */}
+        {activeTab === "wejangan" && canAccessTab(userRoles, "wejangan") && (
+          <WejanganGrafisAdminTab />
+        )}
+
         {/* Tab 5: Kalender UKMI (Supabase) */}
-        {activeTab === "kalender" && <KalenderAdminTab />}
+        {activeTab === "kalender" && canAccessTab(userRoles, "kalender") && (
+          <KalenderAdminTab userRoles={userRoles} />
+        )}
 
         {/* Tab 6: Kelola Admin (Supabase + ENV) */}
-        {activeTab === "admins" && <AdminsAdminTab />}
+        {activeTab === "admins" && canAccessTab(userRoles, "admins") && (
+          <AdminsAdminTab />
+        )}
 
         {/* Tab 7: Titipan Semangat (Supabase + Local) */}
-        {activeTab === "titipan" && <TitipanSemangatAdminTab />}
+        {activeTab === "titipan" && canAccessTab(userRoles, "titipan") && (
+          <TitipanSemangatAdminTab />
+        )}
 
         {/* Tab 8: Shortlink Generator (Supabase + Local) */}
-        {activeTab === "shortlinks" && (
+        {activeTab === "shortlinks" && canAccessTab(userRoles, "shortlinks") && (
             <ShortlinkAdminTab
+              userRoles={userRoles}
+              userEmail={userEmail}
               onGenerateQr={(url) => {
                 setQrText(url);
-                setActiveTab("qr");
+                if (canAccessTab(userRoles, "qr")) {
+                  setActiveTab("qr");
+                }
               }}
             />
           )}
 
         {/* Tab 9: Log Aktivitas Admin */}
-        {activeTab === "logs" && <ActivityLogTab />}
+        {activeTab === "logs" && canAccessTab(userRoles, "logs") && (
+          <ActivityLogTab />
+        )}
 
-        {activeTab === "qr" && (
+        {activeTab === "qr" && canAccessTab(userRoles, "qr") && (
           <div className="bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-md border border-gray-100 dark:border-gray-800 space-y-6">
             <div>
               <h2 className="text-sm font-black text-gray-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
@@ -2180,10 +2341,10 @@ export default function AdminPage() {
                     <label className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-950 text-xs font-bold text-gray-600 dark:text-gray-400 hover:border-forest-300 dark:hover:border-lime/40 cursor-pointer transition-colors">
                       <Upload className="w-3.5 h-3.5" />
                       {qrLogoFile ? qrLogoFile.name.slice(0, 22) : "Upload PNG/JPG"}
-                      <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => setQrLogoFile(e.target.files?.[0] || null)} />
+                      <input ref={qrLogoInputRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => handleQrLogoFileChange(e.target.files?.[0] || null)} />
                     </label>
                     {qrLogoUrl && (
-                      <button type="button" onClick={() => setQrLogoFile(null)} className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900 border border-red-200 dark:border-red-800 cursor-pointer">
+                      <button type="button" aria-label="Hapus logo QR" onClick={() => handleQrLogoFileChange(null)} className="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900 border border-red-200 dark:border-red-800 cursor-pointer">
                         <X className="w-4 h-4" />
                       </button>
                     )}

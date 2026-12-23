@@ -12,18 +12,21 @@
  */
 
 import type { DefaultSession } from "next-auth";
+import type { AdminRole } from "@/lib/admin-roles";
 
 declare module "next-auth" {
   /** Shape returned from `auth()` / `useSession()`. */
   interface Session {
     user: DefaultSession["user"] & {
       isAdmin: boolean;
+      roles: AdminRole[];
     };
   }
 
   /** Shape returned in the `jwt` callback `user` parameter (first call). */
   interface User {
     isAdmin?: boolean;
+    roles?: AdminRole[];
   }
 }
 
@@ -31,5 +34,6 @@ declare module "next-auth/jwt" {
   /** Shape of the JWT token used by the `jwt` callback. */
   interface JWT {
     isAdmin?: boolean;
+    roles?: AdminRole[];
   }
 }

@@ -40,6 +40,24 @@ export const kegiatan = defineType({
       description: "Lokasi pelaksanaan event. Contoh: Masjid Nurul Huda UNS",
     }),
     defineField({
+      name: "bidang",
+      title: "Bidang Penanggung Jawab",
+      type: "string",
+      description: "Kode bidang pemilik event (Ketum, Sekum, Bendum, Syiar, Internal, Eksternal, Media, Kemus)",
+      options: {
+        list: [
+          { title: "Ketua Umum", value: "Ketum" },
+          { title: "Sekretaris Umum", value: "Sekum" },
+          { title: "Bendahara Umum", value: "Bendum" },
+          { title: "Bidang Syiar", value: "Syiar" },
+          { title: "Bidang Internal", value: "Internal" },
+          { title: "Bidang Eksternal", value: "Eksternal" },
+          { title: "Bidang Media", value: "Media" },
+          { title: "Bidang Kemuslimahan", value: "Kemus" },
+        ],
+      },
+    }),
+    defineField({
       name: "description",
       title: "Deskripsi Singkat",
       type: "text",

@@ -28,6 +28,7 @@ const PUBLIC_ROUTES: { path: string; hint: RegExp }[] = [
   { path: "/al-matsurat", hint: /Al-Ma.?.tsurat/i },
   { path: "/doa-doa", hint: /Doa/i },
   { path: "/al-kahfi", hint: /Al-Kahf/i },
+  { path: "/wejangan-grafis", hint: /Wejangan\s*Grafis/i },
   { path: "/bidang/syiar", hint: /Syiar/i },
   { path: "/partner", hint: /Partner/i },
   { path: "/ldf", hint: /Lembaga Dakwah|Dakwah Fakultas/i },

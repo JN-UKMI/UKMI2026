@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "next-sanity";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 
 const SANITY_CONFIG = {
   projectId: "ksc63oa8",
@@ -19,10 +19,8 @@ function getWriteClient(token: string) {
 }
 
 export async function GET() {
-  const adminUser = await requireAdmin();
-  if (!adminUser) {
-    return NextResponse.json({ message: "Akses ditolak. Sesi admin tidak valid." }, { status: 403 });
-  }
+  const authResult = await requireAdminPermission("terbit");
+  if (!authResult.ok) return authResult.response;
 
   try {
     const token = process.env.SANITY_WRITE_TOKEN;

@@ -22,6 +22,7 @@ import { notFound } from "next/navigation";
 import { FadeIn } from "@/components/ui/motion";
 import { SlideIn } from "@/components/ui/SlideIn";
 import { requireAdmin } from "@/lib/auth";
+import { canAccessTab } from "@/lib/admin-roles";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 
 interface PageProps {
@@ -115,7 +116,8 @@ export default async function ArtikelDetailPage({ params, searchParams }: PagePr
 
   // If preview and draft are set, we fetch from the draft collection
   if (preview === "true" && draft === "true" && draftId) {
-    if (!(await requireAdmin())) notFound();
+    const admin = await requireAdmin();
+    if (!admin || !canAccessTab(admin.roles, "moderasi")) notFound();
 
     try {
       const token = process.env.SANITY_WRITE_TOKEN;

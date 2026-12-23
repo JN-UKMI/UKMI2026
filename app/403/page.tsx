@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { ShieldAlert, Home } from "lucide-react";
+import { ShieldAlert, Home, ShieldCheck } from "lucide-react";
 import { auth, signOut } from "@/lib/auth";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { SlideIn } from "@/components/ui/SlideIn";
 
 export default async function ForbiddenPage() {
   const session = await auth();
+  const isRegisteredAdmin = Boolean(session?.user?.isAdmin);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col items-center justify-center p-4 transition-colors">
@@ -22,7 +23,15 @@ export default async function ForbiddenPage() {
             Akses Ditolak
           </h1>
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
-            Akun Google Anda <span className="font-semibold text-gray-900 dark:text-white">({session?.user?.email || "Pengguna"})</span> tidak terdaftar sebagai administrator JN UKMI.
+            {isRegisteredAdmin ? (
+              <>
+                Akun Google Anda <span className="font-semibold text-gray-900 dark:text-white">({session?.user?.email || "Pengguna"})</span> tidak memiliki izin role untuk mengakses halaman atau fitur ini.
+              </>
+            ) : (
+              <>
+                Akun Google Anda <span className="font-semibold text-gray-900 dark:text-white">({session?.user?.email || "Pengguna"})</span> tidak terdaftar sebagai administrator JN UKMI.
+              </>
+            )}
           </p>
         </div>
 
@@ -49,6 +58,16 @@ export default async function ForbiddenPage() {
         )}
 
         <div className="flex flex-col gap-3 pt-2">
+          {isRegisteredAdmin && (
+            <TransitionLink
+              href="/admin"
+              className="w-full py-3 px-4 bg-forest-600 hover:bg-forest-700 dark:bg-lime dark:hover:bg-lime/90 text-white dark:text-forest-950 font-bold rounded-2xl text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              Kembali ke Panel Admin
+            </TransitionLink>
+          )}
+
           {session?.user && (
             <form
               action={async () => {

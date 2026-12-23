@@ -456,4 +456,9 @@ body {
   );
 }
 
+/* ── Lightweight paint/layout containment for 9:16 poster cards (Lenis-friendly) ── */
+.wejangan-card-cv {
+  contain: layout paint style;
+}
+
 

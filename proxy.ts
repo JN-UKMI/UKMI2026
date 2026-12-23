@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { auth } from "@/lib/auth";
+import { canAccessArticleEditor, getAllowedTabs } from "@/lib/admin-roles";
 
 /**
  * Build the Content-Security-Policy header for the current request.
@@ -47,7 +48,9 @@ function generateNonce(): string {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isAdminPath = pathname.startsWith("/admin");
+  const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminArticlePath =
+    pathname === "/admin/artikel" || pathname.startsWith("/admin/artikel/");
 
   // 1. Use per-request nonce CSP on /admin (dynamic), static-compatible CSP on public SSG/ISR routes.
   const nonce = isAdminPath ? generateNonce() : undefined;
@@ -74,7 +77,17 @@ export async function proxy(request: NextRequest) {
       response = NextResponse.redirect(loginUrl);
       response.headers.set("Content-Security-Policy", csp);
       if (nonce) response.headers.set("x-nonce", nonce);
-    } else if (!session.user.isAdmin) {
+    } else if (
+      !session.user.isAdmin ||
+      getAllowedTabs(session.user.roles).length === 0
+    ) {
+      response = NextResponse.redirect(new URL("/403", request.url));
+      response.headers.set("Content-Security-Policy", csp);
+      if (nonce) response.headers.set("x-nonce", nonce);
+    } else if (
+      isAdminArticlePath &&
+      !canAccessArticleEditor(session.user.roles)
+    ) {
       response = NextResponse.redirect(new URL("/403", request.url));
       response.headers.set("Content-Security-Policy", csp);
       if (nonce) response.headers.set("x-nonce", nonce);

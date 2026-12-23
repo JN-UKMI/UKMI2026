@@ -124,6 +124,7 @@ export interface KegiatanSeruItem {
   dayBadge: string;
   monthBadge: string;
   location: string;
+  bidang?: string | null;
   description: string;
   posterUrl: string;
   instagramUrl: string;
@@ -265,6 +266,15 @@ export interface MediaSpaceItem {
   description: string;
   instagramUrl: string;
   imageUrl: string;
+  createdAt: string;
+}
+
+export interface WejanganGrafisItem {
+  id: string;
+  category: string;
+  creatorInstagram: string;
+  imageUrl: string;
+  lqip?: string;
   createdAt: string;
 }
 

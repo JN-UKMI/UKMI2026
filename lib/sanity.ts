@@ -148,6 +148,7 @@ export const KEGIATAN_LIST_QUERY = defineQuery(/* groq */ `*[_type == "kegiatan"
   dayBadge,
   monthBadge,
   location,
+  bidang,
   description,
   "posterUrl": poster.asset->url,
   instagramUrl,
@@ -176,6 +177,25 @@ export const MEDIA_SPACE_LIST_QUERY = defineQuery(/* groq */ `*[_type == "mediaP
 export const getMediaSpaceFromSanity = cache(async (): Promise<import("./types").MediaSpaceItem[]> => {
   try {
     return await client.fetch(MEDIA_SPACE_LIST_QUERY, {}, SANITY_FETCH_OPTIONS);
+  } catch {
+    return [];
+  }
+})
+
+// ── Wejangan Grafis (Galeri Poster 9:16) Queries ──────────────────
+
+export const WEJANGAN_GRAFIS_LIST_QUERY = defineQuery(/* groq */ `*[_type == "wejanganGrafis" && defined(image.asset)] | order(createdAt desc) {
+  "id": _id,
+  category,
+  creatorInstagram,
+  "imageUrl": image.asset->url,
+  "lqip": image.asset->metadata.lqip,
+  createdAt
+}`)
+
+export const getWejanganGrafisFromSanity = cache(async (): Promise<import("./types").WejanganGrafisItem[]> => {
+  try {
+    return await client.fetch(WEJANGAN_GRAFIS_LIST_QUERY, {}, SANITY_FETCH_OPTIONS);
   } catch {
     return [];
   }

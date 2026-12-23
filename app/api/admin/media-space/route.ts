@@ -5,12 +5,11 @@ import { createClient } from "next-sanity";
 import { randomUUID } from "node:crypto";
 import sanitizeHtml from "sanitize-html";
 
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { logAdminActivity } from "@/lib/admin-log";
 import {
   apiOk,
   apiBadRequest,
-  apiUnauthorized,
   apiServerError,
   apiNotFound,
 } from "@/lib/api-response";
@@ -89,18 +88,28 @@ function sanitizeLocalItem(input: MediaSpaceCreatePayload): MediaSpaceCreatePayl
 
 // ── GET: ambil semua konten Media Space (prioritas Sanity CMS) ──
 export async function GET() {
+  const authResult = await requireAdminPermission("media");
+  if (!authResult.ok) return authResult.response;
+
   const sanityItems = await getMediaSpaceFromSanity();
   if (sanityItems.length > 0) {
-    return NextResponse.json({ ok: true, items: sanityItems, data: sanityItems });
+    return NextResponse.json(
+      { ok: true, items: sanityItems, data: sanityItems },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   }
   const localItems = await readItems();
-  return NextResponse.json({ ok: true, items: localItems, data: localItems });
+  return NextResponse.json(
+    { ok: true, items: localItems, data: localItems },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }
 
 // ── POST: tambah konten baru (admin gated, opsional upload gambar) ──
 export async function POST(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("media");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let formData: FormData;
   try {
@@ -217,8 +226,9 @@ export async function POST(req: Request) {
 
 // ── PUT: edit konten (admin gated, opsional ganti gambar) ──
 export async function PUT(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("media");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let formData: FormData;
   try {
@@ -341,8 +351,9 @@ export async function PUT(req: Request) {
 
 // ── DELETE: hapus konten (admin gated) ──
 export async function DELETE(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("media");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const { searchParams } = new URL(req.url);
   const parsed = MediaSpaceDeleteQuerySchema.safeParse({
@@ -400,8 +411,9 @@ export async function DELETE(req: Request) {
 
 // ── PATCH: atur ulang urutan / posisi konten Media Space ──
 export async function PATCH(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("media");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   try {
     const body = await req.json();

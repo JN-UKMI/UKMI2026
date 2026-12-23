@@ -28,6 +28,7 @@ const STATIC_PAGES: { title: string; subtitle: string; url: string }[] = [
   { title: "Al-Ma'tsurat", subtitle: "Dzikir pagi & petang", url: "/al-matsurat" },
   { title: "Doa-doa Harian", subtitle: "Kumpulan doa harian", url: "/doa-doa" },
   { title: "Surah Al-Kahfi", subtitle: "Bacaan & terjemahan", url: "/al-kahfi" },
+  { title: "Wejangan Grafis", subtitle: "Poster dakwah siap bagikan ke Story WA", url: "/wejangan-grafis" },
   { title: "Buku UKMI", subtitle: "Layanan perpustakaan bumi", url: "/buku-ukmi" },
   { title: "Mantuba", subtitle: "Manhaj Tugas Baca & referensi buku", url: "/mantuba" },
   { title: "UKMI Store", subtitle: "Sewa alat & merchandise", url: "/ukmi-store" },

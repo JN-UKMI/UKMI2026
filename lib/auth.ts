@@ -1,7 +1,30 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+import type { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "./supabase";
 import { logAdminActivity } from "./admin-log";
+import {
+  canAccessTab,
+  getAllowedTabs,
+  parseAdminRoles,
+  type AdminRole,
+  type AdminTab,
+} from "./admin-roles";
+import { apiForbidden, apiUnauthorized } from "./api-response";
+
+export interface AdminAccessInfo {
+  isAdmin: boolean;
+  roles: AdminRole[];
+  isEnv: boolean;
+}
+
+export interface AuthorizedAdmin {
+  email: string;
+  name?: string | null;
+  image?: string | null;
+  isAdmin: true;
+  roles: AdminRole[];
+}
 
 const authSecret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
 if (process.env.NODE_ENV === "production" && !authSecret) {
@@ -47,12 +70,62 @@ export async function getAdminEmails(): Promise<string[]> {
 }
 
 /**
+ * Resolves admin status and effective multi-roles for an email address
+ * from Supabase `admin_emails` (`name` column) + `process.env.ADMIN_EMAILS`.
+ */
+export async function getAdminAccessForEmail(
+  email?: string | null
+): Promise<AdminAccessInfo> {
+  const normEmail = email?.trim().toLowerCase() || "";
+  if (!normEmail) {
+    return { isAdmin: false, roles: [], isEnv: false };
+  }
+
+  const isEnv = getEnvAdminEmails().includes(normEmail);
+
+  try {
+    const supabase = getSupabaseAdmin();
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("admin_emails")
+        .select("email, name");
+
+      if (!error && Array.isArray(data)) {
+        const matched = data.find(
+          (row: { email?: string | null; name?: string | null }) =>
+            row.email?.trim().toLowerCase() === normEmail
+        );
+
+        if (matched) {
+          const roles = parseAdminRoles(matched.name, {
+            isEnv,
+            fallbackToAdminIfEmpty: true,
+          });
+          return {
+            isAdmin: roles.length > 0 && getAllowedTabs(roles).length > 0,
+            roles,
+            isEnv,
+          };
+        }
+      }
+    }
+  } catch {
+    // Fallback gracefully to envEmails if database is not reachable
+  }
+
+  if (isEnv) {
+    return { isAdmin: true, roles: ["Admin"], isEnv: true };
+  }
+
+  return { isAdmin: false, roles: [], isEnv: false };
+}
+
+/**
  * Checks if a given email is present in the admin allowlist (Async check with Supabase DB + env).
  */
 export async function isEmailAdminAsync(email?: string | null): Promise<boolean> {
-  if (!email) return false;
-  const allowlist = await getAdminEmails();
-  return allowlist.includes(email.trim().toLowerCase());
+  const access = await getAdminAccessForEmail(email);
+  return access.isAdmin;
 }
 
 /**
@@ -85,13 +158,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user }) {
       const emailToCheck = user?.email || token?.email;
       if (emailToCheck) {
-        token.isAdmin = await isEmailAdminAsync(emailToCheck);
+        const access = await getAdminAccessForEmail(emailToCheck);
+        token.isAdmin = access.isAdmin;
+        token.roles = access.roles;
+      } else {
+        token.isAdmin = false;
+        token.roles = [];
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
         session.user.isAdmin = Boolean(token.isAdmin);
+        session.user.roles = Array.isArray(token.roles)
+          ? (token.roles as AdminRole[])
+          : [];
       }
       return session;
     },
@@ -141,13 +222,56 @@ export async function getCurrentUser() {
 }
 
 /**
- * Server-side protection helper that returns user if authorized admin, or null/false if unauthorized.
+ * Server-side protection helper that returns the authorized admin (with live
+ * roles from DB + env), or null if unauthenticated / unauthorized.
  */
-export async function requireAdmin() {
+export async function requireAdmin(): Promise<AuthorizedAdmin | null> {
   const user = await getCurrentUser();
-  if (!user || !(await isEmailAdminAsync(user.email))) {
+  if (!user?.email) {
     return null;
   }
-  return user;
+
+  const access = await getAdminAccessForEmail(user.email);
+  if (!access.isAdmin) {
+    return null;
+  }
+
+  return {
+    email: user.email,
+    name: user.name ?? null,
+    image: user.image ?? null,
+    isAdmin: true,
+    roles: access.roles,
+  };
+}
+
+/**
+ * Server-side RBAC helper for API routes.
+ * Enforces both valid admin session AND tab-level role permission (returns 403).
+ */
+export async function requireAdminPermission(
+  tab: AdminTab
+): Promise<
+  | { ok: true; admin: AuthorizedAdmin }
+  | { ok: false; response: NextResponse }
+> {
+  const admin = await requireAdmin();
+  if (!admin) {
+    return {
+      ok: false,
+      response: apiUnauthorized("Akses ditolak: Sesi admin tidak valid."),
+    };
+  }
+
+  if (!canAccessTab(admin.roles, tab)) {
+    return {
+      ok: false,
+      response: apiForbidden(
+        "Akses ditolak: Role Anda tidak memiliki izin untuk mengakses fitur ini."
+      ),
+    };
+  }
+
+  return { ok: true, admin };
 }
 

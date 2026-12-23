@@ -26,6 +26,9 @@ export type AdminAction =
   | "create_shortlink"
   | "update_shortlink"
   | "delete_shortlink"
+  | "create_wejangan"
+  | "update_wejangan"
+  | "delete_wejangan"
   | "other";
 
 interface LogEntry {

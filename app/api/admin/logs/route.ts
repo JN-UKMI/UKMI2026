@@ -1,9 +1,8 @@
 import { NextRequest } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import {
   apiOk,
-  apiUnauthorized,
   apiServerError,
 } from "@/lib/api-response";
 
@@ -13,10 +12,8 @@ export const dynamic = "force-dynamic";
  * GET /api/admin/logs - Fetch admin activity logs (latest 100 entries)
  */
 export async function GET(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("logs");
+  if (!authResult.ok) return authResult.response;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useRef } from "react";
+import { useSession } from "next-auth/react";
 import {
   Calendar,
   Plus,
@@ -17,8 +18,17 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Lock,
 } from "lucide-react";
 import type { KalenderEventRow } from "@/lib/supabase";
+import {
+  canManageKalenderItem,
+  getSelectableBidangOptions,
+  isPuasaSunnahType,
+  isSuperAdmin,
+  normalizeBidangCode,
+  type AdminRole,
+} from "@/lib/admin-roles";
 
 const MONTH_NAMES = [
   "Januari",
@@ -63,7 +73,25 @@ function formatFullDateIndo(dateStr: string): string {
   });
 }
 
-export function KalenderAdminTab() {
+export function KalenderAdminTab({
+  userRoles: userRolesProp,
+}: {
+  userRoles?: AdminRole[];
+}) {
+  const { data: session } = useSession();
+  const userRoles = useMemo<AdminRole[]>(
+    () => userRolesProp ?? session?.user?.roles ?? [],
+    [userRolesProp, session?.user?.roles]
+  );
+  const superAdmin = isSuperAdmin(userRoles);
+  const selectableBidangs = useMemo(
+    () => getSelectableBidangOptions(userRoles),
+    [userRoles]
+  );
+  const defaultBidang = !superAdmin && selectableBidangs.length > 0
+    ? selectableBidangs[0].code
+    : "";
+
   const dateInputRef = useRef<HTMLInputElement>(null);
   const [events, setEvents] = useState<KalenderEventRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -83,10 +111,20 @@ export function KalenderAdminTab() {
   const [time, setTime] = useState("");
   const [location, setLocation] = useState("");
   const [type, setType] = useState<"Agenda UKMI" | "Puasa Sunnah">("Agenda UKMI");
-  const [bidang, setBidang] = useState("");
+  const [bidang, setBidang] = useState(defaultBidang);
   const [description, setDescription] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isEditing && !superAdmin && defaultBidang) {
+      const allowedCodes = selectableBidangs.map((opt) => opt.code);
+      if (!allowedCodes.includes(bidang as (typeof allowedCodes)[number])) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- sync default bidang when session roles load
+        setBidang(defaultBidang);
+      }
+    }
+  }, [isEditing, superAdmin, defaultBidang, selectableBidangs, bidang]);
 
   const fetchEvents = async () => {
     setLoading(true);
@@ -116,19 +154,20 @@ export function KalenderAdminTab() {
     setTime("");
     setLocation("");
     setType("Agenda UKMI");
-    setBidang("");
+    setBidang(defaultBidang);
     setDescription("");
   };
 
   const startEdit = (item: KalenderEventRow) => {
+    if (!canManageKalenderItem(userRoles, item.bidang, item.type)) return;
     setIsEditing(true);
     setEditingId(item.id);
     setTitle(item.title);
     setDate(item.date);
     setTime(item.time || "");
     setLocation(item.location || "");
-    setType((item.type as "Agenda UKMI" | "Puasa Sunnah") || "Agenda UKMI");
-    setBidang(item.bidang || "");
+    setType(isPuasaSunnahType(item.type) ? "Puasa Sunnah" : "Agenda UKMI");
+    setBidang(normalizeBidangCode(item.bidang) || item.bidang || defaultBidang);
     setDescription(item.description || "");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -151,7 +190,7 @@ export function KalenderAdminTab() {
         date: date.trim(),
         time: time.trim() || undefined,
         location: location.trim() || undefined,
-        type,
+        type: superAdmin ? type : "Agenda UKMI",
         bidang: bidang.trim() || undefined,
         description: description.trim() || undefined,
       };
@@ -196,6 +235,9 @@ export function KalenderAdminTab() {
       if (!res.ok) throw new Error(json.message || "Gagal menghapus agenda.");
 
       setSuccess("Agenda berhasil dihapus.");
+      if (editingId === id) {
+        resetForm();
+      }
       fetchEvents();
     } catch (err: any) {
       setError(err?.message || "Terjadi kesalahan saat menghapus.");
@@ -219,7 +261,10 @@ export function KalenderAdminTab() {
     const q = search.trim().toLowerCase();
     const filtered = events.filter((ev) => {
       // 1. Filter by Type
-      if (selectedType !== "ALL" && ev.type !== selectedType) {
+      const normalizedType = isPuasaSunnahType(ev.type)
+        ? "Puasa Sunnah"
+        : ev.type;
+      if (selectedType !== "ALL" && normalizedType !== selectedType) {
         return false;
       }
 
@@ -399,38 +444,54 @@ export function KalenderAdminTab() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+              <label
+                htmlFor="kalender-type-select"
+                className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1"
+              >
                 Tipe Agenda
               </label>
               <select
-                value={type}
-                onChange={(e) => setType(e.target.value as any)}
-                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none cursor-pointer"
+                id="kalender-type-select"
+                value={superAdmin ? type : "Agenda UKMI"}
+                onChange={(e) =>
+                  setType(e.target.value as "Agenda UKMI" | "Puasa Sunnah")
+                }
+                disabled={!superAdmin}
+                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
               >
                 <option value="Agenda UKMI">Agenda UKMI</option>
-                <option value="Puasa Sunnah">Puasa Sunnah</option>
+                {superAdmin && <option value="Puasa Sunnah">Puasa Sunnah</option>}
               </select>
+              {!superAdmin && (
+                <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-1">
+                  Agenda Puasa Sunnah hanya dapat dikelola oleh Super Admin.
+                </p>
+              )}
             </div>
 
             <div>
               <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                Bidang Penanggung Jawab
+                Bidang Penanggung Jawab {!superAdmin && <span className="text-red-500">*</span>}
               </label>
               <select
                 value={bidang}
                 onChange={(e) => setBidang(e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none cursor-pointer"
+                required={!superAdmin}
+                disabled={!superAdmin && selectableBidangs.length <= 1}
+                className="w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
               >
-                <option value="">-- Pilih Bidang --</option>
-                <option value="Ketum">Ketua Umum</option>
-                <option value="Sekum">Sekretaris Umum</option>
-                <option value="Bendum">Bendahara Umum</option>
-                <option value="Syiar">Bidang Syiar</option>
-                <option value="Internal">Bidang Internal</option>
-                <option value="Eksternal">Bidang Eksternal</option>
-                <option value="Media">Bidang Media</option>
-                <option value="Kemus">Bidang Kemuslimahan</option>
+                {superAdmin && <option value="">-- Pilih Bidang --</option>}
+                {selectableBidangs.map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.label}
+                  </option>
+                ))}
               </select>
+              {!superAdmin && (
+                <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-1">
+                  Terkunci ke bidang role Anda.
+                </p>
+              )}
             </div>
 
             <div>
@@ -709,7 +770,7 @@ export function KalenderAdminTab() {
                               <td className="py-3 px-3 whitespace-nowrap">
                                 <span
                                   className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                                    ev.type === "Puasa Sunnah"
+                                    isPuasaSunnahType(ev.type)
                                       ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
                                       : "bg-forest-100 text-forest-800 dark:bg-lime/20 dark:text-lime"
                                   }`}
@@ -743,27 +804,42 @@ export function KalenderAdminTab() {
                                 {!ev.time && !ev.location && <span className="text-gray-400">-</span>}
                               </td>
                               <td className="py-3 px-3 text-right whitespace-nowrap">
-                                <div className="flex items-center justify-end gap-1">
-                                  <button
-                                    onClick={() => startEdit(ev)}
-                                    className="p-1.5 text-forest-600 hover:bg-forest-50 dark:text-lime dark:hover:bg-lime/10 rounded-lg transition-colors cursor-pointer"
-                                    title="Edit Agenda"
+                                {canManageKalenderItem(userRoles, ev.bidang, ev.type) ? (
+                                  <div className="flex items-center justify-end gap-1">
+                                    <button
+                                      onClick={() => startEdit(ev)}
+                                      className="p-1.5 text-forest-600 hover:bg-forest-50 dark:text-lime dark:hover:bg-lime/10 rounded-lg transition-colors cursor-pointer"
+                                      title="Edit Agenda"
+                                    >
+                                      <Edit2 className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                      onClick={() => handleDelete(ev.id, ev.title)}
+                                      disabled={deletingId === ev.id}
+                                      className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                                      title="Hapus Agenda"
+                                    >
+                                      {deletingId === ev.id ? (
+                                        <Loader2 className="w-4 h-4 animate-spin" />
+                                      ) : (
+                                        <Trash2 className="w-4 h-4" />
+                                      )}
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <span
+                                    className="inline-flex items-center justify-end p-1.5 text-gray-300 dark:text-gray-600 cursor-not-allowed"
+                                    title={
+                                      isPuasaSunnahType(ev.type)
+                                        ? "Agenda Puasa Sunnah hanya dapat diubah/dihapus oleh Super Admin"
+                                        : ev.bidang
+                                          ? "Hanya dapat diubah/dihapus oleh bidang terkait atau Super Admin"
+                                          : "Agenda legacy tanpa bidang — hanya dapat diubah/dihapus oleh Super Admin"
+                                    }
                                   >
-                                    <Edit2 className="w-4 h-4" />
-                                  </button>
-                                  <button
-                                    onClick={() => handleDelete(ev.id, ev.title)}
-                                    disabled={deletingId === ev.id}
-                                    className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-                                    title="Hapus Agenda"
-                                  >
-                                    {deletingId === ev.id ? (
-                                      <Loader2 className="w-4 h-4 animate-spin" />
-                                    ) : (
-                                      <Trash2 className="w-4 h-4" />
-                                    )}
-                                  </button>
-                                </div>
+                                    <Lock className="w-4 h-4" />
+                                  </span>
+                                )}
                               </td>
                             </tr>
                           ))}

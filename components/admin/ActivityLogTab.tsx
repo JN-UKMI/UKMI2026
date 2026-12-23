@@ -3,15 +3,12 @@
 import { useState, useEffect } from "react";
 import {
   Activity,
-  ShieldCheck,
   LogIn,
   LogOut,
-  FileText,
   Trash2,
   Edit,
   Calendar,
-  Image,
-  Users,
+  ImageIcon,
   MessageSquareHeart,
   Link2,
   Loader2,
@@ -88,12 +85,12 @@ const ACTION_CONFIG: Record<
   },
   create_media_space: {
     label: "Tambah Media",
-    icon: <Image className="w-3.5 h-3.5" />,
+    icon: <ImageIcon aria-hidden="true" className="w-3.5 h-3.5" />,
     color: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800",
   },
   update_media_space: {
     label: "Edit Media",
-    icon: <Image className="w-3.5 h-3.5" />,
+    icon: <ImageIcon aria-hidden="true" className="w-3.5 h-3.5" />,
     color: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800",
   },
   delete_media_space: {
@@ -166,6 +163,21 @@ const ACTION_CONFIG: Record<
     icon: <Trash2 className="w-3.5 h-3.5" />,
     color: "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400 border-red-200 dark:border-red-800",
   },
+  create_wejangan: {
+    label: "Tambah Wejangan",
+    icon: <ImageIcon aria-hidden="true" className="w-3.5 h-3.5" />,
+    color: "bg-lime/15 text-forest-700 dark:bg-lime/10 dark:text-lime border-lime/40 dark:border-lime/30",
+  },
+  update_wejangan: {
+    label: "Edit Wejangan",
+    icon: <ImageIcon aria-hidden="true" className="w-3.5 h-3.5" />,
+    color: "bg-lime/15 text-forest-700 dark:bg-lime/10 dark:text-lime border-lime/40 dark:border-lime/30",
+  },
+  delete_wejangan: {
+    label: "Hapus Wejangan",
+    icon: <Trash2 className="w-3.5 h-3.5" />,
+    color: "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400 border-red-200 dark:border-red-800",
+  },
   other: {
     label: "Lainnya",
     icon: <Activity className="w-3.5 h-3.5" />,
@@ -183,6 +195,9 @@ const FILTER_OPTIONS = [
   { value: "create_kegiatan", label: "Tambah Event" },
   { value: "update_kegiatan", label: "Edit Event" },
   { value: "delete_kegiatan", label: "Hapus Event" },
+  { value: "create_wejangan", label: "Tambah Wejangan" },
+  { value: "update_wejangan", label: "Edit Wejangan" },
+  { value: "delete_wejangan", label: "Hapus Wejangan" },
   { value: "add_admin", label: "Tambah Admin" },
   { value: "update_admin", label: "Edit Admin" },
   { value: "delete_admin", label: "Hapus Admin" },
@@ -243,7 +258,28 @@ export function ActivityLogTab() {
   };
 
   useEffect(() => {
-    fetchLogs();
+    let active = true;
+    async function loadInitialLogs() {
+      try {
+        const params = new URLSearchParams();
+        params.set("limit", "100");
+        const res = await fetch(`/api/admin/logs?${params.toString()}`);
+        const json = await res.json();
+        if (!active) return;
+        if (!res.ok) throw new Error(json.message || "Gagal mengambil log.");
+        setLogs(json.data?.logs || []);
+        setCurrentEmail(json.data?.currentAdminEmail || "");
+        setPage(1);
+      } catch (err: any) {
+        if (active) setError(err?.message || "Gagal memuat log aktivitas.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadInitialLogs();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleFilterChange = (value: string) => {

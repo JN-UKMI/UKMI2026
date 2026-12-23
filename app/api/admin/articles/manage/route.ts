@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "next-sanity";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { logAdminActivity } from "@/lib/admin-log";
 import {
   apiOk,
   apiBadRequest,
-  apiUnauthorized,
   apiServerError,
   apiNotFound,
   apiServiceUnavailable,
@@ -29,8 +28,8 @@ function getWriteClient(token: string) {
 
 // ── GET: fetch single article by Sanity ID (admin gated) ─────────
 export async function GET(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("terbit");
+  if (!authResult.ok) return authResult.response;
 
   const { searchParams } = new URL(request.url);
   const parsed = ManageGetQuerySchema.safeParse({
@@ -69,8 +68,9 @@ export async function GET(request: Request) {
 
 // ── PUT: update article (admin gated) ────────────────────────────
 export async function PUT(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("terbit");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {
@@ -149,8 +149,9 @@ export async function PUT(request: Request) {
 
 // ── DELETE: delete article (admin gated) ─────────────────────────
 export async function DELETE(request: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("terbit");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {

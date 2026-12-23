@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   ShieldCheck,
   UserPlus,
@@ -13,17 +13,34 @@ import {
   CheckCircle2,
   X,
   Lock,
+  Check,
 } from "lucide-react";
+import {
+  ADMIN_ROLES,
+  ADMIN_TAB_LABELS,
+  SUPER_ADMIN_ROLES,
+  getAllowedTabs,
+  isSuperAdmin,
+  normalizeAdminRoles,
+  parseAdminRoles,
+  serializeAdminRoles,
+  type AdminRole,
+} from "@/lib/admin-roles";
 
 interface AdminItem {
   id: string;
   email: string;
   role: string;
+  roles?: AdminRole[];
   isEnv: boolean;
   isDb: boolean;
   dbId: string | null;
   created_at: string | null;
 }
+
+const BIDANG_ROLES = ADMIN_ROLES.filter(
+  (r) => !SUPER_ADMIN_ROLES.includes(r)
+);
 
 export function AdminsAdminTab() {
   const [admins, setAdmins] = useState<AdminItem[]>([]);
@@ -35,10 +52,17 @@ export function AdminsAdminTab() {
   // Form State
   const [isEditing, setIsEditing] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingIsEnv, setEditingIsEnv] = useState(false);
+  const [editingIsSelf, setEditingIsSelf] = useState(false);
   const [email, setEmail] = useState("");
-  const [role, setRole] = useState("Admin");
+  const [selectedRoles, setSelectedRoles] = useState<AdminRole[]>(["Admin"]);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const effectiveTabs = useMemo(
+    () => getAllowedTabs(selectedRoles),
+    [selectedRoles]
+  );
 
   const fetchAdmins = async () => {
     setLoading(true);
@@ -64,15 +88,41 @@ export function AdminsAdminTab() {
   const resetForm = () => {
     setIsEditing(false);
     setEditingId(null);
+    setEditingIsEnv(false);
+    setEditingIsSelf(false);
     setEmail("");
-    setRole("Admin");
+    setSelectedRoles(["Admin"]);
+  };
+
+  const toggleRole = (targetRole: AdminRole) => {
+    if (editingIsEnv && targetRole === "Admin") {
+      return;
+    }
+    setSelectedRoles((prev) => {
+      const exists = prev.includes(targetRole);
+      const next = exists
+        ? prev.filter((r) => r !== targetRole)
+        : [...prev, targetRole];
+      return normalizeAdminRoles(next);
+    });
   };
 
   const handleStartEdit = (admin: AdminItem) => {
+    const parsedRoles =
+      Array.isArray(admin.roles) && admin.roles.length > 0
+        ? normalizeAdminRoles(admin.roles)
+        : parseAdminRoles(admin.role, {
+            isEnv: admin.isEnv,
+            fallbackToAdminIfEmpty: true,
+          });
     setIsEditing(true);
     setEditingId(admin.id);
+    setEditingIsEnv(admin.isEnv);
+    setEditingIsSelf(
+      admin.email.trim().toLowerCase() === currentAdminEmail.trim().toLowerCase()
+    );
     setEmail(admin.email);
-    setRole(admin.role || "Admin");
+    setSelectedRoles(parsedRoles.length > 0 ? parsedRoles : ["Admin"]);
     setError("");
     setSuccess("");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -88,14 +138,29 @@ export function AdminsAdminTab() {
       return;
     }
 
+    if (selectedRoles.length === 0) {
+      setError("Pilih minimal satu role untuk akun ini.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       const url = "/api/admin/admins";
       const method = isEditing ? "PUT" : "POST";
+      const serialized = serializeAdminRoles(selectedRoles);
       const payload = isEditing
-        ? { id: editingId, email: email.trim().toLowerCase(), name: role.trim() }
-        : { email: email.trim().toLowerCase(), name: role.trim() };
+        ? {
+            id: editingId,
+            email: email.trim().toLowerCase(),
+            name: serialized,
+            roles: selectedRoles,
+          }
+        : {
+            email: email.trim().toLowerCase(),
+            name: serialized,
+            roles: selectedRoles,
+          };
 
       const res = await fetch(url, {
         method,
@@ -203,48 +268,127 @@ export function AdminsAdminTab() {
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                Email Akun Google *
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
+              Email Akun Google *
+            </label>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={editingIsEnv || editingIsSelf}
+                placeholder="pengurus@gmail.com"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none disabled:opacity-60"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300">
+                Role (Bisa pilih lebih dari satu) *
               </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="pengurus@gmail.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none"
-                />
+              <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                {selectedRoles.length} role dipilih
+              </span>
+            </div>
+
+            {editingIsEnv && (
+              <p className="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-xl px-3 py-2 font-medium">
+                Akun ini terdaftar di <code className="font-mono">.env</code> sehingga role <strong>Admin</strong> (Super Admin) selalu aktif secara otomatis.
+              </p>
+            )}
+
+            <div className="space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-forest-700 dark:text-lime">
+                Super Admin (Akses Semua Tab)
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {SUPER_ADMIN_ROLES.map((r) => {
+                  const checked = selectedRoles.includes(r);
+                  const locked = editingIsEnv && r === "Admin";
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => toggleRole(r)}
+                      disabled={locked}
+                      aria-pressed={checked}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer disabled:cursor-not-allowed ${
+                        checked
+                          ? "bg-forest-600 dark:bg-lime text-white dark:text-forest-950 border-forest-600 dark:border-lime shadow-xs"
+                          : "bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-forest-400 dark:hover:border-lime/50"
+                      }`}
+                    >
+                      {checked ? (
+                        <Check className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <Shield className="w-3.5 h-3.5 shrink-0 opacity-50" />
+                      )}
+                      <span>{r}</span>
+                      {locked && <Lock className="w-3 h-3 opacity-80" />}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">
-                Role *
-              </label>
-              <div className="relative">
-                <Shield className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <select
-                  required
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="w-full pl-10 pr-8 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-forest-600/40 dark:focus:ring-lime/50 focus:outline-none cursor-pointer"
-                >
-                  <option value="Admin">Admin</option>
-                  <option value="Ketua Umum">Ketua Umum</option>
-                  <option value="Sekretaris Umum">Sekretaris Umum</option>
-                  <option value="Bendahara Umum">Bendahara Umum</option>
-                  <option value="Bidang Syiar">Bidang Syiar</option>
-                  <option value="Bidang Internal">Bidang Internal</option>
-                  <option value="Bidang Eksternal">Bidang Eksternal</option>
-                  <option value="Bidang Media">Bidang Media</option>
-                  <option value="Bidang Kemuslimahan">Bidang Kemuslimahan</option>
-                </select>
+            <div className="space-y-2 pt-1">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                Pengurus &amp; Bidang (Akses Khusus + 4 Fitur Bersama)
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {BIDANG_ROLES.map((r) => {
+                  const checked = selectedRoles.includes(r);
+                  return (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => toggleRole(r)}
+                      aria-pressed={checked}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                        checked
+                          ? "bg-forest-600 dark:bg-lime text-white dark:text-forest-950 border-forest-600 dark:border-lime shadow-xs"
+                          : "bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-forest-400 dark:hover:border-lime/50"
+                      }`}
+                    >
+                      {checked ? (
+                        <Check className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <Shield className="w-3.5 h-3.5 shrink-0 opacity-50" />
+                      )}
+                      <span>{r}</span>
+                    </button>
+                  );
+                })}
               </div>
+            </div>
+
+            {/* Ringkasan izin efektif dari gabungan role */}
+            <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200/80 dark:border-gray-700/70 space-y-2">
+              <p className="text-[11px] font-bold text-gray-600 dark:text-gray-300">
+                Akses Tab Efektif ({effectiveTabs.length}/11):
+              </p>
+              {effectiveTabs.length === 0 ? (
+                <p className="text-xs text-red-500 font-semibold">
+                  Pilih minimal 1 role agar akun memiliki akses.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {effectiveTabs.map((tab) => (
+                    <span
+                      key={tab}
+                      className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white dark:bg-gray-900 text-forest-800 dark:text-lime border border-forest-200/70 dark:border-lime/25"
+                    >
+                      {ADMIN_TAB_LABELS[tab]}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -328,15 +472,53 @@ export function AdminsAdminTab() {
                               Anda
                             </span>
                           )}
+                          {item.isEnv && (
+                            <span className="px-2 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 rounded-md text-[10px] font-bold">
+                              .env
+                            </span>
+                          )}
                         </div>
                       </td>
 
                       {/* Kolom 2: Role */}
-                      <td className="py-3.5 px-3 whitespace-nowrap">
-                        <span className="px-3 py-1 bg-forest-100 text-forest-800 dark:bg-lime/20 dark:text-lime rounded-full text-xs font-bold inline-flex items-center gap-1.5">
-                          <Shield className="w-3 h-3" />
-                          <span>{item.role || "Admin"}</span>
-                        </span>
+                      <td className="py-3.5 px-3">
+                        {(() => {
+                          const resolvedRoles =
+                            Array.isArray(item.roles) && item.roles.length > 0
+                              ? item.roles
+                              : parseAdminRoles(item.role, {
+                                  isEnv: item.isEnv,
+                                  fallbackToAdminIfEmpty: true,
+                                });
+                          if (resolvedRoles.length === 0) {
+                            return (
+                              <span
+                                className="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1 bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-800/70"
+                                title={`Nilai kolom role tidak dikenali: "${item.role}"`}
+                              >
+                                <AlertCircle className="w-3 h-3 shrink-0" />
+                                <span>Role tidak valid — perlu diatur ulang</span>
+                              </span>
+                            );
+                          }
+                          return (
+                            <div className="flex flex-wrap gap-1.5">
+                              {resolvedRoles.map((r) => (
+                                <span
+                                  key={r}
+                                  className={`px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1 ${
+                                    isSuperAdmin([r])
+                                      ? "bg-forest-600 text-white dark:bg-lime dark:text-forest-950"
+                                      : "bg-forest-100 text-forest-800 dark:bg-lime/20 dark:text-lime"
+                                  }`}
+                                >
+                                  <Shield className="w-3 h-3 shrink-0" />
+                                  <span>{r}</span>
+                                </span>
+                              ))}
+                            </div>
+                          );
+                        })()}
                       </td>
 
                       {/* Kolom 3: Aksi (Edit & Hapus) */}
@@ -352,10 +534,14 @@ export function AdminsAdminTab() {
                           </button>
 
                           {/* Tombol Hapus */}
-                          {isSelf ? (
+                          {isSelf || (item.isEnv && !item.isDb) ? (
                             <span
                               className="p-1.5 text-gray-300 dark:text-gray-600 cursor-not-allowed"
-                              title="Akun sedang digunakan"
+                              title={
+                                isSelf
+                                  ? "Akun sedang digunakan"
+                                  : "Akun Super Admin sistem (.env) tidak dapat dihapus dari panel web"
+                              }
                             >
                               <Lock className="w-4 h-4 inline-block" />
                             </span>

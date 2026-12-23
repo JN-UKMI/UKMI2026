@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { logAdminActivity } from "@/lib/admin-log";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import {
@@ -12,9 +12,7 @@ import {
 import sanitizeHtml from "sanitize-html";
 import {
   apiOk,
-  apiUnauthorized,
   apiBadRequest,
-  apiServerError,
 } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";
@@ -61,10 +59,8 @@ async function writeLocalMessages(messages: TitipanSemangatItem[]) {
  * GET /api/admin/titipan-semangat - List all titipan semangat messages for admin
  */
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("titipan");
+  if (!authResult.ok) return authResult.response;
 
   const supabase = getSupabaseAdmin();
   if (supabase) {
@@ -90,10 +86,9 @@ export async function GET() {
  * POST /api/admin/titipan-semangat - Tambah pesan baru lewat panel admin
  */
 export async function POST(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("titipan");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {
@@ -174,10 +169,9 @@ export async function POST(req: NextRequest) {
  * PUT /api/admin/titipan-semangat - Edit pesan titipan semangat
  */
 export async function PUT(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("titipan");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {
@@ -266,10 +260,9 @@ export async function PUT(req: NextRequest) {
  * DELETE /api/admin/titipan-semangat - Hapus pesan titipan semangat
  */
 export async function DELETE(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("titipan");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let id: string | null = null;
   const { searchParams } = new URL(req.url);

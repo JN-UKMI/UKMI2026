@@ -4,7 +4,8 @@ import path from "path";
 import { randomUUID } from "node:crypto";
 import sanitizeHtml from "sanitize-html";
 import { getSupabaseAdmin, type ShortlinkRow } from "@/lib/supabase";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
+import { canManageShortlink } from "@/lib/admin-roles";
 import { logAdminActivity } from "@/lib/admin-log";
 import {
   ShortlinkCreateSchema,
@@ -13,9 +14,9 @@ import {
 } from "@/lib/schemas";
 import {
   apiOk,
-  apiUnauthorized,
+  apiForbidden,
+  apiNotFound,
   apiBadRequest,
-  apiServerError,
 } from "@/lib/api-response";
 
 export const dynamic = "force-dynamic";
@@ -50,14 +51,38 @@ function sanitizeText(str: string): string {
   }).trim();
 }
 
+function escapeIlikeLiteral(str: string): string {
+  return str.replace(/[\\%_]/g, "\\$&");
+}
+
+async function findExistingShortlink(id: string): Promise<ShortlinkRow | null> {
+  const supabase = getSupabaseAdmin();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from("shortlinks")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (!error && data) {
+        return data as ShortlinkRow;
+      }
+    } catch (err) {
+      console.warn("[admin/shortlinks lookup Supabase fallback]", err);
+    }
+  }
+
+  const local = await readLocalShortlinks();
+  return local.find((l) => l.id === id) ?? null;
+}
+
 /**
  * GET /api/admin/shortlinks - List all shortlinks for admin
  */
 export async function GET() {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("shortlinks");
+  if (!authResult.ok) return authResult.response;
 
   const supabase = getSupabaseAdmin();
   let links: ShortlinkRow[] = [];
@@ -101,10 +126,9 @@ export async function GET() {
  * POST /api/admin/shortlinks - Buat shortlink baru
  */
 export async function POST(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("shortlinks");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {
@@ -128,12 +152,13 @@ export async function POST(req: NextRequest) {
   }
 
   const nowIso = new Date().toISOString();
+  const normalizedCreatorEmail = admin.email.trim().toLowerCase();
   let createdItem: ShortlinkRow = {
     id: `shortlink-${Date.now()}-${randomUUID().slice(0, 6)}`,
     slug: cleanSlug,
     target_url: cleanTarget,
     title: cleanTitle,
-    created_by: admin.email,
+    created_by: normalizedCreatorEmail,
     created_at: nowIso,
     updated_at: nowIso,
   };
@@ -141,11 +166,11 @@ export async function POST(req: NextRequest) {
   const supabase = getSupabaseAdmin();
   if (supabase) {
     try {
-      // Check duplicate slug in Supabase
+      // Check duplicate slug in Supabase (escape LIKE wildcards such as `_`)
       const { data: existing } = await supabase
         .from("shortlinks")
         .select("id")
-        .ilike("slug", cleanSlug)
+        .ilike("slug", escapeIlikeLiteral(cleanSlug))
         .maybeSingle();
 
       if (existing) {
@@ -160,7 +185,7 @@ export async function POST(req: NextRequest) {
           slug: cleanSlug,
           target_url: cleanTarget,
           title: cleanTitle,
-          created_by: admin.email,
+          created_by: normalizedCreatorEmail,
         })
         .select("*")
         .single();
@@ -212,10 +237,9 @@ export async function POST(req: NextRequest) {
  * PUT /api/admin/shortlinks - Edit shortlink
  */
 export async function PUT(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("shortlinks");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {
@@ -231,6 +255,17 @@ export async function PUT(req: NextRequest) {
   }
 
   const { id } = parseResult.data;
+  const existingItem = await findExistingShortlink(id);
+  if (!existingItem) {
+    return apiNotFound("Shortlink tidak ditemukan.");
+  }
+
+  if (!canManageShortlink(admin.roles, admin.email, existingItem.created_by)) {
+    return apiForbidden(
+      "Akses ditolak: Anda hanya dapat mengubah shortlink yang Anda buat sendiri."
+    );
+  }
+
   const cleanSlug = sanitizeText(parseResult.data.slug).toLowerCase();
   const cleanTarget = parseResult.data.target_url.trim();
   const cleanTitle = parseResult.data.title ? sanitizeText(parseResult.data.title) : null;
@@ -241,17 +276,19 @@ export async function PUT(req: NextRequest) {
     slug: cleanSlug,
     target_url: cleanTarget,
     title: cleanTitle,
+    created_by: existingItem.created_by ?? null,
+    created_at: existingItem.created_at ?? nowIso,
     updated_at: nowIso,
   };
 
   const supabase = getSupabaseAdmin();
   if (supabase) {
     try {
-      // Check duplicate slug in other shortlinks
+      // Check duplicate slug in other shortlinks (escape LIKE wildcards such as `_`)
       const { data: existing } = await supabase
         .from("shortlinks")
         .select("id")
-        .ilike("slug", cleanSlug)
+        .ilike("slug", escapeIlikeLiteral(cleanSlug))
         .neq("id", id)
         .maybeSingle();
 
@@ -284,10 +321,19 @@ export async function PUT(req: NextRequest) {
   // Sync to local fallback
   try {
     const local = await readLocalShortlinks();
+    const isDuplicateLocal = local.some(
+      (l) => typeof l.slug === "string" && l.slug.toLowerCase() === cleanSlug && l.id !== id
+    );
+    if (isDuplicateLocal && !supabase) {
+      return apiBadRequest(
+        `Slug '${cleanSlug}' sudah digunakan oleh link lain. Silakan gunakan slug unik.`
+      );
+    }
+
     const index = local.findIndex((l) => l.id === id);
     if (index !== -1) {
-      updatedItem.created_at = local[index].created_at || nowIso;
-      updatedItem.created_by = local[index].created_by || admin.email;
+      updatedItem.created_at = local[index].created_at || existingItem.created_at || nowIso;
+      updatedItem.created_by = existingItem.created_by ?? local[index].created_by ?? null;
       local[index] = { ...local[index], ...updatedItem };
     } else {
       local.unshift(updatedItem);
@@ -314,10 +360,9 @@ export async function PUT(req: NextRequest) {
  * DELETE /api/admin/shortlinks - Hapus shortlink
  */
 export async function DELETE(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (!admin) {
-    return apiUnauthorized("Akses ditolak: Hanya admin yang diizinkan.");
-  }
+  const authResult = await requireAdminPermission("shortlinks");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let body: unknown;
   try {
@@ -333,6 +378,16 @@ export async function DELETE(req: NextRequest) {
   }
 
   const { id } = parseResult.data;
+  const existingItem = await findExistingShortlink(id);
+  if (!existingItem) {
+    return apiNotFound("Shortlink tidak ditemukan.");
+  }
+
+  if (!canManageShortlink(admin.roles, admin.email, existingItem.created_by)) {
+    return apiForbidden(
+      "Akses ditolak: Anda hanya dapat menghapus shortlink yang Anda buat sendiri."
+    );
+  }
 
   const supabase = getSupabaseAdmin();
   if (supabase) {

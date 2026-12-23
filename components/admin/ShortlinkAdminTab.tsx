@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useTransition } from "react";
+import { useState, useEffect, useTransition, useMemo } from "react";
+import { useSession } from "next-auth/react";
 import {
   Link2,
   Plus,
@@ -16,8 +17,10 @@ import {
   X,
   Loader2,
   Dices,
+  Lock,
 } from "lucide-react";
 import type { ShortlinkRow } from "@/lib/supabase";
+import { canManageShortlink, type AdminRole } from "@/lib/admin-roles";
 
 function generateRandomSlug(length = 6): string {
   const chars = "abcdefghjkmnpqrstuvwxyz23456789";
@@ -28,7 +31,21 @@ function generateRandomSlug(length = 6): string {
   return result;
 }
 
-export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string) => void }) {
+export function ShortlinkAdminTab({
+  onGenerateQr,
+  userRoles: userRolesProp,
+  userEmail: userEmailProp,
+}: {
+  onGenerateQr: (url: string) => void;
+  userRoles?: AdminRole[];
+  userEmail?: string;
+}) {
+  const { data: session } = useSession();
+  const userRoles = useMemo<AdminRole[]>(
+    () => userRolesProp ?? session?.user?.roles ?? [],
+    [userRolesProp, session?.user?.roles]
+  );
+  const userEmail = userEmailProp ?? session?.user?.email ?? "";
   const [links, setLinks] = useState<ShortlinkRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -64,7 +81,7 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
         setLinks(json.data.links || []);
         setPage(1);
       } else {
-        setError(json.error?.message || "Gagal memuat data shortlink.");
+        setError(json.message || json.error?.message || "Gagal memuat data shortlink.");
       }
     } catch {
       setError("Terjadi kesalahan jaringan saat memuat data.");
@@ -74,7 +91,28 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
   };
 
   useEffect(() => {
-    fetchShortlinks();
+    let active = true;
+    async function loadInitialShortlinks() {
+      try {
+        const res = await fetch("/api/admin/shortlinks");
+        const json = await res.json();
+        if (!active) return;
+        if (res.ok && json.ok && json.data) {
+          setLinks(json.data.links || []);
+          setPage(1);
+        } else {
+          setError(json.message || json.error?.message || "Gagal memuat data shortlink.");
+        }
+      } catch {
+        if (active) setError("Terjadi kesalahan jaringan saat memuat data.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    void loadInitialShortlinks();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleOpenCreate = () => {
@@ -87,6 +125,7 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
   };
 
   const handleOpenEdit = (item: ShortlinkRow) => {
+    if (!canManageShortlink(userRoles, userEmail, item.created_by)) return;
     setEditingItem(item);
     setTargetUrl(item.target_url);
     setSlug(item.slug);
@@ -145,7 +184,7 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
           setModalOpen(false);
           fetchShortlinks();
         } else {
-          setFormError(json.error?.message || "Gagal menyimpan shortlink.");
+          setFormError(json.message || json.error?.message || "Gagal menyimpan shortlink.");
         }
       } catch {
         setFormError("Terjadi kesalahan jaringan saat menyimpan.");
@@ -168,7 +207,7 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
           setDeleteModalItem(null);
           fetchShortlinks();
         } else {
-          setError(json.error?.message || "Gagal menghapus shortlink.");
+          setError(json.message || json.error?.message || "Gagal menghapus shortlink.");
         }
       } catch {
         setError("Terjadi kesalahan jaringan saat menghapus.");
@@ -343,6 +382,13 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
                         <ExternalLink className="w-3 h-3 shrink-0" />
                       </a>
                     </div>
+
+                    <div className="text-[11px] text-gray-400 dark:text-gray-500">
+                      Pembuat:{" "}
+                      <span className="font-medium text-gray-500 dark:text-gray-400">
+                        {item.created_by || "Legacy (Super Admin only)"}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Right: Actions */}
@@ -387,21 +433,36 @@ export function ShortlinkAdminTab({ onGenerateQr }: { onGenerateQr: (url: string
                       <QrCode className="w-4 h-4" />
                     </button>
 
-                    <button
-                      onClick={() => handleOpenEdit(item)}
-                      className="p-2 bg-gray-100 dark:bg-gray-800 hover:bg-forest-50 hover:text-forest-700 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl transition-all cursor-pointer"
-                      title="Edit Shortlink"
-                    >
-                      <Edit2 className="w-4 h-4" />
-                    </button>
+                    {canManageShortlink(userRoles, userEmail, item.created_by) ? (
+                      <>
+                        <button
+                          onClick={() => handleOpenEdit(item)}
+                          className="p-2 bg-gray-100 dark:bg-gray-800 hover:bg-forest-50 hover:text-forest-700 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-xl transition-all cursor-pointer"
+                          title="Edit Shortlink"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
 
-                    <button
-                      onClick={() => setDeleteModalItem(item)}
-                      className="p-2 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 rounded-xl transition-all cursor-pointer"
-                      title="Hapus Shortlink"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                        <button
+                          onClick={() => setDeleteModalItem(item)}
+                          className="p-2 bg-red-50 dark:bg-red-950/40 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-600 dark:text-red-400 rounded-xl transition-all cursor-pointer"
+                          title="Hapus Shortlink"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </>
+                    ) : (
+                      <span
+                        className="p-2 bg-gray-50 dark:bg-gray-800/50 text-gray-300 dark:text-gray-600 rounded-xl cursor-not-allowed"
+                        title={
+                          item.created_by
+                            ? "Hanya pembuat shortlink atau Super Admin yang dapat mengubah/menghapus"
+                            : "Shortlink legacy tanpa pembuat — hanya dapat diubah/dihapus oleh Super Admin"
+                        }
+                      >
+                        <Lock className="w-4 h-4" />
+                      </span>
+                    )}
                   </div>
                 </div>
               );

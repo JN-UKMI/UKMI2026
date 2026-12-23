@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { INSTAGRAM_HANDLE_REGEX, normalizeInstagramHandle } from "./wejangan-utils";
+import { ADMIN_ROLES } from "./admin-roles";
 
 /**
  * Centralized zod schemas for API input validation.
@@ -109,6 +111,7 @@ const BadgeFields = {
     "Format tanggal tidak valid"
   ),
   location: z.string().max(200).optional(),
+  bidang: z.string().max(100).optional().or(z.literal("")),
   description: z.string().min(1).max(2000),
   // Wajib http/https - zod `url()` menerima protocol apa pun (mis. javascript:),
   // jadi perlu refine eksplisit seperti MediaSpaceCreateSchema.
@@ -172,6 +175,40 @@ export const MediaSpaceDeleteQuerySchema = z.object({
 
 export type MediaSpaceCreatePayload = z.infer<typeof MediaSpaceCreateSchema>;
 
+// ── Wejangan Grafis (galeri poster 9:16 Bidang Media) ──────────
+export const WejanganGrafisCreateSchema = z.object({
+  category: z
+    .string()
+    .trim()
+    .min(1, "Kategori wajib diisi")
+    .max(60, "Kategori maksimal 60 karakter"),
+  creatorInstagram: z
+    .string()
+    .transform((val) => normalizeInstagramHandle(val))
+    .refine((val) => val.length > 0, "Username Instagram creator wajib diisi")
+    .refine(
+      (val) => INSTAGRAM_HANDLE_REGEX.test(val),
+      "Username Instagram hanya boleh huruf, angka, titik (.), dan garis bawah (_), maksimal 30 karakter"
+    ),
+});
+
+export const WejanganGrafisIdSchema = z
+  .string()
+  .min(1, "ID Wejangan Grafis wajib diisi")
+  .max(200)
+  .regex(/^[a-zA-Z0-9._-]+$/, "ID Wejangan Grafis tidak valid");
+
+export const WejanganGrafisUpdateSchema = WejanganGrafisCreateSchema.extend({
+  id: WejanganGrafisIdSchema,
+});
+
+export const WejanganGrafisDeleteQuerySchema = z.object({
+  id: WejanganGrafisIdSchema,
+});
+
+export type WejanganGrafisCreatePayload = z.infer<typeof WejanganGrafisCreateSchema>;
+export type WejanganGrafisUpdatePayload = z.infer<typeof WejanganGrafisUpdateSchema>;
+
 // ── Kalender UKMI (Supabase) ──────────────────────────────────
 export const KalenderEventCreateSchema = z.object({
   title: z.string().min(1, "Judul agenda wajib diisi").max(200),
@@ -192,19 +229,23 @@ export const KalenderEventDeleteSchema = z.object({
 });
 
 // ── Admin Emails Allowlist (Supabase) ──────────────────────────
+export const AdminRoleSchema = z.enum(ADMIN_ROLES);
+
 export const AdminEmailCreateSchema = z.object({
   email: z.string().email("Format email tidak valid").max(100),
-  name: z.string().max(100).optional().or(z.literal("")),
+  name: z.string().max(250).optional().or(z.literal("")),
+  roles: z.array(AdminRoleSchema).min(1, "Pilih minimal satu role").optional(),
 });
 
 export const AdminEmailUpdateSchema = z.object({
-  id: z.string().min(1).max(100),
+  id: z.string().min(1).max(120),
   email: z.string().email("Format email tidak valid").max(100),
-  name: z.string().max(100).optional().or(z.literal("")),
+  name: z.string().max(250).optional().or(z.literal("")),
+  roles: z.array(AdminRoleSchema).min(1, "Pilih minimal satu role").optional(),
 });
 
 export const AdminEmailDeleteSchema = z.object({
-  id: z.string().min(1).max(100),
+  id: z.string().min(1).max(120),
 });
 
 // ── Titipan Semangat (Pesan Komunitas) ──────────────────────────
@@ -262,6 +303,7 @@ export const RESERVED_SLUGS = new Set([
   "s",
   "tentang",
   "ukmi-store",
+  "wejangan-grafis",
   "manifest",
   "manifest.webmanifest",
   "robots.txt",

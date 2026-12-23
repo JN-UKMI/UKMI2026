@@ -5,12 +5,16 @@ import { createClient } from "next-sanity";
 import { randomUUID } from "node:crypto";
 import sanitizeHtml from "sanitize-html";
 
-import { requireAdmin } from "@/lib/auth";
+import { requireAdminPermission } from "@/lib/auth";
 import { logAdminActivity } from "@/lib/admin-log";
+import {
+  canManageBidangItem,
+  resolveTargetBidangForWrite,
+} from "@/lib/admin-roles";
 import {
   apiOk,
   apiBadRequest,
-  apiUnauthorized,
+  apiForbidden,
   apiServerError,
   apiNotFound,
 } from "@/lib/api-response";
@@ -23,7 +27,10 @@ import {
   type KegiatanCreatePayload,
 } from "@/lib/schemas";
 import type { KegiatanSeruItem } from "@/lib/types";
-import { getKegiatanSeruFromSanity } from "@/lib/sanity";
+import {
+  KEGIATAN_LIST_QUERY,
+  getKegiatanSeruFromSanity,
+} from "@/lib/sanity";
 
 const eventsFilePath = path.join(process.cwd(), "content", "kegiatan-seru", "events.json");
 const uploadDir = path.join(process.cwd(), "public", "events");
@@ -98,20 +105,47 @@ function sanitizeLocalEvent(input: KegiatanCreatePayload): KegiatanCreatePayload
   };
 }
 
-// ── GET: Fetch all active events (admin or passcode gated? - read-only public) ──
+// ── GET: Fetch all active events for admin panel (RBAC gated) ──
 export async function GET() {
+  const authResult = await requireAdminPermission("kegiatan");
+  if (!authResult.ok) return authResult.response;
+
+  const sanityClient = getSanityWriteClient();
+  if (sanityClient) {
+    try {
+      const freshSanityEvents = await sanityClient.fetch<KegiatanSeruItem[]>(
+        KEGIATAN_LIST_QUERY
+      );
+      if (Array.isArray(freshSanityEvents) && freshSanityEvents.length > 0) {
+        return NextResponse.json(
+          { events: freshSanityEvents },
+          { headers: { "Cache-Control": "no-store" } }
+        );
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+
   const sanityEvents = await getKegiatanSeruFromSanity();
   if (sanityEvents.length > 0) {
-    return NextResponse.json({ events: sanityEvents }, { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } });
+    return NextResponse.json(
+      { events: sanityEvents },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   }
   const events = await readEvents();
-  return NextResponse.json({ events });
+  return NextResponse.json(
+    { events },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }
 
 // ── POST: add new event (admin gated, optional poster) ──
 export async function POST(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("kegiatan");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let formData: FormData;
   try {
@@ -127,6 +161,7 @@ export async function POST(req: Request) {
     dayBadge: formData.get("dayBadge"),
     monthBadge: formData.get("monthBadge"),
     location: formData.get("location") || undefined,
+    bidang: formData.get("bidang") || undefined,
     description: formData.get("description"),
     instagramUrl: formData.get("instagramUrl") || undefined,
   });
@@ -138,6 +173,11 @@ export async function POST(req: Request) {
   // parsed.data (from KegiatanCreateSchema) is already KegiatanCreatePayload -
   // no `id` to strip. Pass straight through to the sanitizer.
   const clean = sanitizeLocalEvent(parsed.data);
+
+  const bidangCheck = resolveTargetBidangForWrite(admin.roles, clean.bidang);
+  if (!bidangCheck.ok) {
+    return apiForbidden(bidangCheck.message);
+  }
 
   const posterFile = formData.get("poster");
   if (!validatePosterFile(posterFile)) {
@@ -172,6 +212,7 @@ export async function POST(req: Request) {
         dayBadge: clean.dayBadge.trim(),
         monthBadge: clean.monthBadge.trim().toUpperCase(),
         location: clean.location || "Universitas Sebelas Maret",
+        ...(bidangCheck.bidang ? { bidang: bidangCheck.bidang } : {}),
         description: clean.description,
         instagramUrl:
           clean.instagramUrl && clean.instagramUrl.length > 0
@@ -214,6 +255,7 @@ export async function POST(req: Request) {
     dayBadge: clean.dayBadge.trim(),
     monthBadge: clean.monthBadge.trim().toUpperCase(),
     location: clean.location || "Universitas Sebelas Maret",
+    bidang: bidangCheck.bidang,
     description: clean.description,
     posterUrl,
     instagramUrl:
@@ -242,8 +284,9 @@ export async function POST(req: Request) {
 
 // ── PUT: edit existing event (admin gated) ──
 export async function PUT(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("kegiatan");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   let formData: FormData;
   try {
@@ -259,6 +302,7 @@ export async function PUT(req: Request) {
     dayBadge: formData.get("dayBadge"),
     monthBadge: formData.get("monthBadge"),
     location: formData.get("location") || undefined,
+    bidang: formData.get("bidang") || undefined,
     description: formData.get("description"),
     instagramUrl: formData.get("instagramUrl") || undefined,
   });
@@ -281,6 +325,32 @@ export async function PUT(req: Request) {
   const sanityClient = getSanityWriteClient();
 
   if (sanityClient && !parsed.data.id.startsWith("event-")) {
+    let existingDoc: { _id: string; bidang?: string | null } | null = null;
+    try {
+      existingDoc = await sanityClient.fetch(
+        `*[_type == "kegiatan" && _id == $id][0]{ _id, bidang }`,
+        { id: parsed.data.id }
+      );
+    } catch (err: any) {
+      console.error("[admin/kegiatan PUT fetch]", err?.message);
+      return apiServerError("Gagal memeriksa kepemilikan kegiatan.");
+    }
+
+    if (!existingDoc) {
+      return apiNotFound("Kegiatan tidak ditemukan.");
+    }
+
+    if (!canManageBidangItem(admin.roles, existingDoc.bidang)) {
+      return apiForbidden(
+        "Akses ditolak: Anda hanya dapat mengubah event milik bidang Anda sendiri."
+      );
+    }
+
+    const bidangCheck = resolveTargetBidangForWrite(admin.roles, clean.bidang);
+    if (!bidangCheck.ok) {
+      return apiForbidden(bidangCheck.message);
+    }
+
     let imageRef: { _type: "image"; asset: { _type: "reference"; _ref: string } } | null = null;
     if (posterFile instanceof File && posterFile.size > 0) {
       try {
@@ -309,8 +379,16 @@ export async function PUT(req: Request) {
             ? clean.instagramUrl
             : "https://www.instagram.com/jnukmiuns/",
       };
+      if (bidangCheck.bidang) {
+        patchData.bidang = bidangCheck.bidang;
+      }
       if (imageRef) patchData.poster = imageRef;
-      const updated = await sanityClient.patch(parsed.data.id).set(patchData).commit();
+
+      let patchOp = sanityClient.patch(parsed.data.id).set(patchData);
+      if (!bidangCheck.bidang) {
+        patchOp = patchOp.unset(["bidang"]);
+      }
+      const updated = await patchOp.commit();
       await logAdminActivity({
         admin_email: admin.email || "unknown",
         admin_name: admin.name || null,
@@ -332,6 +410,17 @@ export async function PUT(req: Request) {
   const idx = events.findIndex((e) => e.id === parsed.data.id);
   if (idx === -1) return apiNotFound("Kegiatan tidak ditemukan.");
 
+  if (!canManageBidangItem(admin.roles, events[idx].bidang)) {
+    return apiForbidden(
+      "Akses ditolak: Anda hanya dapat mengubah event milik bidang Anda sendiri."
+    );
+  }
+
+  const bidangCheck = resolveTargetBidangForWrite(admin.roles, clean.bidang);
+  if (!bidangCheck.ok) {
+    return apiForbidden(bidangCheck.message);
+  }
+
   let posterUrl = events[idx].posterUrl;
   if (posterFile instanceof File && posterFile.size > 0) {
     const buffer = Buffer.from(await posterFile.arrayBuffer());
@@ -348,6 +437,7 @@ export async function PUT(req: Request) {
     dayBadge: clean.dayBadge.trim(),
     monthBadge: clean.monthBadge.trim().toUpperCase(),
     location: clean.location || "Universitas Sebelas Maret",
+    bidang: bidangCheck.bidang,
     description: clean.description,
     posterUrl,
     instagramUrl:
@@ -372,8 +462,9 @@ export async function PUT(req: Request) {
 
 // ── DELETE: remove event (admin gated) ──
 export async function DELETE(req: Request) {
-  const admin = await requireAdmin();
-  if (!admin) return apiUnauthorized();
+  const authResult = await requireAdminPermission("kegiatan");
+  if (!authResult.ok) return authResult.response;
+  const { admin } = authResult;
 
   const { searchParams } = new URL(req.url);
   const parsed = KegiatanDeleteQuerySchema.safeParse({
@@ -385,6 +476,27 @@ export async function DELETE(req: Request) {
 
   const sanityClient = getSanityWriteClient();
   if (sanityClient && !parsed.data.id.startsWith("event-")) {
+    let existingDoc: { _id: string; bidang?: string | null } | null = null;
+    try {
+      existingDoc = await sanityClient.fetch(
+        `*[_type == "kegiatan" && _id == $id][0]{ _id, bidang }`,
+        { id: parsed.data.id }
+      );
+    } catch (err: any) {
+      console.error("[admin/kegiatan DELETE fetch]", err?.message);
+      return apiServerError("Gagal memeriksa kepemilikan kegiatan.");
+    }
+
+    if (!existingDoc) {
+      return apiNotFound("Kegiatan tidak ditemukan.");
+    }
+
+    if (!canManageBidangItem(admin.roles, existingDoc.bidang)) {
+      return apiForbidden(
+        "Akses ditolak: Anda hanya dapat menghapus event milik bidang Anda sendiri."
+      );
+    }
+
     try {
       await sanityClient.delete(parsed.data.id);
       await logAdminActivity({
@@ -404,6 +516,12 @@ export async function DELETE(req: Request) {
   const events = await readEvents();
   const target = events.find((e) => e.id === parsed.data.id);
   if (!target) return apiNotFound("Kegiatan tidak ditemukan.");
+
+  if (!canManageBidangItem(admin.roles, target.bidang)) {
+    return apiForbidden(
+      "Akses ditolak: Anda hanya dapat menghapus event milik bidang Anda sendiri."
+    );
+  }
 
   if (target.posterUrl.startsWith("/events/")) {
     try {

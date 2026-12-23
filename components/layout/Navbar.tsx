@@ -50,6 +50,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Doa-doa", href: "/doa-doa" },
       { label: "Al Kahfi", href: "/al-kahfi" },
       { label: "Al-Ma'tsurat", href: "/al-matsurat" },
+      { label: "Wejangan Grafis", href: "/wejangan-grafis" },
       { label: "Mantuba", href: "/mantuba" },
       { label: "Buku UKMI", href: "/buku-ukmi" },
       { label: "UKMI Store", href: "/ukmi-store" },
